@@ -89,7 +89,7 @@ export function RadicalsExplorerLab({ onPracticeWord }: RadicalsExplorerLabProps
   return (
     <div className="space-y-6">
       {/* Core 20 radicals grid */}
-      <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] p-5 space-y-4">
+      <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-base sm:text-lg font-bold text-[#1C1917] dark:text-[#F5F2EB]">
@@ -116,21 +116,21 @@ export function RadicalsExplorerLab({ onPracticeWord }: RadicalsExplorerLabProps
                 onClick={() => setSelectedRadicalId(rad.id)}
                 className={`text-left p-3 rounded-xl border transition-all flex flex-col justify-between gap-1.5 ${
                   isSelected
-                    ? 'border-[#B91C1C] dark:border-[#EF4444] bg-[#B91C1C]/8 dark:bg-[#EF4444]/15 shadow-xs'
-                    : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#F9F6F0]/70 dark:bg-[#141312] hover:border-[#B91C1C]/45 dark:hover:border-[#EF4444]/45'
+                    ? 'border-[#14532D] dark:border-[#38B76E] bg-[#14532D]/8 dark:bg-[#38B76E]/15 shadow-xs'
+                    : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#EDF2EE]/70 dark:bg-[#101813] hover:border-[#14532D]/45 dark:hover:border-[#38B76E]/45'
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
                   <span
                     className={`font-hanzi text-2xl font-bold leading-none ${
                       isSelected
-                        ? 'text-[#B91C1C] dark:text-[#EF4444]'
+                        ? 'text-[#14532D] dark:text-[#38B76E]'
                         : 'text-[#1C1917] dark:text-[#F5F2EB]'
                     }`}
                   >
                     {rad.radical}
                   </span>
-                  <span className="text-[11px] font-bold tabular-nums px-1.5 py-0.5 rounded bg-white/80 dark:bg-[#1E1C1A] text-[#57534E] dark:text-[#A8A29E]">
+                  <span className="text-[11px] font-bold tabular-nums px-1.5 py-0.5 rounded bg-white/80 dark:bg-[#141E18] text-[#57534E] dark:text-[#A8A29E]">
                     {count}
                   </span>
                 </div>
@@ -149,10 +149,10 @@ export function RadicalsExplorerLab({ onPracticeWord }: RadicalsExplorerLabProps
       </div>
 
       {/* Selected radical details & matching curriculum words */}
-      <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] overflow-hidden">
-        <div className="p-5 sm:p-6 bg-[#F2ECE1]/70 dark:bg-[#25221F] border-b border-[#1C1917]/10 dark:border-[#F5F2EB]/10 flex flex-col md:flex-row md:items-center gap-5">
-          <div className="w-20 h-20 rounded-xl border-2 border-[#B91C1C]/45 dark:border-[#EF4444]/45 bg-white dark:bg-[#1E1C1A] flex items-center justify-center shrink-0">
-            <span className="font-hanzi text-4xl font-bold text-[#B91C1C] dark:text-[#EF4444]">
+      <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] overflow-hidden">
+        <div className="p-5 sm:p-6 bg-[#E3EBE5]/70 dark:bg-[#25221F] border-b border-[#1C1917]/10 dark:border-[#F5F2EB]/10 flex flex-col md:flex-row md:items-center gap-5">
+          <div className="w-20 h-20 rounded-xl border-2 border-[#14532D]/45 dark:border-[#38B76E]/45 bg-white dark:bg-[#141E18] flex items-center justify-center shrink-0">
+            <span className="font-hanzi text-4xl font-bold text-[#14532D] dark:text-[#38B76E]">
               {activeRadical.radical}
             </span>
           </div>
@@ -162,7 +162,7 @@ export function RadicalsExplorerLab({ onPracticeWord }: RadicalsExplorerLabProps
               <h3 className="text-xl font-bold text-[#1C1917] dark:text-[#F5F2EB]">
                 Radical: {activeRadical.meaningEn}
               </h3>
-              <span className="font-pinyin text-xs font-bold px-2.5 py-0.5 rounded bg-white dark:bg-[#1E1C1A] border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 text-[#57534E] dark:text-[#A8A29E]">
+              <span className="font-pinyin text-xs font-bold px-2.5 py-0.5 rounded bg-white dark:bg-[#141E18] border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 text-[#57534E] dark:text-[#A8A29E]">
                 {activeRadical.pinyin}
               </span>
             </div>
@@ -180,7 +180,7 @@ export function RadicalsExplorerLab({ onPracticeWord }: RadicalsExplorerLabProps
         <div className="p-5 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#B91C1C] dark:text-[#EF4444]" />
+              <Sparkles className="w-4 h-4 text-[#14532D] dark:text-[#38B76E]" />
               <h4 className="text-sm sm:text-base font-bold text-[#1C1917] dark:text-[#F5F2EB]">
                 Curriculum Words Containing This Radical ({activeMatches.length})
               </h4>
@@ -191,7 +191,7 @@ export function RadicalsExplorerLab({ onPracticeWord }: RadicalsExplorerLabProps
           </div>
 
           {activeMatches.length === 0 ? (
-            <div className="rounded-lg border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-[#F9F6F0] dark:bg-[#141312] p-6 text-center space-y-1">
+            <div className="rounded-lg border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-[#EDF2EE] dark:bg-[#101813] p-6 text-center space-y-1">
               <p className="text-sm font-bold text-[#1C1917] dark:text-[#F5F2EB]">
                 No matching words found in your currently unlocked chapters
               </p>
@@ -207,7 +207,7 @@ export function RadicalsExplorerLab({ onPracticeWord }: RadicalsExplorerLabProps
                 return (
                   <div
                     key={`${activeRadical.id}-${item.wordId}`}
-                    className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#F9F6F0]/60 dark:bg-[#141312] p-4 flex flex-col justify-between gap-3"
+                    className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#EDF2EE]/60 dark:bg-[#101813] p-4 flex flex-col justify-between gap-3"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
@@ -217,7 +217,7 @@ export function RadicalsExplorerLab({ onPracticeWord }: RadicalsExplorerLabProps
                               key={i}
                               className={
                                 activeMatchCharSet.has(ch)
-                                  ? 'text-[#B91C1C] dark:text-[#EF4444]'
+                                  ? 'text-[#14532D] dark:text-[#38B76E]'
                                   : 'text-[#1C1917] dark:text-[#F5F2EB]'
                               }
                             >
@@ -233,7 +233,7 @@ export function RadicalsExplorerLab({ onPracticeWord }: RadicalsExplorerLabProps
                         </p>
                       </div>
 
-                      <span className="font-hanzi text-[11px] font-bold px-2 py-0.5 rounded bg-white dark:bg-[#1E1C1A] border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 text-[#57534E] dark:text-[#A8A29E] shrink-0">
+                      <span className="font-hanzi text-[11px] font-bold px-2 py-0.5 rounded bg-white dark:bg-[#141E18] border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 text-[#57534E] dark:text-[#A8A29E] shrink-0">
                         第{item.chapterId}课
                       </span>
                     </div>
@@ -244,8 +244,8 @@ export function RadicalsExplorerLab({ onPracticeWord }: RadicalsExplorerLabProps
                         onClick={() => handlePlayWord(item.wordId, item.hanzi)}
                         className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg border text-xs font-bold transition-colors ${
                           isSpeaking
-                            ? 'border-[#B91C1C] dark:border-[#EF4444] bg-[#B91C1C] dark:bg-[#EF4444] text-white'
-                            : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#1E1C1A] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#B91C1C]/45'
+                            ? 'border-[#14532D] dark:border-[#38B76E] bg-[#14532D] dark:bg-[#166534] text-white'
+                            : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#141E18] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#14532D]/45'
                         }`}
                       >
                         <Volume2 className="w-3.5 h-3.5 shrink-0" />
@@ -257,7 +257,7 @@ export function RadicalsExplorerLab({ onPracticeWord }: RadicalsExplorerLabProps
                         onClick={() =>
                           onPracticeWord(item.chapterId, item.wordId, item.matchedChar)
                         }
-                        className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg bg-[#1C1917] hover:bg-[#B91C1C] dark:bg-[#F5F2EB] dark:hover:bg-[#EF4444] text-white dark:text-[#121110] dark:hover:text-white text-xs font-bold transition-colors whitespace-nowrap"
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg bg-[#1C1917] hover:bg-[#14532D] dark:bg-[#F5F2EB] dark:hover:bg-[#166534] text-white dark:text-[#0B110D] dark:hover:text-white text-xs font-bold transition-colors whitespace-nowrap"
                       >
                         <PenTool className="w-3.5 h-3.5 shrink-0" />
                         <span>Practice Writing</span>

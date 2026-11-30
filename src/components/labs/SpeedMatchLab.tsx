@@ -351,7 +351,7 @@ export function SpeedMatchLab({
   const timerPercent = Math.max(0, (timeLeft / ROUND_DURATION_SECONDS) * 100);
   const timerBarColor =
     timeLeft <= 10
-      ? 'bg-[#B91C1C] dark:bg-[#EF4444]'
+      ? 'bg-[#14532D] dark:bg-[#38B76E]'
       : timeLeft <= 25
       ? 'bg-[#D97706] dark:bg-[#F59E0B]'
       : 'bg-[#15803D] dark:bg-[#22C55E]';
@@ -365,13 +365,13 @@ export function SpeedMatchLab({
   return (
     <div className="space-y-5">
       {/* Scope & audio controls bar */}
-      <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] p-5 space-y-4">
+      <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-bold text-[#57534E] dark:text-[#A8A29E]">
               Word pool:
             </span>
-            <div className="inline-flex flex-wrap max-w-full p-1 rounded-lg bg-[#F2ECE1] dark:bg-[#141312] border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 gap-1">
+            <div className="inline-flex flex-wrap max-w-full p-1 rounded-lg bg-[#E3EBE5] dark:bg-[#101813] border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 gap-1">
               <button
                 type="button"
                 onClick={() => {
@@ -380,7 +380,7 @@ export function SpeedMatchLab({
                 }}
                 className={`px-3 sm:px-3.5 py-1.5 rounded-md text-xs font-bold transition-colors whitespace-nowrap ${
                   scope === 'chapter'
-                    ? 'bg-white dark:bg-[#292623] text-[#B91C1C] dark:text-[#EF4444] shadow-xs'
+                    ? 'bg-white dark:bg-[#1C2921] text-[#14532D] dark:text-[#38B76E] shadow-xs'
                     : 'text-[#57534E] dark:text-[#A8A29E]'
                 }`}
               >
@@ -394,7 +394,7 @@ export function SpeedMatchLab({
                 }}
                 className={`px-3 sm:px-3.5 py-1.5 rounded-md text-xs font-bold transition-colors whitespace-nowrap ${
                   scope === 'all-unlocked'
-                    ? 'bg-white dark:bg-[#292623] text-[#15803D] dark:text-[#22C55E] shadow-xs'
+                    ? 'bg-white dark:bg-[#1C2921] text-[#15803D] dark:text-[#22C55E] shadow-xs'
                     : 'text-[#57534E] dark:text-[#A8A29E]'
                 }`}
               >
@@ -415,7 +415,7 @@ export function SpeedMatchLab({
               type="button"
               onClick={() => setMuted((m) => !m)}
               aria-pressed={muted}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#F9F6F0] dark:bg-[#121110] text-xs font-bold text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#B91C1C]/45 transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#EDF2EE] dark:bg-[#0B110D] text-xs font-bold text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#14532D]/45 transition-colors whitespace-nowrap"
             >
               {muted ? (
                 <>
@@ -444,10 +444,10 @@ export function SpeedMatchLab({
                   onClick={() => handlePickChapter(ch)}
                   className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border text-xs font-bold transition-colors whitespace-nowrap ${
                     !unlocked
-                      ? 'border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-[#F2ECE1]/60 dark:bg-[#141312] text-[#57534E]/65 dark:text-[#A8A29E]/60'
+                      ? 'border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-[#E3EBE5]/60 dark:bg-[#101813] text-[#57534E]/65 dark:text-[#A8A29E]/60'
                       : isSelected
-                      ? 'border-[#B91C1C] dark:border-[#EF4444] bg-[#B91C1C] dark:bg-[#EF4444] text-white'
-                      : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#F9F6F0] dark:bg-[#141312] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#B91C1C]/45'
+                      ? 'border-[#14532D] dark:border-[#38B76E] bg-[#14532D] dark:bg-[#166534] text-white'
+                      : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#EDF2EE] dark:bg-[#101813] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#14532D]/45'
                   }`}
                 >
                   {!unlocked && <Lock className="w-3 h-3 text-[#D97706] dark:text-[#F59E0B]" />}
@@ -485,7 +485,7 @@ export function SpeedMatchLab({
             type="button"
             disabled={vocabPool.length < 3}
             onClick={startRound}
-            className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 min-h-[48px] rounded-lg bg-[#B91C1C] hover:bg-[#991B1B] dark:bg-[#EF4444] dark:hover:bg-[#DC2626] text-white text-base font-bold transition-colors disabled:opacity-45"
+            className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 min-h-[48px] rounded-lg bg-[#14532D] hover:bg-[#0D3B20] dark:bg-[#166534] dark:hover:bg-[#14532D] text-white text-base font-bold transition-colors disabled:opacity-45"
           >
             <Play className="w-5 h-5" />
             <span>Start 60-Second Challenge</span>
@@ -497,9 +497,9 @@ export function SpeedMatchLab({
       {phase === 'playing' && (
         <div className="space-y-5">
           {/* HUD: Timer, Score, Matches, Combo */}
-          <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] p-4 sm:p-5 space-y-3.5">
+          <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] p-4 sm:p-5 space-y-3.5">
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-              <div className="rounded-lg bg-[#F9F6F0] dark:bg-[#141312] p-3">
+              <div className="rounded-lg bg-[#EDF2EE] dark:bg-[#101813] p-3">
                 <div className="text-[11px] font-semibold text-[#57534E] dark:text-[#A8A29E] flex items-center justify-center gap-1">
                   <Timer className="w-3.5 h-3.5" />
                   <span>Time Left</span>
@@ -515,16 +515,16 @@ export function SpeedMatchLab({
                 </div>
               </div>
 
-              <div className="rounded-lg bg-[#F9F6F0] dark:bg-[#141312] p-3">
+              <div className="rounded-lg bg-[#EDF2EE] dark:bg-[#101813] p-3">
                 <div className="text-[11px] font-semibold text-[#57534E] dark:text-[#A8A29E]">
                   Score
                 </div>
-                <div className="text-2xl font-bold tabular-nums text-[#B91C1C] dark:text-[#EF4444] mt-0.5">
+                <div className="text-2xl font-bold tabular-nums text-[#14532D] dark:text-[#38B76E] mt-0.5">
                   {score}
                 </div>
               </div>
 
-              <div className="rounded-lg bg-[#F9F6F0] dark:bg-[#141312] p-3">
+              <div className="rounded-lg bg-[#EDF2EE] dark:bg-[#101813] p-3">
                 <div className="text-[11px] font-semibold text-[#57534E] dark:text-[#A8A29E]">
                   Matched Pairs
                 </div>
@@ -533,7 +533,7 @@ export function SpeedMatchLab({
                 </div>
               </div>
 
-              <div className="rounded-lg bg-[#F9F6F0] dark:bg-[#141312] p-3">
+              <div className="rounded-lg bg-[#EDF2EE] dark:bg-[#101813] p-3">
                 <div className="text-[11px] font-semibold text-[#57534E] dark:text-[#A8A29E] flex items-center justify-center gap-1">
                   <Flame className="w-3.5 h-3.5 text-[#D97706] dark:text-[#F59E0B]" />
                   <span>Combo</span>
@@ -545,7 +545,7 @@ export function SpeedMatchLab({
             </div>
 
             {/* Countdown progress bar */}
-            <div className="w-full h-2.5 rounded-full bg-[#F2ECE1] dark:bg-[#292623] overflow-hidden">
+            <div className="w-full h-2.5 rounded-full bg-[#E3EBE5] dark:bg-[#1C2921] overflow-hidden">
               <div
                 className={`h-full transition-all duration-700 ease-linear ${timerBarColor}`}
                 style={{ width: `${timerPercent}%` }}
@@ -566,7 +566,7 @@ export function SpeedMatchLab({
                 const isError = shakeErrorSlots?.zh === slot.slotId;
 
                 let stateClasses =
-                  'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#1E1C1A] hover:border-[#B91C1C]/50 text-[#1C1917] dark:text-[#F5F2EB]';
+                  'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#141E18] hover:border-[#14532D]/50 text-[#1C1917] dark:text-[#F5F2EB]';
                 if (isSuccess) {
                   stateClasses =
                     'border-[#15803D] dark:border-[#22C55E] bg-[#15803D]/15 dark:bg-[#22C55E]/20 text-[#15803D] dark:text-[#22C55E] scale-[1.01]';
@@ -575,7 +575,7 @@ export function SpeedMatchLab({
                     'border-[#B91C1C] dark:border-[#EF4444] bg-[#B91C1C]/12 dark:bg-[#EF4444]/18 text-[#B91C1C] dark:text-[#EF4444] animate-speed-shake';
                 } else if (isSelected) {
                   stateClasses =
-                    'border-[#B91C1C] dark:border-[#EF4444] bg-[#B91C1C]/8 dark:bg-[#EF4444]/15 ring-2 ring-[#B91C1C]/30 dark:ring-[#EF4444]/30 text-[#B91C1C] dark:text-[#EF4444]';
+                    'border-[#14532D] dark:border-[#38B76E] bg-[#14532D]/8 dark:bg-[#38B76E]/15 ring-2 ring-[#14532D]/30 dark:ring-[#38B76E]/30 text-[#14532D] dark:text-[#38B76E]';
                 }
 
                 return (
@@ -583,7 +583,7 @@ export function SpeedMatchLab({
                     key={`zh-${slot.slotId}`}
                     type="button"
                     onClick={() => handleSelectZh(slot.slotId)}
-                    className={`w-full min-h-[60px] sm:min-h-[68px] px-2.5 sm:px-5 py-2 sm:py-3 rounded-xl border-2 flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-0.5 sm:gap-3 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B91C1C] ${stateClasses}`}
+                    className={`w-full min-h-[60px] sm:min-h-[68px] px-2.5 sm:px-5 py-2 sm:py-3 rounded-xl border-2 flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-0.5 sm:gap-3 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14532D] ${stateClasses}`}
                   >
                     <span className="font-hanzi text-xl sm:text-2xl font-bold leading-tight">
                       {slot.vocab.hanzi}
@@ -611,7 +611,7 @@ export function SpeedMatchLab({
                 const isError = shakeErrorSlots?.ar === slotId;
 
                 let stateClasses =
-                  'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#1E1C1A] hover:border-[#D97706]/55 text-[#1C1917] dark:text-[#F5F2EB]';
+                  'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#141E18] hover:border-[#D97706]/55 text-[#1C1917] dark:text-[#F5F2EB]';
                 if (isSuccess) {
                   stateClasses =
                     'border-[#15803D] dark:border-[#22C55E] bg-[#15803D]/15 dark:bg-[#22C55E]/20 text-[#15803D] dark:text-[#22C55E] scale-[1.01]';
@@ -656,24 +656,24 @@ export function SpeedMatchLab({
             )}
             <h2 className="text-2xl sm:text-3xl font-bold text-[#1C1917] dark:text-[#F5F2EB]">
               Final Score:{' '}
-              <span className="text-[#B91C1C] dark:text-[#EF4444] tabular-nums">{score}</span> pts
+              <span className="text-[#14532D] dark:text-[#38B76E] tabular-nums">{score}</span> pts
             </h2>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto">
-            <div className="rounded-xl border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-[#F9F6F0] dark:bg-[#141312] p-4">
+            <div className="rounded-xl border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-[#EDF2EE] dark:bg-[#101813] p-4">
               <div className="text-xs text-[#57534E] dark:text-[#A8A29E]">Matched Pairs</div>
               <div className="text-2xl font-bold tabular-nums text-[#15803D] dark:text-[#22C55E] mt-1">
                 {matchedCount}
               </div>
             </div>
-            <div className="rounded-xl border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-[#F9F6F0] dark:bg-[#141312] p-4">
+            <div className="rounded-xl border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-[#EDF2EE] dark:bg-[#101813] p-4">
               <div className="text-xs text-[#57534E] dark:text-[#A8A29E]">Accuracy</div>
               <div className="text-2xl font-bold tabular-nums text-[#1C1917] dark:text-[#F5F2EB] mt-1">
                 {accuracyPercent}%
               </div>
             </div>
-            <div className="rounded-xl border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-[#F9F6F0] dark:bg-[#141312] p-4">
+            <div className="rounded-xl border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-[#EDF2EE] dark:bg-[#101813] p-4">
               <div className="text-xs text-[#57534E] dark:text-[#A8A29E]">Max Combo</div>
               <div className="text-2xl font-bold tabular-nums text-[#D97706] dark:text-[#F59E0B] mt-1">
                 x{maxCombo}
@@ -693,7 +693,7 @@ export function SpeedMatchLab({
             <button
               type="button"
               onClick={startRound}
-              className="inline-flex items-center justify-center gap-2 px-7 py-3 min-h-[46px] rounded-lg bg-[#B91C1C] hover:bg-[#991B1B] dark:bg-[#EF4444] dark:hover:bg-[#DC2626] text-white text-sm font-bold transition-colors"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3 min-h-[46px] rounded-lg bg-[#14532D] hover:bg-[#0D3B20] dark:bg-[#166534] dark:hover:bg-[#14532D] text-white text-sm font-bold transition-colors"
             >
               <RotateCcw className="w-4 h-4" />
               <span>Play Again</span>

@@ -32,7 +32,7 @@ export function SpeakChineseButton({
   };
 
   return (
-    <div className="inline-flex items-center justify-center gap-2">
+    <div className="inline-flex flex-wrap items-center justify-center gap-2">
       <button
         type="button"
         onClick={(e) => {
@@ -41,15 +41,17 @@ export function SpeakChineseButton({
         }}
         title="Listen to Chinese pronunciation at normal speed"
         aria-label="Listen to Chinese pronunciation"
-        className={`inline-flex items-center justify-center gap-1.5 rounded-lg border transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B91C1C] dark:focus-visible:ring-[#EF4444] ${
-          compact ? 'px-2.5 py-1.5 min-h-[34px] text-xs' : 'px-3.5 py-2 min-h-[40px] text-xs'
+        className={`inline-flex items-center justify-center gap-1.5 rounded-lg border whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14532D] dark:focus-visible:ring-[#38B76E] ${
+          compact
+            ? 'px-2.5 py-1.5 min-h-[36px] text-xs'
+            : 'px-3.5 sm:px-4 py-2 min-h-[42px] sm:min-h-[44px] text-xs sm:text-sm'
         } font-semibold ${
           activeSpeed === 'normal'
-            ? 'border-[#B91C1C] dark:border-[#EF4444] bg-[#B91C1C]/12 dark:bg-[#EF4444]/18 text-[#B91C1C] dark:text-[#EF4444]'
-            : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#F9F6F0] dark:bg-[#121110] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#B91C1C]/45 dark:hover:border-[#EF4444]/45'
+            ? 'border-[#14532D] dark:border-[#38B76E] bg-[#14532D]/12 dark:bg-[#38B76E]/18 text-[#14532D] dark:text-[#38B76E]'
+            : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#EDF2EE] dark:bg-[#0B110D] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#14532D]/45 dark:hover:border-[#38B76E]/45'
         }`}
       >
-        <Volume2 className="w-4 h-4 text-[#B91C1C] dark:text-[#EF4444] shrink-0" />
+        <Volume2 className="w-4 h-4 text-[#14532D] dark:text-[#38B76E] shrink-0" />
         {!compact && <span>Listen</span>}
       </button>
 
@@ -62,15 +64,17 @@ export function SpeakChineseButton({
           }}
           title="Listen to Chinese pronunciation at slow speed (0.7×)"
           aria-label="Listen slowly to Chinese pronunciation"
-          className={`inline-flex items-center justify-center gap-1.5 rounded-lg border transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706] dark:focus-visible:ring-[#F59E0B] ${
-            compact ? 'px-2.5 py-1.5 min-h-[34px] text-xs' : 'px-3 py-2 min-h-[40px] text-xs'
+          className={`inline-flex items-center justify-center gap-1.5 rounded-lg border whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706] dark:focus-visible:ring-[#F59E0B] ${
+            compact
+              ? 'px-2.5 py-1.5 min-h-[36px] text-xs'
+              : 'px-3.5 sm:px-4 py-2 min-h-[42px] sm:min-h-[44px] text-xs sm:text-sm'
           } font-semibold ${
             activeSpeed === 'slow'
               ? 'border-[#D97706] dark:border-[#F59E0B] bg-[#D97706]/15 dark:bg-[#F59E0B]/20 text-[#92400E] dark:text-[#F59E0B]'
-              : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#F9F6F0] dark:bg-[#121110] text-[#57534E] dark:text-[#A8A29E] hover:border-[#D97706]/50 hover:text-[#1C1917] dark:hover:text-[#F5F2EB]'
+              : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#EDF2EE] dark:bg-[#0B110D] text-[#57534E] dark:text-[#A8A29E] hover:border-[#D97706]/50 hover:text-[#1C1917] dark:hover:text-[#F5F2EB]'
           }`}
         >
-          <Gauge className="w-3.5 h-3.5 text-[#D97706] dark:text-[#F59E0B] shrink-0" />
+          <Gauge className="w-4 h-4 text-[#D97706] dark:text-[#F59E0B] shrink-0" />
           <span>Slow</span>
         </button>
       )}

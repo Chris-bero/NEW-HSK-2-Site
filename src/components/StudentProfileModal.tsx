@@ -262,16 +262,16 @@ export function StudentProfileModal({
       aria-modal="true"
       aria-labelledby="student-profile-modal-title"
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-[#121110]/70 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-[#0B110D]/70 backdrop-blur-[2px]"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="neo-frame w-full max-w-5xl max-h-[92vh] rounded-xl bg-[#F9F6F0] dark:bg-[#141312] border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 shadow-2xl flex flex-col overflow-hidden"
+        className="neo-frame w-full max-w-5xl max-h-[92vh] rounded-xl bg-[#EDF2EE] dark:bg-[#101813] border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 shadow-2xl flex flex-col overflow-hidden"
       >
         {/* Sticky Modal Header */}
-        <div className="px-5 sm:px-7 py-4 sm:py-5 bg-white dark:bg-[#1E1C1A] border-b border-[#1C1917]/12 dark:border-[#F5F2EB]/12 flex items-center justify-between gap-4 shrink-0">
+        <div className="px-5 sm:px-7 py-4 sm:py-5 bg-white dark:bg-[#141E18] border-b border-[#1C1917]/12 dark:border-[#F5F2EB]/12 flex items-center justify-between gap-4 shrink-0">
           <div className="flex items-center gap-3.5 min-w-0">
-            <span className="cinnabar-seal w-12 h-12 rounded-lg flex items-center justify-center text-base font-extrabold bg-[#B91C1C]/8 dark:bg-[#EF4444]/14 text-[#B91C1C] dark:text-[#EF4444] shrink-0">
+            <span className="cinnabar-seal w-12 h-12 rounded-lg flex items-center justify-center text-base font-extrabold bg-[#14532D]/8 dark:bg-[#38B76E]/14 text-[#14532D] dark:text-[#38B76E] shrink-0">
               {getStudentInitials(currentStudent.name)}
             </span>
             <div className="min-w-0">
@@ -307,7 +307,7 @@ export function StudentProfileModal({
             type="button"
             onClick={onClose}
             aria-label="Close profile modal"
-            className="w-10 h-10 rounded-lg border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#F9F6F0] dark:bg-[#141312] hover:border-[#B91C1C]/45 text-[#57534E] dark:text-[#A8A29E] hover:text-[#1C1917] dark:hover:text-[#F5F2EB] inline-flex items-center justify-center shrink-0 transition-colors"
+            className="w-10 h-10 rounded-lg border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#EDF2EE] dark:bg-[#101813] hover:border-[#14532D]/45 text-[#57534E] dark:text-[#A8A29E] hover:text-[#1C1917] dark:hover:text-[#F5F2EB] inline-flex items-center justify-center shrink-0 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -323,7 +323,7 @@ export function StudentProfileModal({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
               {/* KPI 1: Total Active Study Time */}
-              <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] p-4 sm:p-5 flex flex-col justify-between gap-2.5">
+              <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] p-4 sm:p-5 flex flex-col justify-between gap-2.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-bold text-[#57534E] dark:text-[#A8A29E]">
                     Total Active Study Time
@@ -339,7 +339,7 @@ export function StudentProfileModal({
               </div>
 
               {/* KPI 2: Questions Solved + Correct/Wrong + Accuracy % */}
-              <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] p-4 sm:p-5 flex flex-col justify-between gap-2.5">
+              <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] p-4 sm:p-5 flex flex-col justify-between gap-2.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-bold text-[#57534E] dark:text-[#A8A29E]">
                     Questions Solved
@@ -369,12 +369,12 @@ export function StudentProfileModal({
               </div>
 
               {/* KPI 3: Exams Completed + Average Score */}
-              <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] p-4 sm:p-5 flex flex-col justify-between gap-2.5">
+              <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] p-4 sm:p-5 flex flex-col justify-between gap-2.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-bold text-[#57534E] dark:text-[#A8A29E]">
                     Exams Completed
                   </span>
-                  <FileCheck2 className="w-4 h-4 text-[#B91C1C] dark:text-[#EF4444] shrink-0" />
+                  <FileCheck2 className="w-4 h-4 text-[#14532D] dark:text-[#38B76E] shrink-0" />
                 </div>
                 <div className="flex items-baseline justify-between gap-2">
                   <p className="text-2xl sm:text-3xl font-extrabold text-[#1C1917] dark:text-[#F5F2EB] tabular-nums">
@@ -390,7 +390,7 @@ export function StudentProfileModal({
               </div>
 
               {/* KPI 4: Chapters Practiced */}
-              <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] p-4 sm:p-5 flex flex-col justify-between gap-2.5">
+              <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] p-4 sm:p-5 flex flex-col justify-between gap-2.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-bold text-[#57534E] dark:text-[#A8A29E]">
                     Chapters Practiced
@@ -429,7 +429,7 @@ export function StudentProfileModal({
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
               {/* Weakest Chapters */}
-              <div className="lg:col-span-5 rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] p-5 space-y-4">
+              <div className="lg:col-span-5 rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] p-5 space-y-4">
                 <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#1C1917]/10 dark:border-[#F5F2EB]/10">
                   <div className="flex items-center gap-2">
                     <TrendingDown className="w-4 h-4 text-[#B91C1C] dark:text-[#EF4444]" />
@@ -472,7 +472,7 @@ export function StudentProfileModal({
                       return (
                         <div
                           key={row.chapter.id}
-                          className="rounded-lg border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-[#F9F6F0]/70 dark:bg-[#141312] p-3.5 space-y-2"
+                          className="rounded-lg border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-[#EDF2EE]/70 dark:bg-[#101813] p-3.5 space-y-2"
                         >
                           <div className="flex items-start justify-between gap-2">
                             <div className="min-w-0">
@@ -500,7 +500,7 @@ export function StudentProfileModal({
                               <button
                                 type="button"
                                 onClick={() => handleJumpChapter(row.chapter)}
-                                className="inline-flex items-center gap-1 text-[11px] font-bold text-[#B91C1C] dark:text-[#EF4444] hover:underline"
+                                className="inline-flex items-center gap-1 text-[11px] font-bold text-[#14532D] dark:text-[#38B76E] hover:underline"
                               >
                                 <span>Practice Ch. {row.chapter.id}</span>
                                 <ArrowRight className="w-3 h-3" />
@@ -515,7 +515,7 @@ export function StudentProfileModal({
               </div>
 
               {/* Most Missed Questions / Words */}
-              <div className="lg:col-span-7 rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] p-5 space-y-4">
+              <div className="lg:col-span-7 rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] p-5 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#1C1917]/10 dark:border-[#F5F2EB]/10">
                   <div className="flex items-center gap-2">
                     <XCircle className="w-4 h-4 text-[#B91C1C] dark:text-[#EF4444]" />
@@ -527,7 +527,7 @@ export function StudentProfileModal({
                     <button
                       type="button"
                       onClick={handleReviewMistakes}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#B91C1C] hover:bg-[#991B1B] dark:bg-[#EF4444] dark:hover:bg-[#DC2626] text-white text-[11px] font-bold transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#14532D] hover:bg-[#0D3B20] dark:bg-[#166534] dark:hover:bg-[#14532D] text-white text-[11px] font-bold transition-colors"
                     >
                       <RotateCcw className="w-3 h-3" />
                       <span>Practice Mistakes ({progress.mistakes.length})</span>
@@ -609,10 +609,10 @@ export function StudentProfileModal({
               </span>
             </div>
 
-            <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] overflow-hidden">
+            <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs sm:text-sm">
-                  <thead className="bg-[#F2ECE1]/70 dark:bg-[#25221F] text-[#57534E] dark:text-[#A8A29E] text-xs border-b border-[#1C1917]/10 dark:border-[#F5F2EB]/10">
+                  <thead className="bg-[#E3EBE5]/70 dark:bg-[#25221F] text-[#57534E] dark:text-[#A8A29E] text-xs border-b border-[#1C1917]/10 dark:border-[#F5F2EB]/10">
                     <tr>
                       <th className="px-4 py-3 font-bold">Lesson</th>
                       <th className="px-3 py-3 font-bold text-center">Questions Solved</th>
@@ -644,11 +644,11 @@ export function StudentProfileModal({
                       return (
                         <tr
                           key={row.chapter.id}
-                          className="hover:bg-[#F9F6F0]/70 dark:hover:bg-[#25221F]/60 transition-colors"
+                          className="hover:bg-[#EDF2EE]/70 dark:hover:bg-[#25221F]/60 transition-colors"
                         >
                           <td className="px-4 py-3">
                             <div className="flex items-center gap-2.5 min-w-0">
-                              <span className="font-hanzi w-8 h-8 rounded-md border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#F9F6F0] dark:bg-[#141312] text-xs font-bold flex items-center justify-center shrink-0">
+                              <span className="font-hanzi w-8 h-8 rounded-md border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#EDF2EE] dark:bg-[#101813] text-xs font-bold flex items-center justify-center shrink-0">
                                 {row.chapter.chineseNumeral}
                               </span>
                               <div className="min-w-0">
@@ -657,7 +657,7 @@ export function StudentProfileModal({
                                     <button
                                       type="button"
                                       onClick={() => handleJumpChapter(row.chapter)}
-                                      className="font-bold text-[#1C1917] dark:text-[#F5F2EB] hover:text-[#B91C1C] dark:hover:text-[#EF4444] transition-colors text-left"
+                                      className="font-bold text-[#1C1917] dark:text-[#F5F2EB] hover:text-[#14532D] dark:hover:text-[#38B76E] transition-colors text-left"
                                     >
                                       Chapter {row.chapter.id}
                                     </button>

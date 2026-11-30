@@ -9,7 +9,6 @@ export interface GrammarPointCard {
   id: string;
   lessonId: number;
   lessonLabelZh: string;
-  lessonTitleAr: string;
   titleAr: string;
   titleZh: string;
   formula: string;
@@ -19,950 +18,878 @@ export interface GrammarPointCard {
 }
 
 export const GRAMMAR_COLLECTION_DATA: GrammarPointCard[] = [
-  // ==================== 第1课 ====================
+  // =========================================================================
+  // Chapter 1 — She Treated Us to Peking Duck (她请我们吃了北京烤鸭)
+  // =========================================================================
   {
-    id: 'g-1-1',
+    id: 'gr-l1-1',
     lessonId: 1,
     lessonLabelZh: '第1课',
-    lessonTitleAr: 'Chapter 1',
-    titleAr: 'Personal Pronouns & Polite Greetings',
-    titleZh: '人称代词与礼貌问候',
-    formula: '我 / 你 / 您 / 他 / 她  +  好！ (Plural: Pronoun + 们)',
+    titleAr: 'The Adverb 就 (jiù) for Precision & Immediacy',
+    titleZh: '副词“就”',
+    formula: 'Subject + 就是 + Noun / Condition + 就 + Verb',
     explanationAr:
-      'Use singular personal pronouns (我 I, 你 you, 您 polite you, 他 he, 她 she), and attach the plural suffix 们 for people (我们, 你们, 他们, 同学们). Greet someone politely using "Name / Title + 好".',
+      'In HSK 2, the adverb 就 (jiù) has two essential uses: (1) before 是 to confirm exact identity ("precisely / must be"), and (2) before a verb to show that an action happens right away or effortlessly under a condition.',
     examTrapTipAr:
-      'Exam trap: Never attach 们 to 您 (*您们 is incorrect); use 你们 or 大家 when politely addressing a group. Also omit 们 whenever a noun is preceded by a number (incorrect: *三个学生们; correct: 三个学生).',
+      'Exam Tip: 就 always stands BEFORE the verb or 是, never at the end of a clause. Do not confuse 就 (fast / immediate / exact) with 才 (late / difficult).',
     examples: [
       {
-        id: 'g-1-1-e1',
-        hanzi: '王老师，您好！',
-        pinyin: 'Wáng lǎoshī, nín hǎo!',
-        arabic: 'Hello, Teacher Wang!',
+        id: 'gr-l1-1-e1',
+        hanzi: '是的，你们就是她的学生吧？',
+        pinyin: 'Shì de, nǐmen jiùshì tā de xuésheng ba?',
+        arabic: 'Yes, you must be her students, right?',
       },
       {
-        id: 'g-1-1-e2',
-        hanzi: '同学们，大家好！',
-        pinyin: 'Tóngxuémen, dàjiā hǎo!',
-        arabic: 'Hello, classmates! Hello, everyone!',
+        id: 'gr-l1-1-e2',
+        hanzi: '我这几天都不忙，你们有事就找我。',
+        pinyin: 'Wǒ zhè jǐ tiān dōu bù máng, nǐmen yǒushì jiù zhǎo wǒ.',
+        arabic: "I'm not busy these days, so just come to me if you need anything.",
       },
       {
-        id: 'g-1-1-e3',
-        hanzi: '谢谢您！— 不客气。',
-        pinyin: 'Xièxie nín! — Bú kèqi.',
-        arabic: 'Thank you very much! — You’re welcome.',
+        id: 'gr-l1-1-e3',
+        hanzi: '她就是我的姐姐。',
+        pinyin: 'Tā jiùshì wǒ de jiějie.',
+        arabic: 'She is my older sister.',
       },
     ],
   },
   {
-    id: 'g-1-2',
+    id: 'gr-l1-2',
     lessonId: 1,
     lessonLabelZh: '第1课',
-    lessonTitleAr: 'Chapter 1',
-    titleAr: 'Yes/No Questions with 吗 & Elliptical Questions with 呢(1)',
-    titleZh: '疑问助词“吗”与“呢(1)”',
-    formula: 'Statement + 吗？  |  Noun / Pronoun + 呢？',
+    titleAr: 'Preposition 给 (gěi) & Pivotal Sentences with 让 (ràng)',
+    titleZh: '介词“给”与兼语句“让”',
+    formula: 'Subject + 给 + Recipient + Verb  |  Subject + 让 + Person + Verb',
     explanationAr:
-      'Place 吗 at the end of any declarative sentence to turn it into a yes/no question without changing word order. Place 呢(1) after a noun or pronoun to ask "What about...?" based on the preceding context.',
+      '给 introduces the recipient of an action BEFORE the main verb (给我打电话, not 打电话给我 in standard patterns). 让 forms a pivotal sentence where the object of 让 becomes the subject of the second verb ("ask / let someone do something").',
     examTrapTipAr:
-      'Exam trap: Never combine 吗 with another question word such as 什么, 谁, or 哪 (incorrect: *你叫什么名字吗？; correct: 你叫什么名字？).',
+      'Exam Tip: Place 给 + Person BEFORE the verb phrase (给她打个电话). Also note that 帮忙 is a separable verb — say 请你帮个忙 or 帮我一个忙, never *帮忙我.',
     examples: [
       {
-        id: 'g-1-2-e1',
-        hanzi: '你好吗？— 我很好，你呢？',
-        pinyin: 'Nǐ hǎo ma? — Wǒ hěn hǎo, nǐ ne?',
-        arabic: 'How are you? — I’m very well, and you?',
+        id: 'gr-l1-2-e1',
+        hanzi: '一飞给我打电话了，让我来接你们。',
+        pinyin: 'Yīfēi gěi wǒ dǎ diànhuà le, ràng wǒ lái jiē nǐmen.',
+        arabic: 'Yifei called me and asked me to pick you up.',
       },
       {
-        id: 'g-1-2-e2',
-        hanzi: '他是学生吗？',
-        pinyin: 'Tā shì xuéshēng ma?',
-        arabic: 'Is he a student?',
+        id: 'gr-l1-2-e2',
+        hanzi: '好的，那我给他打个电话。',
+        pinyin: 'Hǎo de, nà wǒ gěi tā dǎ gè diànhuà.',
+        arabic: "Okay, then I'll give him a call.",
+      },
+      {
+        id: 'gr-l1-2-e3',
+        hanzi: '你让他进来吧，外面太冷了。',
+        pinyin: 'Nǐ ràng tā jìnlái ba, wàimiàn tài lěng le.',
+        arabic: "Let him come in; it's too cold outside.",
       },
     ],
   },
 
-  // ==================== 第2课 ====================
+  // =========================================================================
+  // Chapter 2 — Let's Take a Taxi to Peking University Instead (还是打车去北大吧)
+  // =========================================================================
   {
-    id: 'g-2-1',
+    id: 'gr-l2-1',
     lessonId: 2,
     lessonLabelZh: '第2课',
-    lessonTitleAr: 'Chapter 2',
-    titleAr: 'Identity Sentences with 是 & Negation with 不是',
-    titleZh: '“是”字句及其否定形式',
-    formula: 'Subject + 是 / 不是 + Noun (Predicate)',
+    titleAr: 'Making Suggestions with 还是……吧 & Negative Imperatives with 别……了',
+    titleZh: '“还是……吧”与“别……了”',
+    formula: 'Subject + 还是 + Verb Phrase + 吧  |  别 + Verb + 了',
     explanationAr:
-      'The verb 是 links a subject to a noun identifying them (identity, occupation, nationality). To negate, place 不 directly before 是; note the tone change to 2nd tone (bú shì).',
+      'Used as an adverb (usually with 吧), 还是 means "had better / let’s ... instead" after weighing options. 别……了 expresses a gentle command or advice to stop or avoid doing something.',
     examTrapTipAr:
-      'Exam trap: Do not place 是 before descriptive adjectives! Incorrect: *我是很高兴; correct: 我很高兴 (use the degree adverb 很 before the adjective instead).',
+      'Exam Tip: Do not confuse adverbial 还是 ("had better", in statements ending with 吧) with conjunction 还是 ("or", in choice questions in Chapter 10).',
     examples: [
       {
-        id: 'g-2-1-e1',
-        hanzi: '我是学生，不是老师。',
-        pinyin: 'Wǒ shì xuéshēng, bú shì lǎoshī.',
-        arabic: 'I am a student, not a teacher.',
+        id: 'gr-l2-1-e1',
+        hanzi: '车站太远了，我们还是打车去吧。',
+        pinyin: 'Chēzhàn tài yuǎn le, wǒmen háishi dǎchē qù ba.',
+        arabic: "The station is too far; let's take a taxi instead.",
       },
       {
-        id: 'g-2-1-e2',
-        hanzi: '她是王老师。',
-        pinyin: 'Tā shì Wáng lǎoshī.',
-        arabic: 'She is Teacher Wang.',
+        id: 'gr-l2-1-e2',
+        hanzi: '还是别看电影了，北京大学就很好看！',
+        pinyin: 'Háishi bié kàn diànyǐng le, Běijīng Dàxué jiù hěn hǎokàn!',
+        arabic: 'Better not watch a movie after all—Peking University itself is great to see!',
       },
     ],
   },
   {
-    id: 'g-2-2',
+    id: 'gr-l2-2',
     lessonId: 2,
     lessonLabelZh: '第2课',
-    lessonTitleAr: 'Chapter 2',
-    titleAr: 'Asking Names & "What" with 什么',
-    titleZh: '疑问代词“什么”',
-    formula: 'Subject + 叫 / 是 + 什么 (+ Noun)？',
+    titleAr: 'Large Numbers with 万 (wàn) & Measure Words 名 / 间',
+    titleZh: '“万”及量词“名”“间”',
+    formula: 'Number + 万/千 + 多 + Measure Word + Noun',
     explanationAr:
-      'The interrogative pronoun 什么 ("what") stays in the exact same slot where the answer belongs, without moving to the front. Use the fixed phrase "你叫什么名字？" to ask someone’s name.',
+      'Chinese groups large numbers by ten-thousands: 四万 (40,000), 三千多 (over 3,000). Use 名 as a formal measure word for people (学生, 老师) and 间 for rooms (教室, 房间).',
     examTrapTipAr:
-      'Exam trap: Word order does not invert in Chinese questions — simply replace the unknown item with 什么 (你叫什么名字？ → 我叫李文).',
+      'Exam Tip: For numbers ending in 十, 百, 千, or 万, place 多 BEFORE the measure word (四万多名学生, 三千多名外国学生), not after the noun.',
     examples: [
       {
-        id: 'g-2-2-e1',
-        hanzi: '请问，你叫什么名字？',
-        pinyin: 'Qǐngwèn, nǐ jiào shénme míngzi?',
-        arabic: 'Excuse me, what is your name?',
+        id: 'gr-l2-2-e1',
+        hanzi: '北京大学有四万多名学生呢！',
+        pinyin: 'Běijīng Dàxué yǒu sì wàn duō míng xuésheng ne!',
+        arabic: 'Peking University has over forty thousand students!',
       },
       {
-        id: 'g-2-2-e2',
-        hanzi: '认识你我很高兴。',
-        pinyin: 'Rènshi nǐ wǒ hěn gāoxìng.',
-        arabic: 'I’m very pleased to meet you.',
-      },
-    ],
-  },
-  {
-    id: 'g-2-3',
-    lessonId: 2,
-    lessonLabelZh: '第2课',
-    lessonTitleAr: 'Chapter 2',
-    titleAr: 'Demonstratives 这 / 那 & Possessive Particle 的',
-    titleZh: '指示代词“这 / 那”与结构助词“的”',
-    formula: '这 / 那 + 是 + …  |  Possessor / Modifier + 的 + Head Noun',
-    explanationAr:
-      'Use 这 ("this") for nearby items and 那 ("that") for distant items. The structural particle 的 links a possessor or modifier to the head noun, which always follows 的.',
-    examTrapTipAr:
-      'Key tip: 的 is often omitted with close family and personal ties (e.g., 我爸爸, 我家, 我同学), but is normally kept with objects (e.g., 我的手机, 我的书).',
-    examples: [
-      {
-        id: 'g-2-3-e1',
-        hanzi: '这是我的中文老师。',
-        pinyin: 'Zhè shì wǒ de Zhōngwén lǎoshī.',
-        arabic: 'This is my Chinese teacher.',
+        id: 'gr-l2-2-e2',
+        hanzi: '那边就有一间教室，我们去看一下吧。',
+        pinyin: 'Nàbiān jiù yǒu yì jiān jiàoshì, wǒmen qù kàn yíxià ba.',
+        arabic: "There is a classroom right over there; let's go take a look.",
       },
       {
-        id: 'g-2-3-e2',
-        hanzi: '那不是我的书。',
-        pinyin: 'Nà bú shì wǒ de shū.',
-        arabic: 'That is not my book.',
+        id: 'gr-l2-2-e3',
+        hanzi: '她是白家月，她现在还是一名学生。',
+        pinyin: 'Tā shì Bái Jiāyuè, tā xiànzài hái shì yì míng xuésheng.',
+        arabic: 'She is Bai Jiayue, and she is still a student now.',
       },
     ],
   },
 
-  // ==================== 第3课 ====================
+  // =========================================================================
+  // Chapter 3 — I Want to Visit Xi'an (我想去西安旅游)
+  // =========================================================================
   {
-    id: 'g-3-1',
+    id: 'gr-l3-1',
     lessonId: 3,
     lessonLabelZh: '第3课',
-    lessonTitleAr: 'Chapter 3',
-    titleAr: 'Asking Nationality & Origin with 哪',
-    titleZh: '疑问代词“哪”与国籍表达',
-    formula: 'Subject + 是 + 哪国人？  |  Subject + 是 + Country + 人',
+    titleAr: 'Resultative Complements: Verb + 完 / 好',
+    titleZh: '结果补语“完”“好”',
+    formula: 'Verb + 完 / 好 (+ 了)  |  没(有) + Verb + 完 / 好',
     explanationAr:
-      'To express nationality, add 人 ("person") directly after a country name (中国人 Chinese, 法国人 French, 泰国人 Thai). To ask nationality, place 哪 ("which") before 国人.',
+      'Attach 完 ("finished") or 好 ("completed satisfactorily / ready") directly after a verb to indicate the result of the action. Negate resultative complements with 没(有), never 不 (except in future/hypothetical contexts).',
     examTrapTipAr:
-      'Exam trap: Distinguish both the tone and shape of 哪 (nǎ = "which?", includes the mouth radical 口) from 那 (nà = "that", no 口).',
+      'Exam Tip: Never put an object between the verb and its result complement. Say 没做完工作 or 工作没做完, never *没做工作完.',
     examples: [
       {
-        id: 'g-3-1-e1',
-        hanzi: '你是哪国人？— 我是中国人。',
-        pinyin: 'Nǐ shì nǎ guó rén? — Wǒ shì Zhōngguó rén.',
-        arabic: 'What is your nationality? — I am Chinese.',
+        id: 'gr-l3-1-e1',
+        hanzi: '工作太多了，下班的时候没做完。',
+        pinyin: 'Gōngzuò tài duō le, xiàbān de shíhou méi zuò wán.',
+        arabic: "There was too much work, and I didn't finish it when I got off work.",
       },
       {
-        id: 'g-3-1-e2',
-        hanzi: '她不是法国人，她是泰国人。',
-        pinyin: 'Tā bú shì Fǎguó rén, tā shì Tàiguó rén.',
-        arabic: 'She is not French; she is Thai.',
+        id: 'gr-l3-1-e2',
+        hanzi: '吃个苹果吧，我都洗好了。',
+        pinyin: 'Chī gè píngguǒ ba, wǒ dōu xǐ hǎo le.',
+        arabic: "Have an apple; I've already washed them all.",
       },
     ],
   },
   {
-    id: 'g-3-2',
+    id: 'gr-l3-2',
     lessonId: 3,
     lessonLabelZh: '第3课',
-    lessonTitleAr: 'Chapter 3',
-    titleAr: 'Adverbs 也 & 都 and the Emphatic Pattern 是……的',
-    titleZh: '副词“也 / 都”与“是……的”结构',
-    formula: 'Subject + 也 / 都 + Verb / Adj  |  Subject + 是 + … + 的',
+    titleAr: 'Every (每……都……) & Simple Directional Verbs 回来 / 回去 / 出去',
+    titleZh: '“每……都……”与趋向动词',
+    formula: '每 + (Measure/Time) + Noun + 都 + Verb  |  回/出 + 来/去',
     explanationAr:
-      'The adverbs 也 ("also") and 都 ("all/both") always appear after the subject and before the verb or adjective. When used together, 也 always precedes 都 (也都). The 是……的 pattern emphasizes a detail or confirms a statement (是的).',
+      '每 ("every/each") almost always pairs with 都 before the verb. Directional verbs combine a direction (回 return, 出 go out) with 来 (towards the speaker) or 去 (away from the speaker).',
     examTrapTipAr:
-      'Exam trap: Never put 也 at the end of a sentence as in English "too"! Incorrect: *我是学生也; correct: 我也是学生. Keep the fixed order 也 + 都 (我们也都).',
+      'Exam Tip: When a sentence uses 每 (每天, 每周), check that 都 is placed BEFORE the verb (他每天都去游泳). Also match 来/去 to the speaker’s location!',
     examples: [
       {
-        id: 'g-3-2-e1',
-        hanzi: '我也是中国人。',
-        pinyin: 'Wǒ yě shì Zhōngguó rén.',
-        arabic: 'I am Chinese too.',
+        id: 'gr-l3-2-e1',
+        hanzi: '他每天都去游泳。',
+        pinyin: 'Tā měitiān dōu qù yóuyǒng.',
+        arabic: 'He goes swimming every day.',
       },
       {
-        id: 'g-3-2-e2',
-        hanzi: '我们都是王老师的学生。',
-        pinyin: 'Wǒmen dōu shì Wáng lǎoshī de xuéshēng.',
-        arabic: 'We are all Teacher Wang’s students.',
+        id: 'gr-l3-2-e2',
+        hanzi: '今天回来这么晚啊！',
+        pinyin: 'Jīntiān huílái zhème wǎn a!',
+        arabic: 'You came back so late today!',
       },
       {
-        id: 'g-3-2-e3',
-        hanzi: '是的，她是我姐姐。',
-        pinyin: 'Shì de, tā shì wǒ jiějie.',
-        arabic: 'Yes, she is my older sister.',
+        id: 'gr-l3-2-e3',
+        hanzi: '下雨了，我们回去吧。',
+        pinyin: 'Xiàyǔ le, wǒmen huíqù ba.',
+        arabic: "It started raining; let's go back.",
       },
     ],
   },
 
-  // ==================== 第4课 ====================
+  // =========================================================================
+  // Chapter 4 — You Look Pretty Good in Red (你穿红色的很好看)
+  // =========================================================================
   {
-    id: 'g-4-1',
+    id: 'gr-l4-1',
     lessonId: 4,
     lessonLabelZh: '第4课',
-    lessonTitleAr: 'Chapter 4',
-    titleAr: 'Asking Quantity with 几 & 多少',
-    titleZh: '疑问代词“几”与“多少”',
-    formula: '几 + Measure Word + Noun  |  多少 + (Measure Word) + Noun',
+    titleAr: 'Experiential Aspect Particle 过 (guo)',
+    titleZh: '动态助词“过”',
+    formula: 'Subject + Verb + 过 + Object  |  Subject + 没(有) + Verb + 过 + Object',
     explanationAr:
-      'Use 几 when expecting a small number (typically under 10); it must be followed by a measure word. Use 多少 for larger or unknown numbers, prices, and phone numbers; its measure word is optional.',
+      'Placed immediately after a verb, 过 (neutral tone guo) expresses that someone has had a past experience at least once. Unlike 了, the action is completely in the past and does not continue into the present.',
     examTrapTipAr:
-      'Exam trap: Never omit the measure word after 几 (incorrect: *你家有几人？; correct: 你家有几口人？). With 多少, both 多少学生 and 多少个学生 are acceptable.',
+      'Exam Tip: Always keep 过 in the negative form: 没来过 (NOT *没来 and NOT *不来过). When negating 了 you drop 了 (没去), but when negating 过 you MUST keep 过 (没去过)!',
     examples: [
       {
-        id: 'g-4-1-e1',
-        hanzi: '你家有几口人？',
-        pinyin: 'Nǐ jiā yǒu jǐ kǒu rén?',
-        arabic: 'How many people are in your family?',
+        id: 'gr-l4-1-e1',
+        hanzi: '妈妈，我们来过这家商场吗？',
+        pinyin: 'Māma, wǒmen lái guo zhè jiā shāngchǎng ma?',
+        arabic: 'Mom, have we been to this shopping mall before?',
       },
       {
-        id: 'g-4-1-e2',
-        hanzi: '她有多少个学生？',
-        pinyin: 'Tā yǒu duōshao gè xuéshēng?',
-        arabic: 'How many students does she have?',
+        id: 'gr-l4-1-e2',
+        hanzi: '没来过，这是新开的。',
+        pinyin: 'Méi lái guo, zhè shì xīn kāi de.',
+        arabic: "We haven't been here before; it just opened.",
       },
     ],
   },
   {
-    id: 'g-4-2',
+    id: 'gr-l4-2',
     lessonId: 4,
     lessonLabelZh: '第4课',
-    lessonTitleAr: 'Chapter 4',
-    titleAr: 'Measure Words (个, 口) & 二 vs. 两',
-    titleZh: '量词“个 / 口”与“二 / 两”的区别',
-    formula: 'Number + Measure Word (个 / 口) + Noun',
+    titleAr: 'Cause & Effect (因为……所以……) and Adverb 更 (gèng)',
+    titleZh: '“因为……所以……”与“更”',
+    formula: '因为 + Reason, 所以 + Result  |  A + 更 + Adjective',
     explanationAr:
-      'In Chinese, a measure word links a number to a noun: 个 is the general measure word, while 口 counts family members. Always use 两 (not 二) for "two" directly before a measure word (两个人, 两口人, 两个小时).',
+      'Unlike English (which forbids "because...so"), Mandarin naturally pairs 因为 ("because") and 所以 ("therefore") in the same sentence. 更 ("even more") intensifies an adjective when comparing against another option.',
     examTrapTipAr:
-      'Exam trap: Use 二 for counting, dates, ordinals, and phone numbers (二月, 第二, 十二), and use 两 directly before measure words (两个, 两本, 两杯).',
+      'Exam Tip: Never mix 因为 with 但是, or 虽然 with 所以! Match 因为→所以 (cause→effect) and 虽然→但是 (concession→contrast).',
     examples: [
       {
-        id: 'g-4-2-e1',
-        hanzi: '我家有五口人：爸爸、妈妈、哥哥、妹妹和我。',
-        pinyin: 'Wǒ jiā yǒu wǔ kǒu rén: bàba, māma, gēge, mèimei hé wǒ.',
-        arabic: 'There are five people in my family: Dad, Mom, older brother, younger sister, and me.',
+        id: 'gr-l4-2-e1',
+        hanzi: '因为红色的很好看，所以我买了一条红色的裤子。',
+        pinyin: 'Yīnwèi hóngsè de hěn hǎokàn, suǒyǐ wǒ mǎi le yì tiáo hóngsè de kùzi.',
+        arabic: 'Because the red one looks great, I bought a pair of red pants.',
       },
       {
-        id: 'g-4-2-e2',
-        hanzi: '她有两个孩子，一个儿子，一个女儿。',
-        pinyin: 'Tā yǒu liǎng gè háizi, yí gè érzi, yí gè nǚ’ér.',
-        arabic: 'She has two children: one son and one daughter.',
-      },
-    ],
-  },
-  {
-    id: 'g-4-3',
-    lessonId: 4,
-    lessonLabelZh: '第4课',
-    lessonTitleAr: 'Chapter 4',
-    titleAr: 'Asking & Stating Age with 岁 and 多大',
-    titleZh: '年龄的提问与表达',
-    formula: 'Subject + (今年) + Number + 岁  |  Subject + 几岁 / 多大了？',
-    explanationAr:
-      'Ask a young child’s age (under 10) with 几岁, and ask older children or adults with 多大. State age directly with "Number + 岁" without 是 or 个.',
-    examTrapTipAr:
-      'Exam trap: 岁 acts as its own measure word — never insert 个 before 岁 and never use 是 before an age (incorrect: *我是二十个岁; correct: 我今年二十岁).',
-    examples: [
-      {
-        id: 'g-4-3-e1',
-        hanzi: '你女儿今年几岁了？— 她今年六岁。',
-        pinyin: 'Nǐ nǚ’ér jīnnián jǐ suì le? — Tā jīnnián liù suì.',
-        arabic: 'How old is your daughter this year? — She is six years old.',
-      },
-      {
-        id: 'g-4-3-e2',
-        hanzi: '他今年多大？— 他今年二十岁。',
-        pinyin: 'Tā jīnnián duō dà? — Tā jīnnián èrshí suì.',
-        arabic: 'How old is he this year? — He is twenty years old.',
+        id: 'gr-l4-2-e2',
+        hanzi: '我觉得黑色的比白色的更好看。',
+        pinyin: 'Wǒ juéde hēisè de bǐ báisè de gèng hǎokàn.',
+        arabic: 'I think the black one looks even better than the white one.',
       },
     ],
   },
 
-  // ==================== 第5课 ====================
+  // =========================================================================
+  // Chapter 5 — Visiting a Chinese Friend's Home for the First Time (第一次去中国朋友家)
+  // =========================================================================
   {
-    id: 'g-5-1',
+    id: 'gr-l5-1',
     lessonId: 5,
     lessonLabelZh: '第5课',
-    lessonTitleAr: 'Chapter 5',
-    titleAr: 'Expressing Dates & Days of the Week',
-    titleZh: '日期与星期的表达',
-    formula: '…年 + …月 + …日 / 号 + 星期一～六 / 星期日(天)',
+    titleAr: 'Directional Complements: 上来 / 下来 / 上去 / 下去 / 进来',
+    titleZh: '趋向补语“上来、下来、上去、下去、进来”',
+    formula: '上 / 下 / 进 / 出 + 来 (towards speaker) / 去 (away from speaker)',
     explanationAr:
-      'Chinese dates always move from largest to smallest unit: Year (年) → Month (月) → Day (号 in speech, 日 in writing) → Weekday (星期 + 1–6; Sunday is 星期日 or 星期天).',
+      'The first character states the vertical or spatial direction (上 up, 下 down, 进 in, 出 out), while the second character anchors perspective: 来 moves TOWARDS the speaker, and 去 moves AWAY from the speaker.',
     examTrapTipAr:
-      'Exam trap: Sunday is 星期日 or 星期天 — never *星期七! Months are simply "Number + 月" (九月 = September), and years are read digit by digit (2026年 = èr líng èr liù nián).',
+      'Exam Tip: Always ask "Where is the speaker standing?" If the speaker is downstairs calling upstairs, they say 快下来吧 ("come down to me") and 我不上去了 ("I won’t go up to you").',
     examples: [
       {
-        id: 'g-5-1-e1',
-        hanzi: '今天9月8号，星期天。',
-        pinyin: 'Jīntiān jiǔ yuè bā hào, Xīngqītiān.',
-        arabic: 'Today is September 8th, Sunday.',
+        id: 'gr-l5-1-e1',
+        hanzi: '家月，快下来吧，第一次去中国朋友家，别晚了。',
+        pinyin: 'Jiāyuè, kuài xiàlái ba, dì-yī cì qù Zhōngguó péngyou jiā, bié wǎn le.',
+        arabic: "Jiayue, hurry and come down—it's our first time visiting a Chinese friend's home, don't be late.",
       },
       {
-        id: 'g-5-1-e2',
-        hanzi: '明天星期一，我上班。',
-        pinyin: 'Míngtiān Xīngqīyī, wǒ shàngbān.',
-        arabic: 'Tomorrow is Monday; I go to work.',
+        id: 'gr-l5-1-e2',
+        hanzi: '还有时间，你上来吧。',
+        pinyin: 'Hái yǒu shíjiān, nǐ shànglái ba.',
+        arabic: "There's still time; come on up.",
+      },
+      {
+        id: 'gr-l5-1-e3',
+        hanzi: '我不上去了，就在下面等你。',
+        pinyin: 'Wǒ bú shàngqù le, jiù zài xiàmiàn děng nǐ.',
+        arabic: "I'm not going up; I'll just wait for you downstairs.",
       },
     ],
   },
   {
-    id: 'g-5-2',
+    id: 'gr-l5-2',
     lessonId: 5,
     lessonLabelZh: '第5课',
-    lessonTitleAr: 'Chapter 5',
-    titleAr: 'Nominal Predicate Sentences & Question Word 谁',
-    titleZh: '名词谓语句与疑问代词“谁”',
-    formula: 'Subject + Nominal Predicate (Date / Day / Age / Price)  |  谁 + Verb…？',
+    titleAr: 'Preposition 跟 (gēn) & Time Phrase 一会儿 (yíhuìr)',
+    titleZh: '介词“跟”与“一会儿”',
+    formula: 'Subject + 跟 + Person + (一起) + Verb  |  一会儿 + Verb / Verb + 一会儿',
     explanationAr:
-      'In nominal-predicate sentences, a noun phrase (date, day of the week, age, or price) serves directly as the predicate without 是 in affirmative statements, though 不是 is required in negation (今天不是星期五). Use 谁 ("who") to ask about people.',
+      '跟 means "with" when placed before a person + verb phrase (跟你一起走). 一会儿 before a verb means "in a little while / soon"; after a verb it indicates a short duration ("for a moment").',
     examTrapTipAr:
-      'Exam tip: When negating a date or weekday sentence, you must reintroduce 不是: never say *今天不星期天; say 今天不是星期天.',
+      'Exam Tip: Place 跟 + Person BEFORE the main verb (我跟朋友去酒店), never at the end of the sentence like English "go to the hotel with a friend".',
     examples: [
       {
-        id: 'g-5-2-e1',
-        hanzi: '今天星期几？— 今天星期日。',
-        pinyin: 'Jīntiān Xīngqī jǐ? — Jīntiān Xīngqīrì.',
-        arabic: 'What day of the week is today? — Today is Sunday.',
+        id: 'gr-l5-2-e1',
+        hanzi: '我跟朋友一起去买了礼物和奶茶。',
+        pinyin: 'Wǒ gēn péngyou yìqǐ qù mǎi le lǐwù hé nǎichá.',
+        arabic: 'I went with a friend to buy gifts and milk tea.',
       },
       {
-        id: 'g-5-2-e2',
-        hanzi: '谁会做中国菜？— 我妈妈会做。',
-        pinyin: 'Shéi huì zuò Zhōngguó cài? — Wǒ māma huì zuò.',
-        arabic: 'Who knows how to cook Chinese food? — My mom does.',
+        id: 'gr-l5-2-e2',
+        hanzi: '等一会儿，我马上就下来。',
+        pinyin: 'Děng yíhuìr, wǒ mǎshàng jiù xiàlái.',
+        arabic: "Wait a moment; I'll come right down.",
       },
     ],
   },
 
-  // ==================== 第6课 ====================
+  // =========================================================================
+  // Chapter 6 — Happy Birthday, Xiaoxue! (小雪，生日快乐！)
+  // =========================================================================
   {
-    id: 'g-6-1',
+    id: 'gr-l6-1',
     lessonId: 6,
     lessonLabelZh: '第6课',
-    lessonTitleAr: 'Chapter 6',
-    titleAr: 'Serial Verb Sentences (连动句): Purpose & Means',
-    titleZh: '连动句（目的与方式）',
-    formula: 'Subject + 去 / 来 + Place + Verb 2 (Purpose)  |  坐 + Transport + 去 + Place',
+    titleAr: 'Adverbial Marker 地 (de) vs. Attributive 的 & Complement 得',
+    titleZh: '结构助词“地”',
+    formula: 'Adjective / Reduplicated Adj + 地 + Verb',
     explanationAr:
-      'A serial verb sentence places two verbs in sequence for the same subject without a conjunction: the first verb states movement or method (去超市, 坐出租车) and the second states purpose or destination (买东西, 去西安饭店).',
+      '地 (de) connects a descriptive modifier (how an action is performed) to the verb that follows it—similar to English "-ly" (e.g., 高兴地打开礼物 "happily open the gift", 舒服地睡觉 "sleep comfortably").',
     examTrapTipAr:
-      'Exam trap: Chronological and logical order is strict! Means of transport (坐出租车) comes before going (去饭店), and going to a place (去超市) comes before the purpose (买水果). Never reverse them.',
+      'Exam Tip: Memorize the three "de" positions: 的 + Noun (漂亮的画笔), 地 + Verb (高兴地说), Verb + 得 + Complement (画得很好).',
     examples: [
       {
-        id: 'g-6-1-e1',
-        hanzi: '明天我想去超市买一些东西。',
-        pinyin: 'Míngtiān wǒ xiǎng qù chāoshì mǎi yìxiē dōngxi.',
-        arabic: 'Tomorrow I want to go to the supermarket to buy some things.',
+        id: 'gr-l6-1-e1',
+        hanzi: '小雪高兴地打开了生日礼物。',
+        pinyin: 'Xiǎoxuě gāoxìng de dǎkāi le shēngrì lǐwù.',
+        arabic: 'Xiaoxue happily opened her birthday gift.',
       },
       {
-        id: 'g-6-1-e2',
-        hanzi: '我们坐出租车去西安饭店吧。',
-        pinyin: 'Wǒmen zuò chūzūchē qù Xī’ān Fàndiàn ba.',
-        arabic: 'Let’s take a taxi to Xi’an Restaurant.',
+        id: 'gr-l6-1-e2',
+        hanzi: '她安安静静地画了一幅画。',
+        pinyin: 'Tā ān-ānjìngjìng de huà le yì fú huà.',
+        arabic: 'She quietly drew a picture.',
       },
     ],
   },
   {
-    id: 'g-6-2',
+    id: 'gr-l6-2',
     lessonId: 6,
     lessonLabelZh: '第6课',
-    lessonTitleAr: 'Chapter 6',
-    titleAr: 'Modal Verb 想 & Interrogative 怎么',
-    titleZh: '能愿动词“想”与疑问代词“怎么”',
-    formula: 'Subject + 想 / 不想 + Verb  |  Subject + 怎么 + Verb…？',
+    titleAr: 'Verb 过 (guò, to Celebrate/Spend) & Reduplicated Adjectives (大大的)',
+    titleZh: '动词“过”与形容词重叠',
+    formula: '过 + 生日 / 过年  |  AA + 的 + Noun (大大的蛋糕)',
     explanationAr:
-      'Place 想 before a verb to express desire or intention ("would like to / want to"), negated as 不想. Place 怎么 directly before a verb to ask how something is done or what mode of transport to use.',
+      'When pronounced in the 4th tone (guò) as a full verb, 过 means "to spend time / celebrate" (过生日, 过年). Doubling a single-syllable adjective with 的 (大大的, 长长的) adds warmth and vividness.',
     examTrapTipAr:
-      'Exam trap: Distinguish 怎么 (before a verb, asking method: 怎么去？) from 怎么样 (usually sentence-final, asking opinion or condition: 天气怎么样？).',
+      'Exam Tip: Distinguish verb 过 (guò, before a holiday/birthday: 过生日) from aspect particle 过 (guo, after a verb: 吃过鱼). Also never add 很 before reduplicated adjectives (*很大大的蛋糕 is wrong).',
     examples: [
       {
-        id: 'g-6-2-e1',
-        hanzi: '你明天想去哪儿？',
-        pinyin: 'Nǐ míngtiān xiǎng qù nǎr?',
-        arabic: 'Where would you like to go tomorrow?',
+        id: 'gr-l6-2-e1',
+        hanzi: '好的！我再给她买个大大的生日蛋糕。',
+        pinyin: 'Hǎo de! Wǒ zài gěi tā mǎi gè dàdà de shēngrì dàngāo.',
+        arabic: "Okay! I'll also buy her a big birthday cake.",
       },
       {
-        id: 'g-6-2-e2',
-        hanzi: '我们怎么去西安饭店？',
-        pinyin: 'Wǒmen zěnme qù Xī’ān Fàndiàn?',
-        arabic: 'How do we get to Xi’an Restaurant?',
+        id: 'gr-l6-2-e2',
+        hanzi: '我们今天给女儿过生日，做了鱼和肉。',
+        pinyin: 'Wǒmen jīntiān gěi nǚér guò shēngrì, zuò le yú hé ròu.',
+        arabic: 'We are celebrating our daughter’s birthday today and made fish and meat.',
       },
     ],
   },
 
-  // ==================== 第7课 ====================
+  // =========================================================================
+  // Chapter 7 — He Plays Basketball Very Well (他篮球打得很好)
+  // =========================================================================
   {
-    id: 'g-7-1',
+    id: 'gr-l7-1',
     lessonId: 7,
     lessonLabelZh: '第7课',
-    lessonTitleAr: 'Chapter 7',
-    titleAr: 'Telling Clock Time (点, 分, 半, 零)',
-    titleZh: '时间的表达（点、分、半、零）',
-    formula: 'Time of Day (早上/上午/中午/下午/晚上) + Hour 点 + Minutes 分 / 半',
+    titleAr: 'Complement of Degree with 得 (de)',
+    titleZh: '程度补语“得”',
+    formula: 'Subject + (Object) + Verb + 得 + 很/非常 + Adj  |  V + O + V + 得 + Adj',
     explanationAr:
-      'Express clock time with 点 for hours and 分 for minutes. Insert 零 before single-digit minutes (8:05 = 八点零五分). Use 半 for half-past (9:30 = 九点半), and always say 两点 for 2 o’clock.',
+      'To evaluate how well or how fast someone performs an action, place 得 after the verb followed by an adverb + adjective. If the verb has an object (打篮球), either repeat the verb (打篮球打得很好) or move the object forward (他篮球打得很好).',
     examTrapTipAr:
-      'Exam trap: 2 o’clock is 两点, never *二点! Time of day always precedes the clock hour (下午三点, never *三点下午). Also distinguish 分 (clock minute) from 分钟 (duration in minutes).',
+      'Exam Tip: NEVER leave the object between the verb and 得! *他打篮球得很好 is one of the most frequent HSK 2 exam mistakes — always say 他篮球打得很好 or 他打篮球打得很好.',
     examples: [
       {
-        id: 'g-7-1-e1',
-        hanzi: '现在几点？— 现在上午九点半。',
-        pinyin: 'Xiànzài jǐ diǎn? — Xiànzài shàngwǔ jiǔ diǎn bàn.',
-        arabic: 'What time is it now? — It is 9:30 in the morning.',
+        id: 'gr-l7-1-e1',
+        hanzi: '他篮球打得很好。',
+        pinyin: 'Tā lánqiú dǎ de hěn hǎo.',
+        arabic: 'He plays basketball very well.',
       },
       {
-        id: 'g-7-1-e2',
-        hanzi: '我下午两点零五分下课。',
-        pinyin: 'Wǒ xiàwǔ liǎng diǎn líng wǔ fēn xiàkè.',
-        arabic: 'My class finishes at 2:05 in the afternoon.',
+        id: 'gr-l7-1-e2',
+        hanzi: '她游泳游得非常快。',
+        pinyin: 'Tā yóuyǒng yóu de fēicháng kuài.',
+        arabic: 'She swims extremely fast.',
+      },
+      {
+        id: 'gr-l7-1-e3',
+        hanzi: '我足球踢得不太好。',
+        pinyin: 'Wǒ zúqiú tī de bú tài hǎo.',
+        arabic: "I don't play soccer very well.",
       },
     ],
   },
   {
-    id: 'g-7-2',
+    id: 'gr-l7-2',
     lessonId: 7,
     lessonLabelZh: '第7课',
-    lessonTitleAr: 'Chapter 7',
-    titleAr: 'Particles 吧 & 呢(2) and Position of Time Words',
-    titleZh: '语气助词“吧 / 呢(2)”与时间词的位置',
-    formula: 'Subject + Time + Verb + Object  |  Time + Subject + Verb',
+    titleAr: 'Directional Prepositions 从 (from) & 往 (towards)',
+    titleZh: '介词“从”与“往”',
+    formula: 'Subject + 从 + Starting Point + Verb  |  Subject + 往 + Direction + Verb',
     explanationAr:
-      'Time expressions (现在, 明天, 上午九点) sit either directly after the subject or at the very start of the sentence — never at the end! Sentence-final 吧 softens suggestions ("let’s..."), while 呢(2) affirms an ongoing or noteworthy fact.',
+      '从 marks where a movement or time period starts (从北京回来). 往 marks the direction towards which an action heads (往外跑, 往前走). Both prepositional phrases appear BEFORE the main verb.',
     examTrapTipAr:
-      'Exam trap: Never place a time word at the end of a sentence as in English (incorrect: *我去电影院晚上; correct: 我晚上去电影院 or 晚上我去电影院).',
+      'Exam Tip: Use 打 for hand-played ball games (打篮球) and 踢 for foot-played games (踢足球). Do not place 从/往 after the verb.',
     examples: [
       {
-        id: 'g-7-2-e1',
-        hanzi: '我们下午三点去电影院看电影吧！',
-        pinyin: 'Wǒmen xiàwǔ sān diǎn qù diànyǐngyuàn kàn diànyǐng ba!',
-        arabic: 'Let’s go to the cinema to watch a movie at 3:00 p.m.!',
+        id: 'gr-l7-2-e1',
+        hanzi: '安妮，你是什么时候从北京回来的？',
+        pinyin: 'Ānnī, nǐ shì shénme shíhou cóng Běijīng huílái de?',
+        arabic: 'Annie, when did you come back from Beijing?',
       },
       {
-        id: 'g-7-2-e2',
-        hanzi: '我爸爸晚上八点才下班呢。',
-        pinyin: 'Wǒ bàba wǎnshang bā diǎn cái xiàbān ne.',
-        arabic: 'My dad doesn’t get off work until 8:00 p.m.',
+        id: 'gr-l7-2-e2',
+        hanzi: '天中，你怎么一下课就往外跑？',
+        pinyin: 'Tiānzhōng, nǐ zěnme yí xiàkè jiù wǎng wài pǎo?',
+        arabic: 'Tianzhong, why did you run outside right after class ended?',
       },
     ],
   },
 
-  // ==================== 第8课 ====================
+  // =========================================================================
+  // Chapter 8 — Even Though You Forgot, I Remembered (虽然你忘了，但是我记得)
+  // =========================================================================
   {
-    id: 'g-8-1',
+    id: 'gr-l8-1',
     lessonId: 8,
     lessonLabelZh: '第8课',
-    lessonTitleAr: 'Chapter 8',
-    titleAr: 'Location Words (上, 下, 里, 外, 前, 后) & Preposition 在',
-    titleZh: '方位词与介词“在”',
-    formula: 'Noun + 上 / 下 / 里 / 外 / 前 / 后  |  Subject + 在 + Place + Verb',
+    titleAr: 'Comparative Sentences with 比 (bǐ)',
+    titleZh: '“比”字句',
+    formula: 'A + 比 + B + Adjective (+ 一点儿 / 多了)',
     explanationAr:
-      'Position words follow the reference noun (opposite of English prepositions): 桌子下 under the table, 房间外 outside the room, 学校前 in front of the school, 家里 inside the house. When a main verb is present, the location phrase "在 + Place" always precedes the verb.',
+      'To state that A exceeds B in some quality, place 比 between A and B followed directly by the adjective. Negate a 比 sentence with 不比 (not *比不) or use 没有 (Chapter 9).',
     examTrapTipAr:
-      'Exam trap: Never place "在 + Location" after the action verb! Incorrect: *医生工作在医院; correct: 医生在医院工作 (The doctor works at the hospital).',
+      'Exam Tip: NEVER put 很, 非常, or 真 directly before the adjective in a 比 sentence! *左边的比右边的很好看 is FALSE — use 左边的比右边的好看 or 更/多了.',
     examples: [
       {
-        id: 'g-8-1-e1',
-        hanzi: '小猫在桌子下。',
-        pinyin: 'Xiǎo māo zài zhuōzi xià.',
-        arabic: 'The little cat is under the table.',
+        id: 'gr-l8-1-e1',
+        hanzi: '我也觉得左边的比右边的好看。',
+        pinyin: 'Wǒ yě juéde zuǒbian de bǐ yòubian de hǎokàn.',
+        arabic: 'I also think the one on the left looks better than the one on the right.',
       },
       {
-        id: 'g-8-1-e2',
-        hanzi: '胡医生在医院工作。',
-        pinyin: 'Hú yīshēng zài yīyuàn gōngzuò.',
-        arabic: 'Dr. Hu works at the hospital.',
-      },
-      {
-        id: 'g-8-1-e3',
-        hanzi: '书店在学校前边。',
-        pinyin: 'Shūdiàn zài xuéxiào qiánbian.',
-        arabic: 'The bookstore is in front of the school.',
+        id: 'gr-l8-1-e2',
+        hanzi: '这个饭馆的菜比那个饭馆的好吃。',
+        pinyin: 'Zhège fànguǎn de cài bǐ nàge fànguǎn de hǎochī.',
+        arabic: "This restaurant's food is tastier than that restaurant's.",
       },
     ],
   },
   {
-    id: 'g-8-2',
+    id: 'gr-l8-2',
     lessonId: 8,
     lessonLabelZh: '第8课',
-    lessonTitleAr: 'Chapter 8',
-    titleAr: 'Modal Verb 能 (Practical Ability & Possibility)',
-    titleZh: '能愿动词“能”',
-    formula: 'Subject + 能 / 不能 + Verb + Object',
+    titleAr: 'Concessive Complex Sentences: 虽然……，但是……',
+    titleZh: '“虽然……，但是……”',
+    formula: '虽然 + Clause 1, 但是 + Clause 2',
     explanationAr:
-      'The modal verb 能 expresses practical ability or feasibility given current circumstances (whether you have time, health, or conditions to do something). Negate with 不能.',
+      '虽然 ("although/even though") introduces a conceded fact, and 但是 ("but/yet") introduces the contrasting result. Unlike English, Chinese uses BOTH conjunctions together in the same sentence.',
     examTrapTipAr:
-      'Exam trap: Contrast 会 (acquired skill learned through study: 会说汉语, 会做饭) with 能 (practical feasibility/circumstances: 今天不能去, 几点能到).',
+      'Exam Tip: If the subject is shared, it can come before or after 虽然 (虽然他很忙，但是… / 他虽然很忙，但是…). Never pair 虽然 with 所以!',
     examples: [
       {
-        id: 'g-8-2-e1',
-        hanzi: '你什么时候能到饭店？',
-        pinyin: 'Nǐ shénme shíhou néng dào fàndiàn?',
-        arabic: 'When can you arrive at the restaurant?',
+        id: 'gr-l8-2-e1',
+        hanzi: '虽然你忘了，但是我记得。',
+        pinyin: 'Suīrán nǐ wàng le, dànshì wǒ jìde.',
+        arabic: 'Even though you forgot, I remembered.',
       },
       {
-        id: 'g-8-2-e2',
-        hanzi: '医生很忙，中午不能回家吃午饭。',
-        pinyin: 'Yīshēng hěn máng, zhōngwǔ bù néng huí jiā chī wǔfàn.',
-        arabic: 'The doctor is very busy and cannot go home for lunch at noon.',
+        id: 'gr-l8-2-e2',
+        hanzi: '这部爱情片虽然有点儿长，但是很有意思。',
+        pinyin: 'Zhè bù àiqíngpiàn suīrán yǒudiǎnr cháng, dànshì hěn yǒu yìsi.',
+        arabic: 'Although this romance movie is a bit long, it is very interesting.',
       },
     ],
   },
 
-  // ==================== 第9课 ====================
+  // =========================================================================
+  // Chapter 9 — I'm Going to Buy a Cup of Bubble Tea (我去买杯奶茶)
+  // =========================================================================
   {
-    id: 'g-9-1',
+    id: 'gr-l9-1',
     lessonId: 9,
     lessonLabelZh: '第9课',
-    lessonTitleAr: 'Chapter 9',
-    titleAr: 'Existential Sentences (存现句) with 有 and 是',
-    titleZh: '存现句（“有”字句与“是”字句）',
-    formula: 'Place + 有 / 没有 + Indefinite Item  |  Place + 是 + Specific Item',
+    titleAr: 'Negative Comparisons with 没有……(那么) + Adj',
+    titleZh: '“没有”比较句',
+    formula: 'A + 没有 + B + (那么 / 这么) + Adjective',
     explanationAr:
-      'To state that something exists in a location, put the location first, followed by 有 ("there is/are") and the item. Use 是 instead when identifying specifically what occupies that spot.',
+      'The most natural way to say "A is not as [Adj] as B" in Mandarin is A 没有 B (那么) + Adj. Adding 那么 emphasizes the standard set by B.',
     examTrapTipAr:
-      'Exam trap: Do NOT put 在 before the location in a 有 existential sentence! Incorrect: *在椅子上有一本书; correct: 椅子上有一本书 (There is a book on the chair).',
+      'Exam Tip: Do NOT use 不 to negate a standard comparison (*A 不比 B 高 means "A is not taller than B — maybe equal"). For "not as tall as", always use A 没有 B 那么高.',
     examples: [
       {
-        id: 'g-9-1-e1',
-        hanzi: '学校前边有一家电影院。',
-        pinyin: 'Xuéxiào qiánbian yǒu yì jiā diànyǐngyuàn.',
-        arabic: 'There is a cinema in front of the school.',
+        id: 'gr-l9-1-e1',
+        hanzi: '儿子的个子没有他那么高，穿上就不会太好看。',
+        pinyin: 'Érzi de gèzi méiyǒu tā nàme gāo, chuān shàng jiù bú huì tài hǎokàn.',
+        arabic: "Our son isn't as tall as him, so putting them on wouldn't look that good.",
       },
       {
-        id: 'g-9-1-e2',
-        hanzi: '椅子上有一本书。',
-        pinyin: 'Yǐzi shàng yǒu yì běn shū.',
-        arabic: 'There is a book on the chair.',
-      },
-      {
-        id: 'g-9-1-e3',
-        hanzi: '房间外有一只小猫。',
-        pinyin: 'Fángjiān wài yǒu yì zhī xiǎo māo.',
-        arabic: 'There is a little cat outside the room.',
+        id: 'gr-l9-1-e2',
+        hanzi: '今天没有昨天那么冷。',
+        pinyin: 'Jīntiān méiyǒu zuótiān nàme lěng.',
+        arabic: "Today isn't as cold as yesterday.",
       },
     ],
   },
   {
-    id: 'g-9-2',
+    id: 'gr-l9-2',
     lessonId: 9,
     lessonLabelZh: '第9课',
-    lessonTitleAr: 'Chapter 9',
-    titleAr: 'Time-Before-Place Word Order & Ordinals with 第',
-    titleZh: '时间与地点状语语序及序数词“第”',
-    formula: 'Subject + Time + 在 + Place + Verb  |  第 + Number + MW + Noun',
+    titleAr: 'Expressing Distance with 离 (lí)',
+    titleZh: '介词“离”表示距离',
+    formula: 'Place A + 离 + Place B + 很近 / 很远 / 有点儿远',
     explanationAr:
-      'When both time and location appear in one sentence, time always precedes place (golden order: Subject → Time → Place → Verb). Form ordinal numbers (1st, 2nd, 3rd…) by placing 第 directly before the number.',
+      '离 ("away from") connects two locations to describe how close or far apart they are. It also works with time (离考试还有一周).',
     examTrapTipAr:
-      'Exam trap: Always keep Time before Place (我白天在学校读书), and remember "second" is always 第二, never *第两!',
+      'Exam Tip: Never use 从 for static distance! Say 咖啡店离这儿很近 (NOT *咖啡店从这儿很近).',
     examples: [
       {
-        id: 'g-9-2-e1',
-        hanzi: '我白天在学校学习，晚上在家看电视。',
-        pinyin: 'Wǒ báitiān zài xuéxiào xuéxí, wǎnshang zài jiā kàn diànshì.',
-        arabic: 'I study at school during the day and watch TV at home in the evening.',
+        id: 'gr-l9-2-e1',
+        hanzi: '咖啡店离这儿有点儿远。',
+        pinyin: 'Kāfēidiàn lí zhèr yǒudiǎnr yuǎn.',
+        arabic: 'The coffee shop is a bit far from here.',
       },
       {
-        id: 'g-9-2-e2',
-        hanzi: '这是我读的第一本中文书。',
-        pinyin: 'Zhè shì wǒ dú de dì-yī běn Zhōngwén shū.',
-        arabic: 'This is the first Chinese book I have read.',
+        id: 'gr-l9-2-e2',
+        hanzi: '这里离家很近，还是走路吧。',
+        pinyin: 'Zhèlǐ lí jiā hěn jìn, háishi zǒulù ba.',
+        arabic: "Here is very close to home—let's walk instead.",
       },
     ],
   },
 
-  // ==================== 第10课 ====================
+  // =========================================================================
+  // Chapter 10 — The Exam Is Coming (就要考试了)
+  // =========================================================================
   {
-    id: 'g-10-1',
+    id: 'gr-l10-1',
     lessonId: 10,
     lessonLabelZh: '第10课',
-    lessonTitleAr: 'Chapter 10',
-    titleAr: 'Expressing Chinese Currency & Prices (元/角/分 & 块/毛/分)',
-    titleZh: '人民币金额表达',
-    formula: '…元/块 + …角/毛 + …分  |  …多少钱？',
+    titleAr: 'Alternative Questions with 还是 (háishi) vs. Statements with 或者',
+    titleZh: '选择疑问句“还是”',
+    formula: '(是) + Option A + 还是 + Option B？',
     explanationAr:
-      'For the main unit (yuan), use 元 in formal writing and 块 in everyday speech; for tenths of a yuan, use 角 (formal) or 毛 (spoken); for cents, use 分. Ask prices with 多少钱 ("how much?").',
+      'Use 还是 ("or") to ask the listener to choose between two options. Because 还是 already turns the sentence into a question, never add 吗 at the end.',
     examTrapTipAr:
-      'Exam tip: When buying fruit, 1 斤 (jin) equals 500 grams (half a kilogram). Say 两块 for 2 yuan (not *二块), while 12 yuan is 十二块.',
+      'Exam Tip: NEVER put 吗 at the end of a 还是 question (*你喝茶还是喝咖啡吗？ is FALSE!). Use 还是 in questions and 或者 in declarative statements.',
     examples: [
       {
-        id: 'g-10-1-e1',
-        hanzi: '这些苹果多少钱一斤？— 六块五。',
-        pinyin: 'Zhèxiē píngguǒ duōshao qián yì jīn? — Liù kuài wǔ.',
-        arabic: 'How much are these apples per jin? — Six yuan fifty.',
+        id: 'gr-l10-1-e1',
+        hanzi: '妈妈，是您准备考试还是我准备考试？',
+        pinyin: 'Māma, shì nín zhǔnbèi kǎoshì háishi wǒ zhǔnbèi kǎoshì?',
+        arabic: 'Mom, is it you getting ready for the exam or me?',
       },
       {
-        id: 'g-10-1-e2',
-        hanzi: '这件衣服两百元，不贵。',
-        pinyin: 'Zhè jiàn yīfu liǎng bǎi yuán, bú guì.',
-        arabic: 'This piece of clothing is 200 yuan; it’s not expensive.',
+        id: 'gr-l10-1-e2',
+        hanzi: '你坐公交车还是打车去学校？',
+        pinyin: 'Nǐ zuò gōngjiāochē háishi dǎchē qù xuéxiào?',
+        arabic: 'Are you taking the bus or taking a taxi to school?',
       },
     ],
   },
   {
-    id: 'g-10-2',
+    id: 'gr-l10-2',
     lessonId: 10,
     lessonLabelZh: '第10课',
-    lessonTitleAr: 'Chapter 10',
-    titleAr: 'Adjectival Predicate Sentences & 怎么样',
-    titleZh: '形容词谓语句与“怎么样”',
-    formula: 'Subject + 很 / 非常 / 不 + Adjective  |  Subject + 怎么样？',
+    titleAr: 'Imminent Actions: 快要……了 / 就要……了',
+    titleZh: '“快要……了”与“就要……了”',
+    formula: 'Subject + 快要 + Verb + 了  |  (Specific Time) + 就要 + Verb + 了',
     explanationAr:
-      'Adjectives act directly as predicates without 是, but affirmative statements usually include a degree adverb like 很 or 非常 so the sentence does not sound contrastive. Place 怎么样 at the end to ask for an opinion or status.',
+      'Both 快要……了 and 就要……了 express that something is about to happen very soon. When a specific time word (明天, 下周) appears in the sentence, use 就要……了.',
     examTrapTipAr:
-      'Exam trap: To negate an adjective, put 不 directly before it without 很 (不贵, 不便宜); 不很 / 不太 softens the negation to "not very / not too".',
+      'Exam Tip: Classic HSK 2 trap — NEVER combine a specific time word with 快要! Say 明天就要考试了 (TRUE), NOT *明天快要考试了 (FALSE).',
     examples: [
       {
-        id: 'g-10-2-e1',
-        hanzi: '这件衣服怎么样？— 非常好看，也很便宜。',
-        pinyin: 'Zhè jiàn yīfu zěnmeyàng? — Fēicháng hǎokàn, yě hěn piányi.',
-        arabic: 'What do you think of these clothes? — Very stylish, and also very cheap.',
+        id: 'gr-l10-2-e1',
+        hanzi: '饭菜快要做好了，你叫弟弟一起去洗手吧。',
+        pinyin: 'Fàncài kuàiyào zuò hǎo le, nǐ jiào dìdi yìqǐ qù xǐshǒu ba.',
+        arabic: 'The meal is almost ready—tell your younger brother to go wash his hands together.',
       },
       {
-        id: 'g-10-2-e2',
-        hanzi: '那边的包子非常好吃。',
-        pinyin: 'Nàbiān de bāozi fēicháng hǎochī.',
-        arabic: 'The steamed buns over there are delicious.',
+        id: 'gr-l10-2-e2',
+        hanzi: '下周就要考试了，这些词要好好看看。',
+        pinyin: 'Xià zhōu jiùyào kǎoshì le, zhèxiē cí yào hǎohǎo kànkan.',
+        arabic: 'The exam is coming next week; you need to review these words carefully.',
       },
     ],
   },
 
-  // ==================== 第11课 ====================
+  // =========================================================================
+  // Chapter 11 — I Like Chinese Food the Most (我最喜欢吃中国菜)
+  // =========================================================================
   {
-    id: 'g-11-1',
+    id: 'gr-l11-1',
     lessonId: 11,
     lessonLabelZh: '第11课',
-    lessonTitleAr: 'Chapter 11',
-    titleAr: 'Progressive Aspect: Actions in Progress (在 / 正在 + Verb + 呢)',
-    titleZh: '动作的进行（在 / 正在……呢）',
-    formula: 'Subject + 在 / 正在 + Verb (+ Object) + (呢)  |  Negation: 没(在) + Verb',
+    titleAr: 'Continuous State Particle 着 (zhe)',
+    titleZh: '动态助词“着”',
+    formula: 'Subject + Verb + 着 (+ Object)  |  没(有) + Verb + 着',
     explanationAr:
-      'To show an action happening right now, put 在 or 正在 before the verb and optionally add 呢 at the end of the sentence. Negate ongoing actions with 没 (or 没在), dropping 呢.',
+      'Attached right after a verb, 着 (zhe) describes a sustained state, posture, or ongoing background condition (坐着 sitting, 开着 open, 下着雪 snowing).',
     examTrapTipAr:
-      'Exam trap: Negate the progressive aspect with 没, NOT 不! Incorrect: *他不在睡觉; correct: 他没在睡觉 or 他没睡觉呢.',
+      'Exam Tip: 着 shows an ongoing state/posture, NOT completed past experience (过). In negative sentences use 没(有) + Verb + 着 (门没开着).',
     examples: [
       {
-        id: 'g-11-1-e1',
-        hanzi: '还不知道，正在找呢。',
-        pinyin: 'Hái bù zhīdào, zhèngzài zhǎo ne.',
-        arabic: 'I don’t know yet — I’m looking for it right now.',
+        id: 'gr-l11-1-e1',
+        hanzi: '那你在这儿坐着，我去开车，一会儿送你去医院。',
+        pinyin: 'Nà nǐ zài zhèr zuòzhe, wǒ qù kāichē, yíhuìr sòng nǐ qù yīyuàn.',
+        arabic: "Then sit here; I'll go get the car and take you to the hospital in a little while.",
       },
       {
-        id: 'g-11-1-e2',
-        hanzi: '弟弟没起床呢，还在睡觉。',
-        pinyin: 'Dìdi méi qǐchuáng ne, hái zài shuìjiào.',
-        arabic: 'My younger brother hasn’t gotten up yet; he’s still sleeping.',
+        id: 'gr-l11-1-e2',
+        hanzi: '现在路上车多，还下着雪，我开慢一点儿。',
+        pinyin: 'Xiànzài lùshang chē duō, hái xiàzhe xuě, wǒ kāi màn yìdiǎnr.',
+        arabic: "There's lots of traffic on the road now and it's still snowing, so I'll drive a bit slower.",
       },
     ],
   },
   {
-    id: 'g-11-2',
+    id: 'gr-l11-2',
     lessonId: 11,
     lessonLabelZh: '第11课',
-    lessonTitleAr: 'Chapter 11',
-    titleAr: 'Affirmative–Negative Questions (正反问) & Modal Verb 要',
-    titleZh: '正反疑问句与能愿动词“要”',
-    formula: 'V不V / V没V / Adj不Adj  |  Subject + 要 + Verb / Object',
+    titleAr: 'Immediate Sequence (一……就……) & Superlative 最 (zuì)',
+    titleZh: '“一……就……”与副词“最”',
+    formula: 'Subject + 一 + Action 1 + 就 + Action 2  |  最 + Verb/Adj',
     explanationAr:
-      'Form A-not-A questions by pairing a verb or adjective with its negative form using 不 (present/habit) or 没 (past): 忙不忙？, 是不是？, 开车没开车？. The modal verb 要 expresses strong intent, ordering, or near-future plans.',
+      '一……就…… means "as soon as Action 1 happens, Action 2 happens immediately" (一动就疼, 一下课就往外跑). 最 ("most") precedes adjectives or mental verbs like 喜欢 to express the superlative.',
     examTrapTipAr:
-      'Exam trap: Never add 吗 to the end of an A-not-A (正反问) question! Incorrect: *你忙不忙吗？; correct: 你忙不忙？ (or 你忙吗？).',
+      'Exam Tip: When two clauses share the same subject, put the subject BEFORE 一 (我一动就疼). When there are two different subjects, place the second subject BEFORE 就 (我一进药店，他就看见我了).',
     examples: [
       {
-        id: 'g-11-2-e1',
-        hanzi: '你们学习忙不忙？',
-        pinyin: 'Nǐmen xuéxí máng bu máng?',
-        arabic: 'Are you busy with your studies?',
+        id: 'gr-l11-2-e1',
+        hanzi: '我现在不能动，一动就疼。',
+        pinyin: 'Wǒ xiànzài bù néng dòng, yí dòng jiù téng.',
+        arabic: "I can't move right now—it hurts as soon as I move.",
       },
       {
-        id: 'g-11-2-e2',
-        hanzi: '它是不是在超市后边？',
-        pinyin: 'Tā shì bu shì zài chāoshì hòubian?',
-        arabic: 'Isn’t it behind the supermarket?',
-      },
-      {
-        id: 'g-11-2-e3',
-        hanzi: '你开车没开车？— 我没开车。',
-        pinyin: 'Nǐ kāichē méi kāichē? — Wǒ méi kāichē.',
-        arabic: 'Did you drive your car or not? — I didn’t drive.',
+        id: 'gr-l11-2-e2',
+        hanzi: '我最喜欢吃中国菜。',
+        pinyin: 'Wǒ zuì xǐhuan chī Zhōngguó cài.',
+        arabic: 'I like eating Chinese food the most.',
       },
     ],
   },
 
-  // ==================== 第12课 ====================
+  // =========================================================================
+  // Chapter 12 — It's Much Colder Here Than in Beijing (这里比北京冷多了)
+  // =========================================================================
   {
-    id: 'g-12-1',
+    id: 'gr-l12-1',
     lessonId: 12,
     lessonLabelZh: '第12课',
-    lessonTitleAr: 'Chapter 12',
-    titleAr: 'Sentence-Final Change-of-State 了(1) & Its Negation',
-    titleZh: '句末语气助词“了(1)”（变化）',
-    formula: 'Affirmative: Clause + 了  |  Negative: Subject + 没(有) + Verb (no 了)',
+    titleAr: 'Specifying Degree in 比 Sentences (……多了 / ……一点儿)',
+    titleZh: '“比”字句的程度补语',
+    formula: 'A + 比 + B + Adjective + 多了 / 一点儿 / 得多',
     explanationAr:
-      'Sentence-final 了(1) marks a new situation or change of state (下雨了 it started raining, 天冷了 the weather got cold, 我生病了 I fell ill). When negating that an event happened, use 没 and omit 了.',
+      'To show a large or small difference in a 比 comparison, add 多了 ("much more") or 一点儿 ("a little more") AFTER the adjective—never before it.',
     examTrapTipAr:
-      'Classic exam trap: Never use 没 and 了 together in the same clause! Incorrect: *我昨天没去医院了; correct: 我昨天没去医院.',
+      'Exam Tip: Always put 多了 or 一点儿 AFTER the adjective (比北京冷多了). Never say *比北京很冷 or *比北京多了冷!',
     examples: [
       {
-        id: 'g-12-1-e1',
-        hanzi: '这里的天不太好，下雨了。',
-        pinyin: 'Zhèlǐ de tiān bú tài hǎo, xià yǔ le.',
-        arabic: 'The weather here isn’t great; it has started raining.',
+        id: 'gr-l12-1-e1',
+        hanzi: '我这里比北京冷多了，外边还正下着雪呢！',
+        pinyin: 'Wǒ zhèlǐ bǐ Běijīng lěng duō le, wàibian hái zhèng xiàzhe xuě ne!',
+        arabic: "It's much colder here than in Beijing, and it's snowing outside right now!",
       },
       {
-        id: 'g-12-1-e2',
-        hanzi: '我昨天去医院看病了。',
-        pinyin: 'Wǒ zuótiān qù yīyuàn kànbìng le.',
-        arabic: 'I went to the hospital to see a doctor yesterday.',
-      },
-      {
-        id: 'g-12-1-e3',
-        hanzi: '你昨天没来公司，生病了？',
-        pinyin: 'Nǐ zuótiān méi lái gōngsī, shēngbìng le?',
-        arabic: 'You didn’t come to the company yesterday — are you sick?',
+        id: 'gr-l12-1-e2',
+        hanzi: '坐地铁比坐公交车快一点儿。',
+        pinyin: 'Zuò dìtiě bǐ zuò gōngjiāochē kuài yìdiǎnr.',
+        arabic: 'Taking the subway is a little faster than taking the bus.',
       },
     ],
   },
   {
-    id: 'g-12-2',
+    id: 'gr-l12-2',
     lessonId: 12,
     lessonLabelZh: '第12课',
-    lessonTitleAr: 'Chapter 12',
-    titleAr: 'Exclamation 太……了, 有点儿 vs. 一点儿, and Subjectless Clauses',
-    titleZh: '“太……了”、有点儿 / 一点儿 与非主谓句',
-    formula: '太 + Adj + 了！  |  有点儿 + Adj  |  Verb + 一点儿 + Noun',
+    titleAr: 'Ongoing Action 正……着……呢 & Advice with 多/少 + Verb',
+    titleZh: '“正……着……呢”与“多/少 + 动词”',
+    formula: '正 + Verb + 着 (+ Object) + 呢  |  多 / 少 + Verb (+ 点儿 + Noun)',
     explanationAr:
-      'Use 太 + Adjective + 了 for strong exclamations (太冷了! Way too cold!). Subjectless sentences (非主谓句) state weather events directly with verb + object (下雨了, 下雪了).',
+      '正……着……呢 vividly highlights an action happening right at this very moment. Placing 多 ("more") or 少 ("less") directly before a verb gives practical everyday advice.',
     examTrapTipAr:
-      'Golden exam trap: 有点儿 precedes an adjective (often a complaint: 有点儿冷, 有点儿贵), while 一点儿 follows a verb before a noun or follows an adjective (喝一点儿水, 吃一点儿药).',
+      'Exam Tip: Remember to place 多/少 BEFORE the verb (多穿点儿衣服, 少出去), never after the verb (*穿多衣服 is unnatural in Mandarin).',
     examples: [
       {
-        id: 'g-12-2-e1',
-        hanzi: '昨天下雪了，太冷了！',
-        pinyin: 'Zuótiān xià xuě le, tài lěng le!',
-        arabic: 'It snowed yesterday — it’s freezing cold!',
+        id: 'gr-l12-2-e1',
+        hanzi: '天气不好，你去外面的时候多穿点儿衣服。',
+        pinyin: 'Tiānqì bù hǎo, nǐ qù wàimiàn de shíhou duō chuān diǎnr yīfu.',
+        arabic: "The weather isn't good; wear a bit more clothes when you go outside.",
       },
       {
-        id: 'g-12-2-e2',
-        hanzi: '雨有点儿大，我觉得很冷。',
-        pinyin: 'Yǔ yǒudiǎnr dà, wǒ juéde hěn lěng.',
-        arabic: 'The rain is a bit heavy; I feel very cold.',
-      },
-      {
-        id: 'g-12-2-e3',
-        hanzi: '你吃一点儿药，再多喝点儿热水。',
-        pinyin: 'Nǐ chī yìdiǎnr yào, zài duō hē diǎnr rè shuǐ.',
-        arabic: 'Take a little medicine, and drink some more hot water.',
+        id: 'gr-l12-2-e2',
+        hanzi: '一次多买点儿，阴天下雪什么的就少出去吧。',
+        pinyin: 'Yí cì duō mǎi diǎnr, yīntiān xiàxuě shénme de jiù shǎo chūqù ba.',
+        arabic: 'Buy a bit more at once, and go out less when it is cloudy or snowy.',
       },
     ],
   },
 
-  // ==================== 第13课 ====================
+  // =========================================================================
+  // Chapter 13 — We Love Attending Chinese Class (我们爱上中文课)
+  // =========================================================================
   {
-    id: 'g-13-1',
+    id: 'gr-l13-1',
     lessonId: 13,
     lessonLabelZh: '第13课',
-    lessonTitleAr: 'Chapter 13',
-    titleAr: 'Double-Object Sentences (双宾语句) with 给 and 问',
-    titleZh: '双宾语句（给 / 问）',
-    formula: 'Subject + 给 / 问 + Indirect Object (Person) + Direct Object (Thing)',
+    titleAr: 'Expressing Possibility (可能) & Wishes (希望)',
+    titleZh: '“可能”与“希望”',
+    formula: 'Subject + 可能 + Verb/Adj  |  Subject + 希望 + Clause',
     explanationAr:
-      'Verbs like 给 ("to give") and 问 ("to ask") take two consecutive objects without a preposition: the first object is always the person (recipient), and the second is the thing or question.',
+      '可能 ("maybe / probably") indicates uncertainty or likelihood and can appear before or after the subject. 希望 ("hope / wish") takes a clause expressing a hoped-for future state or outcome.',
     examTrapTipAr:
-      'Exam trap: Person always comes before thing! Correct: 给我一杯茶; incorrect: *给一杯茶我. Same for 问您一个问题 ("ask you a question").',
+      'Exam Tip: Unlike English "hope to", 希望 takes a full subject-verb clause naturally (我希望花店还有漂亮的花). Do not confuse 可能 (possibility) with 可以 (permission).',
     examples: [
       {
-        id: 'g-13-1-e1',
-        hanzi: '王老师，我可以再问您一个问题吗？',
-        pinyin: 'Wáng lǎoshī, wǒ kěyǐ zài wèn nín yí gè wèntí ma?',
-        arabic: 'Teacher Wang, may I ask you one more question?',
+        id: 'gr-l13-1-e1',
+        hanzi: '现在买花的人多，希望花店还有漂亮的花。',
+        pinyin: 'Xiànzài mǎi huā de rén duō, xīwàng huādiàn hái yǒu piàoliang de huā.',
+        arabic: 'Many people are buying flowers now; I hope the flower shop still has pretty flowers.',
       },
       {
-        id: 'g-13-1-e2',
-        hanzi: '请给我一杯牛奶。',
-        pinyin: 'Qǐng gěi wǒ yì bēi niúnǎi.',
-        arabic: 'Please give me a glass of milk.',
+        id: 'gr-l13-1-e2',
+        hanzi: '他今天没来上课，可能生病了。',
+        pinyin: 'Tā jīntiān méi lái shàngkè, kěnéng shēngbìng le.',
+        arabic: "He didn't come to class today; he might be sick.",
       },
     ],
   },
   {
-    id: 'g-13-2',
+    id: 'gr-l13-2',
     lessonId: 13,
     lessonLabelZh: '第13课',
-    lessonTitleAr: 'Chapter 13',
-    titleAr: 'Modal Verb 可以 & "Verb + 一下" (Brief / Polite Action)',
-    titleZh: '能愿动词“可以”与“动词 + 一下”',
-    formula: 'Subject + 可以 + Verb…吗？  |  Subject + Verb + 一下 (+ Object)',
+    titleAr: 'Localizers 上面 / 里面 & Double-Object Verb 告诉',
+    titleZh: '方位词“上面、里面”与动词“告诉”',
+    formula: 'Noun + (的) + 上面 / 里面  |  Subject + 告诉 + Person + Fact',
     explanationAr:
-      'Use 可以 to politely request or grant permission ("May I...?"); refuse politely with 不能 or 不可以. Placing 一下 after a verb softens a request or indicates a brief, casual action ("take a quick look / ask briefly").',
+      'Location words like 上面 ("on top of") and 里面 ("inside") follow the noun they refer to (在本子上面写, 它的里面). 告诉 ("tell") takes two objects directly without 给: 告诉 + Person + Message.',
     examTrapTipAr:
-      'Exam tip: Negate permission requests with 不能 or 不可以 (never *没可以). Also note that 看一下 has nearly the same soft tone as 看看 ("take a quick look").',
+      'Exam Tip: Never add 给 after 告诉! Say 告诉我你的名字 (TRUE), NOT *告诉给我 (FALSE). Also note 笔 means both "pen" (Ch. 10) and "stroke of a character" (Ch. 13).',
     examples: [
       {
-        id: 'g-13-2-e1',
-        hanzi: '你可以打电话问一下。',
-        pinyin: 'Nǐ kěyǐ dǎ diànhuà wèn yíxià.',
-        arabic: 'You can give them a quick call to ask.',
+        id: 'gr-l13-2-e1',
+        hanzi: '现在我来说，你们在本子上面写。',
+        pinyin: 'Xiànzài wǒ lái shuō, nǐmen zài běnzi shàngmiàn xiě.',
+        arabic: "Now I'll speak, and you write on your notebooks.",
       },
       {
-        id: 'g-13-2-e2',
-        hanzi: '我看一下。请给我一杯茶。',
-        pinyin: 'Wǒ kàn yíxià. Qǐng gěi wǒ yì bēi chá.',
-        arabic: 'Let me take a look. Please give me a cup of tea.',
+        id: 'gr-l13-2-e2',
+        hanzi: '“洗手间”的“间”字写错了，它的里面是“日”，不是“口”。',
+        pinyin: '“Xǐshǒujiān” de “jiān” zì xiě cuò le, tā de lǐmiàn shì “rì”, bú shì “kǒu”.',
+        arabic: "The character 'jiān' in 'restroom' is written wrong—inside it is 'rì', not 'kǒu'.",
       },
     ],
   },
 
-  // ==================== 第14课 ====================
+  // =========================================================================
+  // Chapter 14 — It's Boring to Celebrate the Spring Festival Alone (一个人过年多没意思啊)
+  // =========================================================================
   {
-    id: 'g-14-1',
+    id: 'gr-l14-1',
     lessonId: 14,
     lessonLabelZh: '第14课',
-    lessonTitleAr: 'Chapter 14',
-    titleAr: 'Completion Aspect Particle 了(2) Directly After the Verb',
-    titleZh: '动态助词“了(2)”（动作完成）',
-    formula: 'Subject + Verb + 了 + (Number + MW / Modifier) + Object',
+    titleAr: 'Existential Sentences with Verb + 着',
+    titleZh: '“动词 + 着”存现句',
+    formula: 'Location + Verb + 着 + Indefinite Person/Thing',
     explanationAr:
-      'Place 了(2) directly after the verb to emphasize that the action was completed. When the object carries a quantifier or modifier (一个电影, 一些水果), post-verb 了(2) alone completes the sentence.',
+      'To describe someone or something situated in a place (standing, sitting, wearing, holding), start with the Location (NO 在!), followed by Verb + 着 + an indefinite noun phrase (一个人, 一个黑色的包).',
     examTrapTipAr:
-      'Exam trap: To negate a completed past action, place 没 before the verb and drop 了(2) completely! Incorrect: *我没看了一个电影; correct: 我没看电影.',
+      'Exam Tip: Do NOT put 在 before the location in a Verb+着 existential sentence! Say 楼下站着一个人 (TRUE), NOT *在楼下站着一个人 (FALSE).',
     examples: [
       {
-        id: 'g-14-1-e1',
-        hanzi: '我看了一个电影。',
-        pinyin: 'Wǒ kànle yí gè diànyǐng.',
-        arabic: 'I watched a movie.',
+        id: 'gr-l14-1-e1',
+        hanzi: '王老师，你家楼下站着一个人。',
+        pinyin: 'Wáng lǎoshī, nǐ jiā lóuxià zhànzhe yí gè rén.',
+        arabic: 'Teacher Wang, there is someone standing downstairs outside your home.',
       },
       {
-        id: 'g-14-1-e2',
-        hanzi: '去年我和男朋友去了西安。',
-        pinyin: 'Qùnián wǒ hé nánpéngyou qùle Xī’ān.',
-        arabic: 'Last year my boyfriend and I went to Xi’an.',
+        id: 'gr-l14-1-e2',
+        hanzi: '那个人穿着黑色的裤子，手里还拿着一个黑色的包。',
+        pinyin: 'Nàge rén chuānzhe hēisè de kùzi, shǒulǐ hái názhe yí gè hēisè de bāo.',
+        arabic: 'That person is wearing black pants and holding a black bag in their hand.',
       },
     ],
   },
   {
-    id: 'g-14-2',
+    id: 'gr-l14-2',
     lessonId: 14,
     lessonLabelZh: '第14课',
-    lessonTitleAr: 'Chapter 14',
-    titleAr: 'Separable Verbs (离合词) & 都 with Negation (都不 vs. 不都)',
-    titleZh: '离合词与“都不 / 不都”',
-    formula: 'Separable Verb (V + O): 上课 / 睡觉 / 说话  |  都不 (none) vs. 不都 (not all)',
+    titleAr: 'Exclamations with 多 + Adj + 啊 & Polite Measure Word 位',
+    titleZh: '感叹句“多……啊”与量词“位”',
+    formula: 'Subject + 多 + Adjective + 啊！  |  这 / 那 + 位 (+ Noun)',
     explanationAr:
-      'Separable verbs (离合词) consist of a built-in verb + object pair (上课, 睡觉, 说话, 读书, 开车). They cannot take a second direct object immediately after them, and modifiers can be inserted between the two syllables (睡了一会儿觉, 上汉语课). With 都: 都不 means "none / all not", whereas 不都 means "not all (only some)".',
+      '多 (duō) before an adjective with sentence-final 啊 expresses strong feeling ("how ...! / so ...!"). 位 (wèi) is the polite measure word for people when introducing or addressing guests and teachers.',
     examTrapTipAr:
-      'Sharp exam trap: Distinguish "我们都不去" (None of us are going) from "我们不都去" (Not all of us are going — only some). For prohibitions, use 不要 + Verb (请大家不要说话!).',
+      'Exam Tip: Do not confuse interrogative 多 (多高 "how tall?") with exclamatory 多……啊 (多没意思啊 "how boring!"). Use 位 only for people, never objects.',
     examples: [
       {
-        id: 'g-14-2-e1',
-        hanzi: '请大家不要说话！',
-        pinyin: 'Qǐng dàjiā búyào shuōhuà!',
-        arabic: 'Everyone, please don’t talk!',
+        id: 'gr-l14-2-e1',
+        hanzi: '就要过年了，你一个人在这儿多没意思啊！',
+        pinyin: 'Jiùyào guònián le, nǐ yí gè rén zài zhèr duō méi yìsi a!',
+        arabic: 'Spring Festival is coming soon—how boring it is for you here all alone!',
       },
       {
-        id: 'g-14-2-e2',
-        hanzi: '我们都会写这些汉字了。',
-        pinyin: 'Wǒmen dōu huì xiě zhèxiē Hànzì le.',
-        arabic: 'We can all write these Chinese characters now.',
-      },
-      {
-        id: 'g-14-2-e3',
-        hanzi: '明年女儿上中学，儿子也上小学了。',
-        pinyin: 'Míngnián nǚ’ér shàng zhōngxué, érzi yě shàng xiǎoxué le.',
-        arabic: 'Next year our daughter starts middle school, and our son has started elementary school too.',
+        id: 'gr-l14-2-e2',
+        hanzi: '一飞，你旁边这位是？',
+        pinyin: 'Yīfēi, nǐ pángbiān zhè wèi shì?',
+        arabic: 'Yifei, who is this person next to you?',
       },
     ],
   },
 
-  // ==================== 第15课 ====================
+  // =========================================================================
+  // Chapter 15 — I Want to Go to China Again (我想再去一次中国)
+  // =========================================================================
   {
-    id: 'g-15-1',
+    id: 'gr-l15-1',
     lessonId: 15,
     lessonLabelZh: '第15课',
-    lessonTitleAr: 'Chapter 15',
-    titleAr: 'Coordinate Compound Sentences (……，还 / 也……)',
-    titleZh: '并列复句（……，还 / 也……）',
-    formula: 'Clause 1，还 / 也 + Clause 2 (Addition & Reinforcement)',
+    titleAr: 'Repetition: 再 (zài, Future) vs. 又 (yòu, Past/Realized)',
+    titleZh: '副词“再”与“又”',
+    formula: '想 / 要 + 再 + Verb + Number + 次  |  又 + Verb + 了',
     explanationAr:
-      'Link two parallel qualities or actions of the same subject using 也 ("also") for equality or 还 ("in addition / moreover") to reinforce and add a further positive detail.',
+      'Both 再 and 又 mean "again", but they split cleanly by time: use 再 for an action that has NOT happened yet (future plans, wishes, requests), and 又 for a repeated action that has ALREADY happened.',
     examTrapTipAr:
-      'Exam tip: Note that 都, 还, and 也 all sit directly before the verb or adjective in the second clause (这些菜都好吃，还很好看), never before the subject.',
+      'Exam Tip: Classic HSK 2 test pair! 我想再去一次中国 (future wish → 再) vs. 昨天他又迟到了 (past fact → 又). Never say *我想又去一次中国.',
     examples: [
       {
-        id: 'g-15-1-e1',
-        hanzi: '这些菜都好吃，还很好看。',
-        pinyin: 'Zhèxiē cài dōu hǎochī, hái hěn hǎokàn.',
-        arabic: 'All of these dishes are delicious, and they look great too.',
+        id: 'gr-l15-1-e1',
+        hanzi: '我很想去中国，虽然去过一次，但是很想再去一次。',
+        pinyin: 'Wǒ hěn xiǎng qù Zhōngguó, suīrán qù guo yí cì, dànshì hěn xiǎng zài qù yí cì.',
+        arabic: "I really want to go to China; although I've been once, I really want to go again.",
       },
       {
-        id: 'g-15-1-e2',
-        hanzi: '我爱吃中国菜，也喜欢做。',
-        pinyin: 'Wǒ ài chī Zhōngguó cài, yě xǐhuan zuò.',
-        arabic: 'I love eating Chinese food, and I enjoy cooking it too.',
+        id: 'gr-l15-1-e2',
+        hanzi: '考完试了，我现在可以出国旅游了。',
+        pinyin: 'Kǎo wán shì le, wǒ xiànzài kěyǐ chūguó lǚyóu le.',
+        arabic: 'The exam is over, and now I can travel abroad.',
       },
     ],
   },
   {
-    id: 'g-15-2',
+    id: 'gr-l15-2',
     lessonId: 15,
     lessonLabelZh: '第15课',
-    lessonTitleAr: 'Chapter 15',
-    titleAr: 'Expressing Time Duration (小时, 时间) & Travel Plans',
-    titleZh: '时量表达与出行计划',
-    formula: '…到 + Destination + 要 + Number + 个小时  |  Time + Subject + 去 + Place',
+    titleAr: 'Two-Syllable Verb Reduplication (ABAB) & 好像 (seem / be like)',
+    titleZh: '双音节动词重叠与“好像”',
+    formula: 'AB → ABAB (介绍介绍)  |  A + 好像 + B (一样)',
     explanationAr:
-      'To express how long a trip or task takes, use 要 ("to take / require") followed by the duration (e.g., 九个小时 nine hours). Notice that 小时 requires the measure word 个 after a number.',
+      'Doubling a two-syllable verb in ABAB form (介绍介绍, 休息休息, 准备准备) softens the tone ("give a bit of an introduction / take a quick rest"). 好像 expresses resemblance or impression ("seem / look like").',
     examTrapTipAr:
-      'Exam trap: 小时 always takes 个 (一个小时, 两个小时, 几个小时), unlike 天 (day) and 年 (year), which never take 个 (三天, 两年).',
+      'Exam Tip: Two-syllable VERBS reduplicate as ABAB (介绍介绍, NOT *介介绍绍), whereas two-syllable ADJECTIVES reduplicate as AABB (高高兴兴).',
     examples: [
       {
-        id: 'g-15-2-e1',
-        hanzi: '你们的飞机到北京要几个小时？— 九个小时。',
-        pinyin: 'Nǐmen de fēijī dào Běijīng yào jǐ gè xiǎoshí? — Jiǔ gè xiǎoshí.',
-        arabic: 'How many hours does your flight to Beijing take? — Nine hours.',
+        id: 'gr-l15-2-e1',
+        hanzi: '我的高中同学就在颐和园上班，可以让他给你好好介绍介绍。',
+        pinyin: 'Wǒ de gāozhōng tóngxué jiù zài Yíhé Yuán shàngbān, kěyǐ ràng tā gěi nǐ hǎohǎo jièshào jièshào.',
+        arabic: 'My high school classmate works at the Summer Palace; we can have him give you a good introduction.',
       },
       {
-        id: 'g-15-2-e2',
-        hanzi: '前几年我去了西安，今年我也想去北京。',
-        pinyin: 'Qián jǐ nián wǒ qùle Xī’ān, jīnnián wǒ yě xiǎng qù Běijīng.',
-        arabic: 'A few years ago I went to Xi’an; this year I want to go to Beijing too.',
-      },
-      {
-        id: 'g-15-2-e3',
-        hanzi: '明天我去大兴机场接家人。',
-        pinyin: 'Míngtiān wǒ qù Dàxīng Jīchǎng jiē jiārén.',
-        arabic: 'Tomorrow I’m going to Daxing Airport to pick up my family.',
+        id: 'gr-l15-2-e2',
+        hanzi: '飞机在天上飞，好像一只大鸟。',
+        pinyin: 'Fēijī zài tiānshàng fēi, hǎoxiàng yì zhī dà niǎo.',
+        arabic: 'The airplane flies in the sky, looking just like a big bird.',
       },
     ],
   },

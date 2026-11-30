@@ -3,27 +3,31 @@
 
 @layer base {
   :root {
-    --canvas: #F9F6F0;
+    --canvas: #EDF2EE;
     --surface: #FFFFFF;
-    --surface-muted: #F2ECE1;
+    --surface-muted: #E3EBE5;
     --ink: #1C1917;
-    --ink-muted: #57534E;
-    --border-hairline: rgba(28, 25, 23, 0.12);
-    --cinnabar: #B91C1C;
-    --cinnabar-hover: #991B1B;
+    --ink-muted: #4E5B53;
+    --border-hairline: rgba(20, 48, 32, 0.14);
+    --bamboo: #14532D;
+    --bamboo-hover: #0D3B20;
+    --cinnabar: #14532D;
+    --cinnabar-hover: #0D3B20;
     --gold: #D97706;
     --jade: #15803D;
   }
 
   .dark {
-    --canvas: #121110;
-    --surface: #1E1C1A;
-    --surface-muted: #292623;
+    --canvas: #0B110D;
+    --surface: #141E18;
+    --surface-muted: #1C2921;
     --ink: #F5F2EB;
-    --ink-muted: #A8A29E;
-    --border-hairline: rgba(245, 242, 235, 0.12);
-    --cinnabar: #EF4444;
-    --cinnabar-hover: #DC2626;
+    --ink-muted: #A3B0A7;
+    --border-hairline: rgba(232, 240, 234, 0.14);
+    --bamboo: #38B76E;
+    --bamboo-hover: #166534;
+    --cinnabar: #38B76E;
+    --cinnabar-hover: #166534;
     --gold: #F59E0B;
     --jade: #22C55E;
   }
@@ -33,6 +37,11 @@
     background-color: var(--canvas);
     color: var(--ink);
     scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4, button {
@@ -42,6 +51,15 @@
   .dark body {
     letter-spacing: 0.01em;
   }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 .font-hanzi {
@@ -93,6 +111,11 @@
   position: relative;
   border: 1px solid var(--border-hairline);
   background-color: var(--surface);
+  box-shadow: 0 1px 3px rgba(20, 48, 32, 0.06);
+}
+
+.dark .neo-frame {
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
 }
 
 .neo-frame::before,
@@ -126,15 +149,15 @@
   opacity: 0.85;
 }
 
-/* Traditional square cinnabar seal mark */
+/* Traditional square bamboo seal mark */
 .cinnabar-seal {
-  border: 1.5px solid var(--cinnabar);
-  color: var(--cinnabar);
-  box-shadow: inset 0 0 0 1px rgba(185, 28, 28, 0.12);
+  border: 1.5px solid var(--bamboo);
+  color: var(--bamboo);
+  box-shadow: inset 0 0 0 1px rgba(20, 83, 45, 0.16);
 }
 
 .dark .cinnabar-seal {
-  box-shadow: inset 0 0 0 1px rgba(239, 68, 68, 0.2);
+  box-shadow: inset 0 0 0 1px rgba(56, 183, 110, 0.24);
 }
 
 /* Delicate rice-paper grain subtle overlay */
@@ -173,6 +196,11 @@
   @page {
     size: A3 landscape;
     margin: 6mm;
+  }
+
+  @page a4-portrait {
+    size: A4 portrait;
+    margin: 9mm;
   }
 
   html,
@@ -390,6 +418,7 @@
   }
 
   .vocab-cat-print-sheet {
+    page: a4-portrait;
     width: 100% !important;
     background: #ffffff !important;
     color: #000000 !important;
@@ -592,9 +621,65 @@
     color: #111111 !important;
   }
 
+  /* Compact 2-Chinese-Sentences-Per-Line B&W High-Contrast Print Table */
+  .dlg-compact-print-table td.dlg-compact-cell {
+    padding: 2.5px 4.5px !important;
+    vertical-align: top !important;
+    text-align: left !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .dlg-compact-hanzi {
+    font-size: 9.5pt !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    color: #000000 !important;
+  }
+
+  .dlg-compact-pinyin {
+    font-size: 7.5pt !important;
+    line-height: 1.2 !important;
+    color: #111111 !important;
+    margin-top: 1px !important;
+  }
+
+  .dlg-compact-meaning {
+    font-size: 8pt !important;
+    line-height: 1.25 !important;
+    color: #000000 !important;
+    margin-top: 1.5px !important;
+  }
+
+  .grammar-print-compact {
+    margin-bottom: 3.5mm !important;
+  }
+
+  .grammar-print-compact .grammar-print-head {
+    padding: 3px 6px !important;
+    font-size: 9.2pt !important;
+  }
+
+  .grammar-print-compact .grammar-print-body {
+    padding: 4px 6px !important;
+  }
+
+  .grammar-print-compact .grammar-print-formula,
+  .grammar-print-compact .grammar-print-exp,
+  .grammar-print-compact .grammar-print-trap {
+    font-size: 8.2pt !important;
+    margin-bottom: 3px !important;
+    padding: 2.5px 5px !important;
+  }
+
+  .grammar-print-compact .grammar-print-exp {
+    padding: 0 !important;
+  }
+
   /* Exam Night Vault & Confusables Cheat Sheet B&W A4 Print */
   .vault-print-sheet,
   .confusables-print-sheet {
+    page: a4-portrait;
     width: 100% !important;
     background: #ffffff !important;
     color: #000000 !important;

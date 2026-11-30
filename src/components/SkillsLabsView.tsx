@@ -109,12 +109,12 @@ export function SkillsLabsView({
   ];
 
   return (
-    <section className="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-10 space-y-6">
+    <section className="mx-auto max-w-6xl px-3 sm:px-5 lg:px-6 py-6 sm:py-8 lg:py-10 space-y-5 sm:space-y-6">
       {/* Main header for interactive skills labs */}
       <div className="no-print neo-frame rounded-xl p-6 sm:p-7 space-y-5">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 text-xs font-bold text-[#B91C1C] dark:text-[#EF4444]">
+            <div className="inline-flex items-center gap-2 text-xs font-bold text-[#14532D] dark:text-[#38B76E]">
               <span
                 aria-hidden="true"
                 className="cinnabar-seal font-hanzi w-6 h-6 flex items-center justify-center text-xs rounded-[3px]"
@@ -150,17 +150,17 @@ export function SkillsLabsView({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => handleSelectTab(tab.id)}
-                className={`text-left rounded-lg p-4 border transition-all duration-150 flex items-start gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B91C1C] dark:focus-visible:ring-[#EF4444] ${
+                className={`text-left rounded-lg p-4 border transition-all duration-150 flex items-start gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14532D] dark:focus-visible:ring-[#38B76E] ${
                   isActive
-                    ? 'border-[#B91C1C] dark:border-[#EF4444] bg-[#B91C1C]/8 dark:bg-[#EF4444]/14 shadow-xs'
-                    : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] hover:border-[#B91C1C]/40 dark:hover:border-[#EF4444]/40'
+                    ? 'border-[#14532D] dark:border-[#38B76E] bg-[#14532D]/8 dark:bg-[#38B76E]/14 shadow-xs'
+                    : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] hover:border-[#14532D]/40 dark:hover:border-[#38B76E]/40'
                 }`}
               >
                 <span
                   className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${
                     isActive
-                      ? 'bg-[#B91C1C] dark:bg-[#EF4444] text-white'
-                      : 'bg-[#F9F6F0] dark:bg-[#292623] text-[#57534E] dark:text-[#A8A29E]'
+                      ? 'bg-[#14532D] dark:bg-[#166534] text-white'
+                      : 'bg-[#EDF2EE] dark:bg-[#1C2921] text-[#57534E] dark:text-[#A8A29E]'
                   }`}
                 >
                   <Icon className="w-5 h-5" />
@@ -169,7 +169,7 @@ export function SkillsLabsView({
                   <span
                     className={`block text-sm font-bold ${
                       isActive
-                        ? 'text-[#B91C1C] dark:text-[#EF4444]'
+                        ? 'text-[#14532D] dark:text-[#38B76E]'
                         : 'text-[#1C1917] dark:text-[#F5F2EB]'
                     }`}
                   >

@@ -114,13 +114,13 @@ export function AnalyticsView({ onStartMistakeReview }: AnalyticsViewProps) {
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.2 }}
-      className="mx-auto max-w-6xl px-4 sm:px-6 py-10 space-y-10"
+      className="mx-auto max-w-6xl px-3 sm:px-5 lg:px-6 py-6 sm:py-8 lg:py-10 space-y-6 sm:space-y-8 lg:space-y-10"
     >
       {/* Student Profile Header */}
       <div className="neo-frame rounded-xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-4">
-          <div className="cinnabar-seal w-14 h-14 rounded-lg flex items-center justify-center bg-[#B91C1C]/5 dark:bg-[#EF4444]/10 shrink-0">
-            <Award className="w-7 h-7 text-[#B91C1C] dark:text-[#EF4444]" />
+          <div className="cinnabar-seal w-14 h-14 rounded-lg flex items-center justify-center bg-[#14532D]/5 dark:bg-[#38B76E]/10 shrink-0">
+            <Award className="w-7 h-7 text-[#14532D] dark:text-[#38B76E]" />
           </div>
           <div>
             <div className="flex items-center gap-2 text-xs text-[#57534E] dark:text-[#A8A29E] mb-1">
@@ -139,7 +139,7 @@ export function AnalyticsView({ onStartMistakeReview }: AnalyticsViewProps) {
             <button
               type="button"
               onClick={onStartMistakeReview}
-              className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] rounded-lg bg-[#B91C1C] hover:bg-[#991B1B] dark:bg-[#EF4444] dark:hover:bg-[#DC2626] text-white text-xs font-bold transition-colors self-start sm:self-end"
+              className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] rounded-lg bg-[#14532D] hover:bg-[#0D3B20] dark:bg-[#166534] dark:hover:bg-[#14532D] text-white text-xs font-bold transition-colors self-start sm:self-end"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Review Mistakes ({mistakesCount})</span>
@@ -176,7 +176,7 @@ export function AnalyticsView({ onStartMistakeReview }: AnalyticsViewProps) {
           return (
             <div
               key={kpi.label}
-              className="rounded-xl border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-white dark:bg-[#1E1C1A] p-5 flex flex-col justify-between"
+              className="rounded-xl border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-white dark:bg-[#141E18] p-5 flex flex-col justify-between"
             >
               <div className="flex items-center justify-between gap-2 mb-3">
                 <span className="text-xs font-semibold text-[#57534E] dark:text-[#A8A29E]">
@@ -197,7 +197,7 @@ export function AnalyticsView({ onStartMistakeReview }: AnalyticsViewProps) {
       </div>
 
       {/* Time Spent by Drill Mode */}
-      <div className="rounded-xl border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-white dark:bg-[#1E1C1A] p-6 sm:p-8 space-y-5">
+      <div className="rounded-xl border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-white dark:bg-[#141E18] p-6 sm:p-8 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#1C1917]/10 dark:border-[#F5F2EB]/10 pb-4">
           <div className="flex items-center gap-2.5">
             <Clock className="w-5 h-5 text-[#D97706] dark:text-[#F59E0B] shrink-0" />
@@ -222,7 +222,7 @@ export function AnalyticsView({ onStartMistakeReview }: AnalyticsViewProps) {
             return (
               <div
                 key={dt}
-                className="rounded-lg border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-[#F9F6F0]/60 dark:bg-[#121110]/60 p-4 space-y-2.5"
+                className="rounded-lg border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-[#EDF2EE]/60 dark:bg-[#0B110D]/60 p-4 space-y-2.5"
               >
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-sm font-bold text-[#1C1917] dark:text-[#F5F2EB]">
@@ -250,7 +250,7 @@ export function AnalyticsView({ onStartMistakeReview }: AnalyticsViewProps) {
       </div>
 
       {/* Chapter-by-Chapter Breakdown (1..15) */}
-      <div className="rounded-xl border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-white dark:bg-[#1E1C1A] p-6 sm:p-8 space-y-5">
+      <div className="rounded-xl border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-white dark:bg-[#141E18] p-6 sm:p-8 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#1C1917]/10 dark:border-[#F5F2EB]/10 pb-4">
           <h2 className="text-lg font-bold text-[#1C1917] dark:text-[#F5F2EB]">
             Progress &amp; Accuracy by Chapter
@@ -273,7 +273,7 @@ export function AnalyticsView({ onStartMistakeReview }: AnalyticsViewProps) {
                 className="py-4 grid grid-cols-1 md:grid-cols-12 items-center gap-4"
               >
                 <div className="md:col-span-4 flex items-center gap-3">
-                  <span className="font-hanzi w-9 h-9 rounded-md border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#F9F6F0] dark:bg-[#121110] flex items-center justify-center text-sm font-bold shrink-0">
+                  <span className="font-hanzi w-9 h-9 rounded-md border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#EDF2EE] dark:bg-[#0B110D] flex items-center justify-center text-sm font-bold shrink-0">
                     {chapter.chineseNumeral}
                   </span>
                   <div className="min-w-0">
@@ -298,7 +298,7 @@ export function AnalyticsView({ onStartMistakeReview }: AnalyticsViewProps) {
                       className={`h-full rounded-full transition-all duration-300 ${
                         completion === 100
                           ? 'bg-[#15803D] dark:bg-[#22C55E]'
-                          : 'bg-[#B91C1C] dark:bg-[#EF4444]'
+                          : 'bg-[#14532D] dark:bg-[#38B76E]'
                       }`}
                       style={{ width: `${completion}%` }}
                     />
@@ -337,7 +337,7 @@ export function AnalyticsView({ onStartMistakeReview }: AnalyticsViewProps) {
       </div>
 
       {/* Accuracy Across All 11 Drill Types */}
-      <div className="rounded-xl border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-white dark:bg-[#1E1C1A] p-6 sm:p-8 space-y-5">
+      <div className="rounded-xl border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-white dark:bg-[#141E18] p-6 sm:p-8 space-y-5">
         <h2 className="text-lg font-bold text-[#1C1917] dark:text-[#F5F2EB] border-b border-[#1C1917]/10 dark:border-[#F5F2EB]/10 pb-4">
           Accuracy by Drill Mode
         </h2>
@@ -355,7 +355,7 @@ export function AnalyticsView({ onStartMistakeReview }: AnalyticsViewProps) {
                 className={`rounded-lg border p-4 space-y-2 ${
                   isWeakest
                     ? 'border-[#B91C1C]/35 dark:border-[#EF4444]/40 bg-[#B91C1C]/5 dark:bg-[#EF4444]/8'
-                    : 'border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-[#F9F6F0]/60 dark:bg-[#121110]/60'
+                    : 'border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-[#EDF2EE]/60 dark:bg-[#0B110D]/60'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">

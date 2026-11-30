@@ -280,7 +280,7 @@ export function RubyChinese({
               {partIdx < parts.length - 1 && (
                 <span className="inline-flex items-end mx-1.5">
                   {blankPlaceholder ?? (
-                    <span className="inline-block min-w-[3.4rem] px-2 py-0.5 text-center border-b-2 border-[#B91C1C] dark:border-[#EF4444] text-[#B91C1C] dark:text-[#EF4444] font-bold">
+                    <span className="inline-block min-w-[3.4rem] px-2 py-0.5 text-center border-b-2 border-[#14532D] dark:border-[#38B76E] text-[#14532D] dark:text-[#38B76E] font-bold">
                       （　）
                     </span>
                   )}

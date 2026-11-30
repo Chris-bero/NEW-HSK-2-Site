@@ -60,7 +60,7 @@ const STYLE_CONFIG: Record<
       'border-[#D97706]/35 dark:border-[#F59E0B]/35 bg-[#FFFBEB] dark:bg-[#451A03]/55 text-[#78350F] dark:text-[#FEF3C7]',
     labelClass: 'text-[#B45309] dark:text-[#FBBF24]',
     ctaClass:
-      'bg-[#B45309] hover:bg-[#92400E] dark:bg-[#F59E0B] dark:hover:bg-[#D97706] text-white dark:text-[#121110]',
+      'bg-[#B45309] hover:bg-[#92400E] dark:bg-[#F59E0B] dark:hover:bg-[#D97706] text-white dark:text-[#0B110D]',
   },
   promo: {
     label: 'Notice',
@@ -69,7 +69,7 @@ const STYLE_CONFIG: Record<
       'border-[#15803D]/30 dark:border-[#22C55E]/35 bg-[#F0FDF4] dark:bg-[#052E16]/55 text-[#14532D] dark:text-[#DCFCE7]',
     labelClass: 'text-[#15803D] dark:text-[#4ADE80]',
     ctaClass:
-      'bg-[#15803D] hover:bg-[#166534] dark:bg-[#22C55E] dark:hover:bg-[#16A34A] text-white dark:text-[#121110]',
+      'bg-[#15803D] hover:bg-[#166534] dark:bg-[#22C55E] dark:hover:bg-[#16A34A] text-white dark:text-[#0B110D]',
   },
 };
 
@@ -137,7 +137,7 @@ export function TeacherBroadcastBanner() {
       aria-live="polite"
       className={`no-print border-b transition-colors ${config.barClass}`}
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+      <div className="mx-auto max-w-6xl px-3 sm:px-5 lg:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
         <div className="flex items-center gap-2.5 min-w-0 flex-1">
           <Icon className={`w-4 h-4 shrink-0 ${config.labelClass}`} aria-hidden="true" />
           <p className="text-xs sm:text-sm font-medium leading-relaxed min-w-0">

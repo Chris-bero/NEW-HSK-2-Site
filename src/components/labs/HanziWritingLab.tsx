@@ -204,7 +204,7 @@ export function HanziWritingLab({
       strokeAnimationSpeed: 1.0,
       delayBetweenStrokes: 260,
       strokeColor: isDark ? '#F5F2EB' : '#1C1917',
-      radicalColor: isDark ? '#EF4444' : '#B91C1C',
+      radicalColor: isDark ? '#38B76E' : '#14532D',
       highlightColor: isDark ? '#F59E0B' : '#D97706',
       outlineColor: isDark ? '#3B3631' : '#D6D0C4',
       drawingColor: isDark ? '#22C55E' : '#15803D',
@@ -311,7 +311,7 @@ export function HanziWritingLab({
   return (
     <div className="space-y-6">
       {/* Chapter selector bar */}
-      <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] p-4 sm:p-5 space-y-3">
+      <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] p-4 sm:p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-xs font-bold text-[#57534E] dark:text-[#A8A29E]">
             Select a chapter to practice writing its vocabulary:
@@ -332,10 +332,10 @@ export function HanziWritingLab({
                 onClick={() => handleSelectChapter(ch)}
                 className={`inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] rounded-lg border text-xs font-bold transition-colors whitespace-nowrap tabular-nums ${
                   !unlocked
-                    ? 'border-[#D97706]/25 dark:border-[#F59E0B]/25 bg-[#F2ECE1]/60 dark:bg-[#181614] text-[#57534E] dark:text-[#A8A29E] hover:border-[#D97706]/55'
+                    ? 'border-[#D97706]/25 dark:border-[#F59E0B]/25 bg-[#E3EBE5]/60 dark:bg-[#131C17] text-[#57534E] dark:text-[#A8A29E] hover:border-[#D97706]/55'
                     : isActive
-                      ? 'border-[#B91C1C] dark:border-[#EF4444] bg-[#B91C1C] dark:bg-[#EF4444] text-white'
-                      : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#F9F6F0] dark:bg-[#141312] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#B91C1C]/45'
+                      ? 'border-[#14532D] dark:border-[#38B76E] bg-[#14532D] dark:bg-[#166534] text-white'
+                      : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#EDF2EE] dark:bg-[#101813] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#14532D]/45'
                 }`}
               >
                 {!unlocked && (
@@ -351,8 +351,8 @@ export function HanziWritingLab({
       {/* Main workspace: interactive canvas first on mobile + chapter vocabulary list */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Sidebar: chapter vocabulary list */}
-        <aside className="order-2 lg:order-1 lg:col-span-4 rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] overflow-hidden">
-          <div className="px-4 py-3 bg-[#F2ECE1]/75 dark:bg-[#25221F] border-b border-[#1C1917]/10 dark:border-[#F5F2EB]/10 flex items-center justify-between">
+        <aside className="order-2 lg:order-1 lg:col-span-4 rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] overflow-hidden">
+          <div className="px-4 py-3 bg-[#E3EBE5]/75 dark:bg-[#25221F] border-b border-[#1C1917]/10 dark:border-[#F5F2EB]/10 flex items-center justify-between">
             <h3 className="text-sm font-bold text-[#1C1917] dark:text-[#F5F2EB]">
               {activeChapter.titleAr} Vocabulary
             </h3>
@@ -371,8 +371,8 @@ export function HanziWritingLab({
                   onClick={() => handleSelectWord(word)}
                   className={`w-full text-left px-4 py-3 flex items-center justify-between gap-3 transition-colors ${
                     isSelected
-                      ? 'bg-[#B91C1C]/10 dark:bg-[#EF4444]/15 border-l-4 border-[#B91C1C] dark:border-[#EF4444]'
-                      : 'hover:bg-[#F9F6F0] dark:hover:bg-[#25221F]'
+                      ? 'bg-[#14532D]/10 dark:bg-[#38B76E]/15 border-l-4 border-[#14532D] dark:border-[#38B76E]'
+                      : 'hover:bg-[#EDF2EE] dark:hover:bg-[#25221F]'
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
@@ -396,7 +396,7 @@ export function HanziWritingLab({
         </aside>
 
         {/* Drawing & stroke-order lab (米字格) */}
-        <div className="order-1 lg:order-2 lg:col-span-8 rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] p-5 sm:p-6 space-y-6">
+        <div className="order-1 lg:order-2 lg:col-span-8 rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] p-5 sm:p-6 space-y-6">
           {/* Active word card + audio + character selector */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#1C1917]/10 dark:border-[#F5F2EB]/10">
             <div className="space-y-1.5">
@@ -404,7 +404,7 @@ export function HanziWritingLab({
                 <span className="font-hanzi text-3xl font-bold text-[#1C1917] dark:text-[#F5F2EB]">
                   {activeWord?.hanzi}
                 </span>
-                <span className="font-pinyin text-base font-bold text-[#B91C1C] dark:text-[#EF4444]">
+                <span className="font-pinyin text-base font-bold text-[#14532D] dark:text-[#38B76E]">
                   {activeWord?.pinyin}
                 </span>
               </div>
@@ -419,8 +419,8 @@ export function HanziWritingLab({
                 onClick={() => handlePlayAudio(1.0)}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg border text-xs font-bold tabular-nums transition-colors ${
                   speakingRate === 1.0
-                    ? 'border-[#B91C1C] dark:border-[#EF4444] bg-[#B91C1C] dark:bg-[#EF4444] text-white'
-                    : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#F9F6F0] dark:bg-[#141312] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#B91C1C]/50'
+                    ? 'border-[#14532D] dark:border-[#38B76E] bg-[#14532D] dark:bg-[#166534] text-white'
+                    : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#EDF2EE] dark:bg-[#101813] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#14532D]/50'
                 }`}
               >
                 <Volume2 className="w-4 h-4 shrink-0" />
@@ -432,8 +432,8 @@ export function HanziWritingLab({
                 onClick={() => handlePlayAudio(0.7)}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg border text-xs font-bold tabular-nums transition-colors ${
                   speakingRate === 0.7
-                    ? 'border-[#D97706] dark:border-[#F59E0B] bg-[#D97706] dark:bg-[#F59E0B] text-white dark:text-[#121110]'
-                    : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#F9F6F0] dark:bg-[#141312] text-[#57534E] dark:text-[#A8A29E] hover:border-[#D97706]/50'
+                    ? 'border-[#D97706] dark:border-[#F59E0B] bg-[#D97706] dark:bg-[#F59E0B] text-white dark:text-[#0B110D]'
+                    : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#EDF2EE] dark:bg-[#101813] text-[#57534E] dark:text-[#A8A29E] hover:border-[#D97706]/50'
                 }`}
               >
                 <span>Slow 0.7x</span>
@@ -456,8 +456,8 @@ export function HanziWritingLab({
                     onClick={() => setSelectedCharIdx(idx)}
                     className={`font-hanzi w-12 h-12 rounded-lg border text-2xl font-bold flex items-center justify-center transition-all ${
                       isSelected
-                        ? 'border-[#B91C1C] dark:border-[#EF4444] bg-[#B91C1C] dark:bg-[#EF4444] text-white shadow-xs'
-                        : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#F9F6F0] dark:bg-[#141312] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#B91C1C]/50'
+                        ? 'border-[#14532D] dark:border-[#38B76E] bg-[#14532D] dark:bg-[#166534] text-white shadow-xs'
+                        : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#EDF2EE] dark:bg-[#101813] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#14532D]/50'
                     }`}
                   >
                     {ch}
@@ -469,7 +469,7 @@ export function HanziWritingLab({
             {strokeCount !== null && (
               <div className="inline-flex items-center gap-2 text-xs font-bold text-[#57534E] dark:text-[#A8A29E] tabular-nums">
                 <span>Stroke count:</span>
-                <span className="px-2.5 py-1 rounded-md bg-[#F2ECE1] dark:bg-[#292623] text-[#1C1917] dark:text-[#F5F2EB]">
+                <span className="px-2.5 py-1 rounded-md bg-[#E3EBE5] dark:bg-[#1C2921] text-[#1C1917] dark:text-[#F5F2EB]">
                   {strokeCount} {strokeCount === 1 ? 'stroke' : 'strokes'}
                 </span>
               </div>
@@ -481,7 +481,7 @@ export function HanziWritingLab({
             {/* 米字格 Mizige grid */}
             <div className="flex flex-col items-center gap-3 shrink-0">
               <div
-                className="relative w-[260px] h-[260px] md:w-[300px] md:h-[300px] rounded-xl border-2 border-[#B91C1C]/45 dark:border-[#EF4444]/45 bg-[#FCFBF8] dark:bg-[#161513] overflow-hidden select-none touch-none shadow-xs"
+                className="relative w-[260px] h-[260px] md:w-[300px] md:h-[300px] rounded-xl border-2 border-[#14532D]/45 dark:border-[#38B76E]/45 bg-[#F7FAF7] dark:bg-[#121A16] overflow-hidden select-none touch-none shadow-xs"
                 dir="ltr"
               >
                 {/* Traditional 米字格 grid lines */}
@@ -497,7 +497,7 @@ export function HanziWritingLab({
                     y2="260"
                     stroke="currentColor"
                     strokeDasharray="5,5"
-                    className="text-[#B91C1C]/20 dark:text-[#EF4444]/20"
+                    className="text-[#14532D]/20 dark:text-[#38B76E]/20"
                     strokeWidth="1"
                   />
                   <line
@@ -507,7 +507,7 @@ export function HanziWritingLab({
                     y2="260"
                     stroke="currentColor"
                     strokeDasharray="5,5"
-                    className="text-[#B91C1C]/20 dark:text-[#EF4444]/20"
+                    className="text-[#14532D]/20 dark:text-[#38B76E]/20"
                     strokeWidth="1"
                   />
                   <line
@@ -517,7 +517,7 @@ export function HanziWritingLab({
                     y2="260"
                     stroke="currentColor"
                     strokeDasharray="4,4"
-                    className="text-[#B91C1C]/30 dark:text-[#EF4444]/30"
+                    className="text-[#14532D]/30 dark:text-[#38B76E]/30"
                     strokeWidth="1"
                   />
                   <line
@@ -527,7 +527,7 @@ export function HanziWritingLab({
                     y2="130"
                     stroke="currentColor"
                     strokeDasharray="4,4"
-                    className="text-[#B91C1C]/30 dark:text-[#EF4444]/30"
+                    className="text-[#14532D]/30 dark:text-[#38B76E]/30"
                     strokeWidth="1"
                   />
                 </svg>
@@ -539,8 +539,8 @@ export function HanziWritingLab({
                 />
 
                 {isLoadingChar && (
-                  <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#FCFBF8]/85 dark:bg-[#161513]/85 gap-2">
-                    <Loader2 className="w-6 h-6 animate-spin text-[#B91C1C] dark:text-[#EF4444]" />
+                  <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#F7FAF7]/85 dark:bg-[#121A16]/85 gap-2">
+                    <Loader2 className="w-6 h-6 animate-spin text-[#14532D] dark:text-[#38B76E]" />
                     <span className="text-xs font-semibold text-[#57534E] dark:text-[#A8A29E]">
                       Loading character strokes...
                     </span>
@@ -548,7 +548,7 @@ export function HanziWritingLab({
                 )}
 
                 {loadError && (
-                  <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#FCFBF8]/95 dark:bg-[#161513]/95 p-4 text-center gap-2">
+                  <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#F7FAF7]/95 dark:bg-[#121A16]/95 p-4 text-center gap-2">
                     <span className="font-hanzi text-5xl font-bold text-[#1C1917] dark:text-[#F5F2EB]">
                       {activeChar}
                     </span>
@@ -561,7 +561,7 @@ export function HanziWritingLab({
 
               <p className="text-[11px] text-[#57534E] dark:text-[#A8A29E] text-center">
                 Red strokes automatically highlight the character's{' '}
-                <strong className="text-[#B91C1C] dark:text-[#EF4444]">Radical</strong>
+                <strong className="text-[#14532D] dark:text-[#38B76E]">Radical</strong>
               </p>
             </div>
 
@@ -573,8 +573,8 @@ export function HanziWritingLab({
                   onClick={handleAnimateStrokes}
                   className={`inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[46px] rounded-lg text-sm font-bold transition-colors ${
                     canvasMode === 'animate'
-                      ? 'bg-[#B91C1C] hover:bg-[#991B1B] dark:bg-[#EF4444] dark:hover:bg-[#DC2626] text-white'
-                      : 'border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#F9F6F0] dark:bg-[#141312] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#B91C1C]/50'
+                      ? 'bg-[#14532D] hover:bg-[#0D3B20] dark:bg-[#166534] dark:hover:bg-[#14532D] text-white'
+                      : 'border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#EDF2EE] dark:bg-[#101813] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#14532D]/50'
                   }`}
                 >
                   <Play className="w-4 h-4 shrink-0" />
@@ -586,8 +586,8 @@ export function HanziWritingLab({
                   onClick={handleStartQuiz}
                   className={`inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[46px] rounded-lg text-sm font-bold transition-colors ${
                     canvasMode === 'quiz'
-                      ? 'bg-[#15803D] hover:bg-[#166534] dark:bg-[#22C55E] dark:text-[#121110] text-white'
-                      : 'border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#F9F6F0] dark:bg-[#141312] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#15803D]/50'
+                      ? 'bg-[#15803D] hover:bg-[#166534] dark:bg-[#22C55E] dark:text-[#0B110D] text-white'
+                      : 'border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#EDF2EE] dark:bg-[#101813] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#15803D]/50'
                   }`}
                 >
                   <PenTool className="w-4 h-4 shrink-0" />
@@ -599,7 +599,7 @@ export function HanziWritingLab({
                 <button
                   type="button"
                   onClick={() => setShowOutline((prev) => !prev)}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#F9F6F0] dark:bg-[#141312] text-xs font-bold text-[#57534E] dark:text-[#A8A29E] hover:text-[#1C1917] dark:hover:text-[#F5F2EB]"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#EDF2EE] dark:bg-[#101813] text-xs font-bold text-[#57534E] dark:text-[#A8A29E] hover:text-[#1C1917] dark:hover:text-[#F5F2EB]"
                 >
                   {showOutline ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                   <span>{showOutline ? 'Hide Outline (Memory Mode)' : 'Show Guide Outline'}</span>
@@ -609,7 +609,7 @@ export function HanziWritingLab({
                   <button
                     type="button"
                     onClick={handleStartQuiz}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#1E1C1A] text-xs font-bold text-[#57534E] dark:text-[#A8A29E] hover:text-[#B91C1C]"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#141E18] text-xs font-bold text-[#57534E] dark:text-[#A8A29E] hover:text-[#14532D]"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span>Clear Canvas</span>
@@ -623,7 +623,7 @@ export function HanziWritingLab({
                   className={`rounded-xl border p-4 space-y-2.5 ${
                     quizCompleted
                       ? 'border-[#15803D]/40 dark:border-[#22C55E]/40 bg-[#15803D]/10 dark:bg-[#22C55E]/15'
-                      : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#F9F6F0] dark:bg-[#141312]'
+                      : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#EDF2EE] dark:bg-[#101813]'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -668,7 +668,7 @@ export function HanziWritingLab({
                       <button
                         type="button"
                         onClick={handleNextCharOrWord}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#15803D] hover:bg-[#166534] dark:bg-[#22C55E] dark:text-[#121110] text-white text-xs font-bold"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#15803D] hover:bg-[#166534] dark:bg-[#22C55E] dark:text-[#0B110D] text-white text-xs font-bold"
                       >
                         <span>
                           {selectedCharIdx + 1 < hanziChars.length
@@ -688,7 +688,7 @@ export function HanziWritingLab({
                   )}
                 </div>
               ) : (
-                <div className="rounded-xl border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-[#F9F6F0] dark:bg-[#141312] p-4 space-y-1.5 text-xs text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+                <div className="rounded-xl border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-[#EDF2EE] dark:bg-[#101813] p-4 space-y-1.5 text-xs text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
                   <p className="font-bold text-[#1C1917] dark:text-[#F5F2EB]">
                     How to master Hanzi stroke order
                   </p>

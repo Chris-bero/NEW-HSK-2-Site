@@ -256,16 +256,16 @@ export function resolveCourseConfig(overrides: CourseConfigOverrides = {}): Cour
  */
 const COURSE_CONFIG_OVERRIDES: CourseConfigOverrides = {
   levelNumber: 2,
-  levelCode: 'HSK 2',
-  standardLabel: 'HSK 3.0',
-  levelTitle: 'HSK 3.0 Level 2',
-  displayTitle: 'HSK 3.0 Level 2 Practice Portal',
-  shortTitle: 'HSK 3.0 · Level 2',
+  levelCode: 'HSK 2 3.0',
+  standardLabel: 'HSK 2 3.0',
+  levelTitle: 'HSK 2 3.0',
+  displayTitle: 'HSK 2 3.0 Practice Portal',
+  shortTitle: 'HSK 2 3.0',
   curriculumBadge: 'Elementary Curriculum',
   subtitle:
-    'Your focused workspace for daily HSK 3.0 Level 2 training — master Chinese characters, tones, listening comprehension, and sentence construction with instant chapter analytics.',
+    'Your focused workspace for daily HSK 2 3.0 training — master Chinese characters, tones, listening comprehension, and sentence construction with instant chapter analytics.',
   loginTagline:
-    'A journey of a thousand miles begins with a single step — structured daily practice for HSK 2 mastery.',
+    'A journey of a thousand miles begins with a single step — structured daily practice for HSK 2 3.0 mastery.',
   instructorName: 'Course Instructor',
   language: 'en',
   direction: 'ltr',

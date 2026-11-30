@@ -134,7 +134,7 @@ export function ChaptersGridView({ onSelectChapter }: ChaptersGridViewProps) {
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.2 }}
-      className="mx-auto max-w-6xl px-4 sm:px-6 py-10 space-y-7"
+      className="mx-auto max-w-6xl px-3 sm:px-5 lg:px-6 py-6 sm:py-8 lg:py-10 space-y-5 sm:space-y-7"
     >
       {/* Section Header */}
       <div className="space-y-5 border-b border-[#1C1917]/10 dark:border-[#F5F2EB]/10 pb-6">
@@ -184,18 +184,18 @@ export function ChaptersGridView({ onSelectChapter }: ChaptersGridViewProps) {
           </div>
 
           {/* Curriculum Progress Summary */}
-          <div className="w-full lg:w-72 rounded-xl border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-white dark:bg-[#1E1C1A] px-4 py-3.5 space-y-2 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
+          <div className="w-full lg:w-72 rounded-xl border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-white dark:bg-[#141E18] px-4 py-3.5 space-y-2 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
             <div className="flex items-baseline justify-between gap-2 text-xs tabular-nums">
               <span className="font-semibold text-[#57534E] dark:text-[#A8A29E]">
                 Curriculum Mastery
               </span>
-              <span className="text-base font-bold text-[#15803D] dark:text-[#22C55E]">
+              <span className="text-base font-bold text-[#14532D] dark:text-[#38B76E]">
                 {analytics.overallProgressPercent}%
               </span>
             </div>
             <div className="h-1.5 w-full rounded-full bg-[#1C1917]/8 dark:bg-[#F5F2EB]/10 overflow-hidden">
               <div
-                className="h-full rounded-full bg-[#15803D] dark:bg-[#22C55E] transition-all duration-300"
+                className="h-full rounded-full bg-[#14532D] dark:bg-[#38B76E] transition-all duration-300"
                 style={{ width: `${analytics.overallProgressPercent}%` }}
               />
             </div>
@@ -213,7 +213,7 @@ export function ChaptersGridView({ onSelectChapter }: ChaptersGridViewProps) {
           <div
             role="tablist"
             aria-label="Filter chapters by status"
-            className="inline-flex flex-wrap items-center gap-1.5 p-1 rounded-lg border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-[#F2ECE1]/80 dark:bg-[#1A1816]"
+            className="inline-flex flex-wrap items-center gap-1.5 p-1 rounded-lg border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-[#E3EBE5]/80 dark:bg-[#1A1816]"
           >
             {filterTabs.map((tab) => {
               const isActive = activeFilter === tab.id;
@@ -226,7 +226,7 @@ export function ChaptersGridView({ onSelectChapter }: ChaptersGridViewProps) {
                   onClick={() => setActiveFilter(tab.id)}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[34px] rounded-md text-xs font-bold transition-colors whitespace-nowrap tabular-nums ${
                     isActive
-                      ? 'bg-white dark:bg-[#2A2724] text-[#B91C1C] dark:text-[#EF4444] shadow-xs'
+                      ? 'bg-white dark:bg-[#1C2921] text-[#14532D] dark:text-[#38B76E] shadow-xs'
                       : 'text-[#57534E] dark:text-[#A8A29E] hover:text-[#1C1917] dark:hover:text-[#F5F2EB]'
                   }`}
                 >
@@ -234,7 +234,7 @@ export function ChaptersGridView({ onSelectChapter }: ChaptersGridViewProps) {
                   <span
                     className={`text-[11px] font-semibold ${
                       isActive
-                        ? 'text-[#B91C1C]/80 dark:text-[#EF4444]/85'
+                        ? 'text-[#14532D]/80 dark:text-[#38B76E]/85'
                         : 'text-[#57534E]/75 dark:text-[#A8A29E]/75'
                     }`}
                   >
@@ -253,7 +253,7 @@ export function ChaptersGridView({ onSelectChapter }: ChaptersGridViewProps) {
 
       {/* 15 Chapters Grid */}
       {filteredChapters.length === 0 ? (
-        <div className="rounded-xl border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-white dark:bg-[#1E1C1A] p-10 text-center space-y-3">
+        <div className="rounded-xl border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-white dark:bg-[#141E18] p-10 text-center space-y-3">
           <p className="text-base font-bold text-[#1C1917] dark:text-[#F5F2EB]">
             No chapters match this filter yet
           </p>
@@ -263,7 +263,7 @@ export function ChaptersGridView({ onSelectChapter }: ChaptersGridViewProps) {
           <button
             type="button"
             onClick={() => setActiveFilter('all')}
-            className="inline-flex items-center justify-center px-4 py-2 min-h-[38px] rounded-lg border border-[#B91C1C] dark:border-[#EF4444] text-xs font-bold text-[#B91C1C] dark:text-[#EF4444] hover:bg-[#B91C1C] hover:text-white dark:hover:bg-[#EF4444] dark:hover:text-white transition-colors"
+            className="inline-flex items-center justify-center px-4 py-2 min-h-[38px] rounded-lg border border-[#14532D] dark:border-[#38B76E] text-xs font-bold text-[#14532D] dark:text-[#38B76E] hover:bg-[#14532D] hover:text-white dark:hover:bg-[#166534] dark:hover:text-white transition-colors"
           >
             Show All {CHAPTERS_DATA.length} Chapters
           </button>
@@ -286,14 +286,14 @@ export function ChaptersGridView({ onSelectChapter }: ChaptersGridViewProps) {
                 key={chapter.id}
                 type="button"
                 onClick={() => handleCardClick(chapter)}
-                className={`group text-left rounded-xl border p-5 sm:p-6 flex flex-col justify-between gap-5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B91C1C] dark:focus-visible:ring-[#EF4444] ${
+                className={`group text-left rounded-xl border p-5 sm:p-6 flex flex-col justify-between gap-5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14532D] dark:focus-visible:ring-[#38B76E] ${
                   !isUnlocked
                     ? 'bg-[#F4EFE6]/85 dark:bg-[#191715] border-[#1C1917]/12 dark:border-[#F5F2EB]/12 hover:border-[#D97706]/55 dark:hover:border-[#F59E0B]/55 opacity-95'
                     : isEmpty
-                      ? 'bg-white/75 dark:bg-[#1E1C1A]/75 border-[#1C1917]/10 dark:border-[#F5F2EB]/10 opacity-85 hover:opacity-100'
+                      ? 'bg-white/75 dark:bg-[#141E18]/75 border-[#1C1917]/10 dark:border-[#F5F2EB]/10 opacity-85 hover:opacity-100'
                       : isCompleted
-                        ? 'bg-white dark:bg-[#1E1C1A] border-[#15803D]/25 dark:border-[#22C55E]/25 shadow-[0_1px_2px_rgba(28,25,23,0.04)] hover:shadow-[0_12px_26px_-14px_rgba(21,128,61,0.22)] dark:hover:shadow-[0_12px_26px_-14px_rgba(0,0,0,0.5)] hover:border-[#15803D]/55 dark:hover:border-[#22C55E]/55 hover:-translate-y-0.5'
-                        : 'bg-white dark:bg-[#1E1C1A] border-[#1C1917]/12 dark:border-[#F5F2EB]/12 shadow-[0_1px_2px_rgba(28,25,23,0.04)] hover:shadow-[0_12px_26px_-14px_rgba(28,25,23,0.18)] dark:hover:shadow-[0_12px_26px_-14px_rgba(0,0,0,0.5)] hover:border-[#B91C1C]/45 dark:hover:border-[#EF4444]/45 hover:-translate-y-0.5'
+                        ? 'bg-white dark:bg-[#141E18] border-[#15803D]/25 dark:border-[#22C55E]/25 shadow-[0_1px_2px_rgba(28,25,23,0.04)] hover:shadow-[0_12px_26px_-14px_rgba(21,128,61,0.22)] dark:hover:shadow-[0_12px_26px_-14px_rgba(0,0,0,0.5)] hover:border-[#15803D]/55 dark:hover:border-[#22C55E]/55 hover:-translate-y-0.5'
+                        : 'bg-white dark:bg-[#141E18] border-[#1C1917]/12 dark:border-[#F5F2EB]/12 shadow-[0_1px_2px_rgba(28,25,23,0.04)] hover:shadow-[0_12px_26px_-14px_rgba(28,25,23,0.18)] dark:hover:shadow-[0_12px_26px_-14px_rgba(0,0,0,0.5)] hover:border-[#14532D]/45 dark:hover:border-[#38B76E]/45 hover:-translate-y-0.5'
                 }`}
               >
                 <div className="space-y-4">
@@ -305,10 +305,10 @@ export function ChaptersGridView({ onSelectChapter }: ChaptersGridViewProps) {
                           !isUnlocked
                             ? 'border border-[#D97706]/35 dark:border-[#F59E0B]/35 text-[#B45309] dark:text-[#F59E0B] bg-[#D97706]/10 dark:bg-[#F59E0B]/12'
                             : isEmpty
-                              ? 'border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 text-[#57534E] dark:text-[#A8A29E] bg-[#F9F6F0] dark:bg-[#121110]'
+                              ? 'border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 text-[#57534E] dark:text-[#A8A29E] bg-[#EDF2EE] dark:bg-[#0B110D]'
                               : isCompleted
-                                ? 'border border-[#15803D]/35 dark:border-[#22C55E]/35 text-[#15803D] dark:text-[#22C55E] bg-[#15803D]/8 dark:bg-[#22C55E]/12 group-hover:bg-[#15803D] group-hover:text-white dark:group-hover:bg-[#22C55E] dark:group-hover:text-[#121110]'
-                                : 'cinnabar-seal bg-[#B91C1C]/5 dark:bg-[#EF4444]/10 group-hover:bg-[#B91C1C] group-hover:text-white dark:group-hover:bg-[#EF4444] dark:group-hover:text-white'
+                                ? 'border border-[#15803D]/35 dark:border-[#22C55E]/35 text-[#15803D] dark:text-[#22C55E] bg-[#15803D]/8 dark:bg-[#22C55E]/12 group-hover:bg-[#15803D] group-hover:text-white dark:group-hover:bg-[#22C55E] dark:group-hover:text-[#0B110D]'
+                                : 'cinnabar-seal bg-[#14532D]/5 dark:bg-[#38B76E]/10 group-hover:bg-[#14532D] group-hover:text-white dark:group-hover:bg-[#166534] dark:group-hover:text-white'
                         }`}
                       >
                         {chapter.chineseNumeral}
@@ -337,14 +337,14 @@ export function ChaptersGridView({ onSelectChapter }: ChaptersGridViewProps) {
                       </span>
                     ) : (
                       !isEmpty && (
-                        <ArrowRight className="w-4 h-4 text-[#57534E] dark:text-[#A8A29E] group-hover:text-[#B91C1C] dark:group-hover:text-[#EF4444] group-hover:translate-x-0.5 transition-all shrink-0" />
+                        <ArrowRight className="w-4 h-4 text-[#57534E] dark:text-[#A8A29E] group-hover:text-[#14532D] dark:group-hover:text-[#38B76E] group-hover:translate-x-0.5 transition-all shrink-0" />
                       )
                     )}
                   </div>
 
                   {/* Clean Dual-Script Title Block (Zero Clipping) */}
                   <div className="space-y-1 min-h-[3.25rem]">
-                    <h2 className="text-[15px] sm:text-base font-bold text-[#1C1917] dark:text-[#F5F2EB] leading-snug line-clamp-2 group-hover:text-[#B91C1C] dark:group-hover:text-[#EF4444] transition-colors">
+                    <h2 className="text-[15px] sm:text-base font-bold text-[#1C1917] dark:text-[#F5F2EB] leading-snug line-clamp-2 group-hover:text-[#14532D] dark:group-hover:text-[#38B76E] transition-colors">
                       {isEmpty ? `${chapter.titleAr} — Content Coming Soon` : englishTheme}
                     </h2>
                     {!isEmpty && chineseLesson && (
@@ -427,7 +427,7 @@ export function ChaptersGridView({ onSelectChapter }: ChaptersGridViewProps) {
                           : isCompleted
                             ? 'text-[#15803D] dark:text-[#22C55E]'
                             : completion > 0
-                              ? 'text-[#B91C1C] dark:text-[#EF4444]'
+                              ? 'text-[#14532D] dark:text-[#38B76E]'
                               : 'text-[#57534E] dark:text-[#A8A29E]'
                       }`}
                     >
@@ -441,7 +441,7 @@ export function ChaptersGridView({ onSelectChapter }: ChaptersGridViewProps) {
                           ? 'bg-[#D97706]/35 dark:bg-[#F59E0B]/35'
                           : isCompleted
                             ? 'bg-[#15803D] dark:bg-[#22C55E]'
-                            : 'bg-[#B91C1C] dark:bg-[#EF4444]'
+                            : 'bg-[#14532D] dark:bg-[#38B76E]'
                       }`}
                       style={{ width: `${isUnlocked ? completion : 0}%` }}
                     />
@@ -471,11 +471,11 @@ export function ChaptersGridView({ onSelectChapter }: ChaptersGridViewProps) {
           role="dialog"
           aria-modal="true"
           aria-labelledby="empty-chapter-title"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#121110]/60 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B110D]/60 backdrop-blur-[2px]"
           onClick={() => setEmptyChapterModal(null)}
         >
           <div
-            className="neo-frame w-full max-w-md rounded-xl p-7 bg-white dark:bg-[#1E1C1A] text-center space-y-5"
+            className="neo-frame w-full max-w-md rounded-xl p-7 bg-white dark:bg-[#141E18] text-center space-y-5"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
@@ -499,7 +499,7 @@ export function ChaptersGridView({ onSelectChapter }: ChaptersGridViewProps) {
               >
                 {emptyChapterModal.titleAr}
               </h2>
-              <p className="text-base font-semibold text-[#B91C1C] dark:text-[#EF4444]">
+              <p className="text-base font-semibold text-[#14532D] dark:text-[#38B76E]">
                 Chapter content coming soon
               </p>
               <p className="text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
@@ -511,7 +511,7 @@ export function ChaptersGridView({ onSelectChapter }: ChaptersGridViewProps) {
             <button
               type="button"
               onClick={() => setEmptyChapterModal(null)}
-              className="w-full py-2.5 px-5 min-h-[44px] rounded-lg bg-[#B91C1C] hover:bg-[#991B1B] dark:bg-[#EF4444] dark:hover:bg-[#DC2626] text-white text-sm font-bold transition-colors"
+              className="w-full py-2.5 px-5 min-h-[44px] rounded-lg bg-[#14532D] hover:bg-[#0D3B20] dark:bg-[#166534] dark:hover:bg-[#14532D] text-white text-sm font-bold transition-colors"
             >
               Back to Chapters
             </button>

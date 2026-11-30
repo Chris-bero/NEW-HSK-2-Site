@@ -3,12 +3,14 @@ import {
   AlertTriangle,
   BookOpenText,
   Check,
+  Columns2,
   Download,
   Eye,
   EyeOff,
   Lock,
   Maximize2,
   Printer,
+  Rows3,
   Search,
   Volume2,
   X,
@@ -32,6 +34,7 @@ export function GrammarCollectionTab({ onSelectLockedChapter }: GrammarCollectio
 
   const [selectedLessonId, setSelectedLessonId] = useState<'all' | number>('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [compactLayout, setCompactLayout] = useState(false);
   const [speakingKey, setSpeakingKey] = useState<string | null>(null);
   const [wordExported, setWordExported] = useState(false);
 
@@ -129,6 +132,8 @@ export function GrammarCollectionTab({ onSelectLockedChapter }: GrammarCollectio
       cards: filteredCards,
       scopeLabelAr: activeScopeLabelAr,
       fileScopeTag,
+      compact: compactLayout,
+      showPinyin,
     });
     setWordExported(true);
     window.setTimeout(() => setWordExported(false), 2600);
@@ -151,11 +156,11 @@ export function GrammarCollectionTab({ onSelectLockedChapter }: GrammarCollectio
   return (
     <div className="space-y-5">
       {/* Top control bar for Grammar */}
-      <div className="no-print rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] p-5 sm:p-6 space-y-5">
+      <div className="no-print rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] p-5 sm:p-6 space-y-5">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-[#1C1917]/10 dark:border-[#F5F2EB]/10">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <BookOpenText className="w-5 h-5 text-[#B91C1C] dark:text-[#EF4444]" />
+              <BookOpenText className="w-5 h-5 text-[#14532D] dark:text-[#38B76E]" />
               <h2 className="text-lg sm:text-xl font-bold text-[#1C1917] dark:text-[#F5F2EB]">
                 Comprehensive Grammar Guide (Chapters 1–{CHAPTERS_DATA.length})
               </h2>
@@ -169,14 +174,18 @@ export function GrammarCollectionTab({ onSelectLockedChapter }: GrammarCollectio
           <div className="flex flex-wrap items-center gap-2.5">
             <div className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-lg border border-[#D97706]/35 dark:border-[#F59E0B]/35 bg-[#D97706]/8 dark:bg-[#F59E0B]/12 text-[#92400E] dark:text-[#F59E0B] text-xs font-bold whitespace-nowrap shrink-0">
               <Maximize2 className="w-3.5 h-3.5 shrink-0" />
-              <span>Print Format: A4 Portrait (Grammar Guide)</span>
+              <span>
+                {compactLayout
+                  ? 'Print: A4 Portrait (Compact 2 / Line)'
+                  : 'Print: A4 Portrait (Grammar Guide)'}
+              </span>
             </div>
 
             <button
               type="button"
               disabled={filteredCards.length === 0}
               onClick={handleExportWord}
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg bg-[#B91C1C] hover:bg-[#991B1B] dark:bg-[#EF4444] dark:hover:bg-[#DC2626] text-white text-xs sm:text-sm font-bold transition-colors disabled:opacity-45 whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg bg-[#14532D] hover:bg-[#0D3B20] dark:bg-[#166534] dark:hover:bg-[#14532D] text-white text-xs sm:text-sm font-bold transition-colors disabled:opacity-45 whitespace-nowrap shrink-0"
             >
               {wordExported ? (
                 <>
@@ -195,7 +204,7 @@ export function GrammarCollectionTab({ onSelectLockedChapter }: GrammarCollectio
               type="button"
               disabled={filteredCards.length === 0}
               onClick={handlePrintPdf}
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg border border-[#1C1917]/20 dark:border-[#F5F2EB]/20 bg-[#F9F6F0] dark:bg-[#121110] hover:border-[#B91C1C]/55 dark:hover:border-[#EF4444]/55 text-[#1C1917] dark:text-[#F5F2EB] text-xs sm:text-sm font-bold transition-colors disabled:opacity-45 whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg border border-[#1C1917]/20 dark:border-[#F5F2EB]/20 bg-[#EDF2EE] dark:bg-[#0B110D] hover:border-[#14532D]/55 dark:hover:border-[#38B76E]/55 text-[#1C1917] dark:text-[#F5F2EB] text-xs sm:text-sm font-bold transition-colors disabled:opacity-45 whitespace-nowrap shrink-0"
             >
               <Printer className="w-4 h-4 text-[#D97706] dark:text-[#F59E0B] shrink-0" />
               <span>Print / Save PDF (B&amp;W)</span>
@@ -211,6 +220,39 @@ export function GrammarCollectionTab({ onSelectLockedChapter }: GrammarCollectio
             </p>
 
             <div className="flex flex-wrap items-center gap-2.5">
+              <div
+                role="group"
+                aria-label="Grammar sheet density"
+                className="inline-flex items-center rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#EDF2EE] dark:bg-[#0B110D] p-0.5"
+              >
+                <button
+                  type="button"
+                  onClick={() => setCompactLayout(false)}
+                  aria-pressed={!compactLayout}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[34px] rounded-md text-xs font-bold transition-colors whitespace-nowrap ${
+                    !compactLayout
+                      ? 'bg-[#14532D] dark:bg-[#166534] text-white shadow-xs'
+                      : 'text-[#57534E] dark:text-[#A8A29E] hover:text-[#1C1917] dark:hover:text-[#F5F2EB]'
+                  }`}
+                >
+                  <Rows3 className="w-3.5 h-3.5 shrink-0" />
+                  <span>Standard</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCompactLayout(true)}
+                  aria-pressed={compactLayout}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[34px] rounded-md text-xs font-bold transition-colors whitespace-nowrap ${
+                    compactLayout
+                      ? 'bg-[#14532D] dark:bg-[#166534] text-white shadow-xs'
+                      : 'text-[#57534E] dark:text-[#A8A29E] hover:text-[#1C1917] dark:hover:text-[#F5F2EB]'
+                  }`}
+                >
+                  <Columns2 className="w-3.5 h-3.5 shrink-0" />
+                  <span>Compact (2 / Line)</span>
+                </button>
+              </div>
+
               <button
                 type="button"
                 onClick={togglePinyin}
@@ -218,7 +260,7 @@ export function GrammarCollectionTab({ onSelectLockedChapter }: GrammarCollectio
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[38px] rounded-lg border text-xs font-bold transition-colors whitespace-nowrap ${
                   showPinyin
                     ? 'border-[#D97706]/40 dark:border-[#F59E0B]/40 bg-[#D97706]/10 dark:bg-[#F59E0B]/15 text-[#92400E] dark:text-[#F59E0B]'
-                    : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#F9F6F0] dark:bg-[#121110] text-[#57534E] dark:text-[#A8A29E]'
+                    : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#EDF2EE] dark:bg-[#0B110D] text-[#57534E] dark:text-[#A8A29E]'
                 }`}
               >
                 {showPinyin ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
@@ -231,15 +273,15 @@ export function GrammarCollectionTab({ onSelectLockedChapter }: GrammarCollectio
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search grammar (e.g., 了, 在, 吗)..."
-                  className="w-full pl-9 pr-8 py-1.5 min-h-[38px] rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#F9F6F0] dark:bg-[#121110] text-xs text-[#1C1917] dark:text-[#F5F2EB] placeholder:text-[#57534E]/75 dark:placeholder:text-[#A8A29E]/75 focus:outline-none focus:border-[#B91C1C] dark:focus:border-[#EF4444]"
+                  placeholder="Search grammar (e.g., 过, 着, 比, 得, 虽然)..."
+                  className="w-full pl-9 pr-8 py-1.5 min-h-[38px] rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#EDF2EE] dark:bg-[#0B110D] text-xs text-[#1C1917] dark:text-[#F5F2EB] placeholder:text-[#57534E]/75 dark:placeholder:text-[#A8A29E]/75 focus:outline-none focus:border-[#14532D] dark:focus:border-[#38B76E]"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     aria-label="Clear search"
                     onClick={() => setSearchQuery('')}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 text-[#57534E] hover:text-[#B91C1C]"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 text-[#57534E] hover:text-[#14532D]"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -254,8 +296,8 @@ export function GrammarCollectionTab({ onSelectLockedChapter }: GrammarCollectio
               onClick={() => setSelectedLessonId('all')}
               className={`px-3.5 py-2 min-h-[38px] rounded-lg border text-xs font-bold transition-colors whitespace-nowrap tabular-nums ${
                 selectedLessonId === 'all'
-                  ? 'border-[#B91C1C] dark:border-[#EF4444] bg-[#B91C1C] dark:bg-[#EF4444] text-white'
-                  : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#F9F6F0] dark:bg-[#121110] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#B91C1C]/45'
+                  ? 'border-[#14532D] dark:border-[#38B76E] bg-[#14532D] dark:bg-[#166534] text-white'
+                  : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#EDF2EE] dark:bg-[#0B110D] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#14532D]/45'
               }`}
             >
               All Chapters ({totalUnlockedGrammarCount} rules)
@@ -272,10 +314,10 @@ export function GrammarCollectionTab({ onSelectLockedChapter }: GrammarCollectio
                   onClick={() => handleSelectLesson(ch)}
                   className={`inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] rounded-lg border text-xs font-bold transition-colors whitespace-nowrap tabular-nums ${
                     !unlocked
-                      ? 'border-[#D97706]/25 dark:border-[#F59E0B]/25 bg-[#F2ECE1]/60 dark:bg-[#181614] text-[#57534E] dark:text-[#A8A29E] hover:border-[#D97706]/55'
+                      ? 'border-[#D97706]/25 dark:border-[#F59E0B]/25 bg-[#E3EBE5]/60 dark:bg-[#131C17] text-[#57534E] dark:text-[#A8A29E] hover:border-[#D97706]/55'
                       : isActive
-                        ? 'border-[#B91C1C] dark:border-[#EF4444] bg-[#B91C1C] dark:bg-[#EF4444] text-white'
-                        : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#B91C1C]/45'
+                        ? 'border-[#14532D] dark:border-[#38B76E] bg-[#14532D] dark:bg-[#166534] text-white'
+                        : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#14532D]/45'
                   }`}
                 >
                   {!unlocked && (
@@ -303,7 +345,7 @@ export function GrammarCollectionTab({ onSelectLockedChapter }: GrammarCollectio
       {/* Interactive grammar cards (hidden when printing in favor of B&W sheet) */}
       <div className="no-print space-y-5">
         {filteredCards.length === 0 ? (
-          <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] py-12 text-center space-y-2">
+          <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] py-12 text-center space-y-2">
             <p className="text-base font-bold text-[#1C1917] dark:text-[#F5F2EB]">
               No matching grammar rules found
             </p>
@@ -315,12 +357,12 @@ export function GrammarCollectionTab({ onSelectLockedChapter }: GrammarCollectio
           filteredCards.map((card, idx) => (
             <article
               key={card.id}
-              className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] overflow-hidden shadow-xs"
+              className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] overflow-hidden shadow-xs"
             >
               {/* Card header */}
-              <div className="px-5 py-4 bg-[#F2ECE1]/75 dark:bg-[#25221F] border-b border-[#1C1917]/10 dark:border-[#F5F2EB]/10 flex flex-wrap items-center justify-between gap-3">
+              <div className="px-5 py-4 bg-[#E3EBE5]/75 dark:bg-[#25221F] border-b border-[#1C1917]/10 dark:border-[#F5F2EB]/10 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-[#B91C1C]/30 dark:border-[#EF4444]/35 bg-[#B91C1C]/8 dark:bg-[#EF4444]/15 text-[#B91C1C] dark:text-[#EF4444] text-xs font-bold whitespace-nowrap">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-[#14532D]/30 dark:border-[#38B76E]/35 bg-[#14532D]/8 dark:bg-[#38B76E]/15 text-[#14532D] dark:text-[#38B76E] text-xs font-bold whitespace-nowrap">
                     <span className="font-hanzi">{card.lessonLabelZh}</span>
                     <span>· Chapter {card.lessonId}</span>
                   </span>
@@ -339,8 +381,8 @@ export function GrammarCollectionTab({ onSelectLockedChapter }: GrammarCollectio
               {/* Card body */}
               <div className="p-5 sm:p-6 space-y-4">
                 {/* Formula box */}
-                <div className="rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#F9F6F0] dark:bg-[#141312] px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-2">
-                  <span className="text-xs font-bold text-[#B91C1C] dark:text-[#EF4444] shrink-0">
+                <div className="rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#EDF2EE] dark:bg-[#101813] px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-2">
+                  <span className="text-xs font-bold text-[#14532D] dark:text-[#38B76E] shrink-0">
                     Structure / Pattern:
                   </span>
                   <code className="font-hanzi text-sm sm:text-base font-bold text-[#1C1917] dark:text-[#F5F2EB] bg-transparent">
@@ -373,11 +415,11 @@ export function GrammarCollectionTab({ onSelectLockedChapter }: GrammarCollectio
                       return (
                         <div
                           key={ex.id}
-                          className="p-3.5 sm:px-4 bg-white dark:bg-[#1E1C1A] hover:bg-[#F9F6F0]/60 dark:hover:bg-[#25221F]/60 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                          className="p-3.5 sm:px-4 bg-white dark:bg-[#141E18] hover:bg-[#EDF2EE]/60 dark:hover:bg-[#25221F]/60 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                         >
                           <div className="space-y-1.5 min-w-0">
                             <div className="flex items-start gap-2.5">
-                              <span className="w-5 h-5 mt-1 rounded bg-[#F2ECE1] dark:bg-[#292623] text-[#57534E] dark:text-[#A8A29E] text-[11px] font-bold tabular-nums flex items-center justify-center shrink-0">
+                              <span className="w-5 h-5 mt-1 rounded bg-[#E3EBE5] dark:bg-[#1C2921] text-[#57534E] dark:text-[#A8A29E] text-[11px] font-bold tabular-nums flex items-center justify-center shrink-0">
                                 {exIdx + 1}
                               </span>
                               <div className="text-base sm:text-lg font-bold text-[#1C1917] dark:text-[#F5F2EB]">
@@ -400,8 +442,8 @@ export function GrammarCollectionTab({ onSelectLockedChapter }: GrammarCollectio
                               title="Listen at normal speed"
                               className={`inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[34px] rounded-md border text-xs font-bold tabular-nums transition-colors ${
                                 activeNormal
-                                  ? 'border-[#B91C1C] dark:border-[#EF4444] bg-[#B91C1C] dark:bg-[#EF4444] text-white'
-                                  : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#F9F6F0] dark:bg-[#141312] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#B91C1C]/50'
+                                  ? 'border-[#14532D] dark:border-[#38B76E] bg-[#14532D] dark:bg-[#166534] text-white'
+                                  : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#EDF2EE] dark:bg-[#101813] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#14532D]/50'
                               }`}
                             >
                               <Volume2 className="w-3.5 h-3.5 shrink-0" />
@@ -414,8 +456,8 @@ export function GrammarCollectionTab({ onSelectLockedChapter }: GrammarCollectio
                               title="Listen at slow speed"
                               className={`inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[34px] rounded-md border text-xs font-bold tabular-nums transition-colors ${
                                 activeSlow
-                                  ? 'border-[#D97706] dark:border-[#F59E0B] bg-[#D97706] dark:bg-[#F59E0B] text-white dark:text-[#121110]'
-                                  : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#F9F6F0] dark:bg-[#141312] text-[#57534E] dark:text-[#A8A29E] hover:border-[#D97706]/50'
+                                  ? 'border-[#D97706] dark:border-[#F59E0B] bg-[#D97706] dark:bg-[#F59E0B] text-white dark:text-[#0B110D]'
+                                  : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#EDF2EE] dark:bg-[#101813] text-[#57534E] dark:text-[#A8A29E] hover:border-[#D97706]/50'
                               }`}
                             >
                               <span>0.7x</span>
@@ -442,56 +484,118 @@ export function GrammarCollectionTab({ onSelectLockedChapter }: GrammarCollectio
             </h2>
             <p>
               {activeScopeLabelAr} · Total Rules: {filteredCards.length}
+              {compactLayout ? ' · Compact 2 Examples / Line' : ''}
             </p>
           </div>
 
-          {filteredCards.map((card, idx) => (
-            <div key={`p-${card.id}`} className="grammar-print-card">
-              <div className="grammar-print-head">
-                <span>
-                  [{card.lessonLabelZh} · Chapter {card.lessonId}] {idx + 1}. {card.titleAr}
-                </span>
-                <span className="font-hanzi" dir="ltr">
-                  {card.titleZh}
-                </span>
-              </div>
-              <div className="grammar-print-body">
-                <div className="grammar-print-formula">
-                  <strong>Structure / Pattern:</strong>{' '}
-                  <span className="font-hanzi">{card.formula}</span>
+          {filteredCards.map((card, idx) => {
+            const examplePairs: Array<[(typeof card.examples)[number], (typeof card.examples)[number] | null, number]> = [];
+            if (compactLayout) {
+              for (let i = 0; i < card.examples.length; i += 2) {
+                examplePairs.push([card.examples[i], card.examples[i + 1] ?? null, i + 1]);
+              }
+            }
+
+            return (
+              <div
+                key={`p-${card.id}`}
+                className={`grammar-print-card${compactLayout ? ' grammar-print-compact' : ''}`}
+              >
+                <div className="grammar-print-head">
+                  <span>
+                    [{card.lessonLabelZh} · Chapter {card.lessonId}] {idx + 1}. {card.titleAr}
+                  </span>
+                  <span className="font-hanzi" dir="ltr">
+                    {card.titleZh}
+                  </span>
                 </div>
-                <p className="grammar-print-exp">{card.explanationAr}</p>
-                <div className="grammar-print-trap">
-                  <strong>Exam Tip:</strong> {card.examTrapTipAr}
+                <div className="grammar-print-body">
+                  <div className="grammar-print-formula">
+                    <strong>Structure / Pattern:</strong>{' '}
+                    <span className="font-hanzi">{card.formula}</span>
+                  </div>
+                  <p className="grammar-print-exp">{card.explanationAr}</p>
+                  <div className="grammar-print-trap">
+                    <strong>Exam Tip:</strong> {card.examTrapTipAr}
+                  </div>
+                  {compactLayout ? (
+                    <table className="vocab-cat-print-table dlg-compact-print-table">
+                      <thead>
+                        <tr>
+                          <th style={{ width: '5%' }}>#</th>
+                          <th style={{ width: '45%' }}>
+                            Chinese Example{showPinyin ? ', Pinyin' : ''} &amp; Meaning
+                          </th>
+                          <th style={{ width: '5%' }}>#</th>
+                          <th style={{ width: '45%' }}>
+                            Chinese Example{showPinyin ? ', Pinyin' : ''} &amp; Meaning
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {examplePairs.map(([left, right, leftNum]) => (
+                          <tr key={`pex-pair-${left.id}`}>
+                            <td className="cat-p-num tabular-nums">{leftNum}</td>
+                            <td className="dlg-compact-cell" dir="ltr">
+                              <div className="font-hanzi dlg-compact-hanzi">{left.hanzi}</div>
+                              {showPinyin && (
+                                <div className="font-pinyin dlg-compact-pinyin">{left.pinyin}</div>
+                              )}
+                              <div className="dlg-compact-meaning">{left.arabic}</div>
+                            </td>
+                            <td className="cat-p-num tabular-nums">{right ? leftNum + 1 : ''}</td>
+                            <td className="dlg-compact-cell" dir="ltr">
+                              {right ? (
+                                <>
+                                  <div className="font-hanzi dlg-compact-hanzi">{right.hanzi}</div>
+                                  {showPinyin && (
+                                    <div className="font-pinyin dlg-compact-pinyin">
+                                      {right.pinyin}
+                                    </div>
+                                  )}
+                                  <div className="dlg-compact-meaning">{right.arabic}</div>
+                                </>
+                              ) : null}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  ) : (
+                    <table className="vocab-cat-print-table">
+                      <thead>
+                        <tr>
+                          <th style={{ width: '6%' }}>#</th>
+                          <th style={{ width: '52%' }}>
+                            Chinese Example{showPinyin ? ' & Pinyin' : ''}
+                          </th>
+                          <th style={{ width: '42%' }}>Meaning / Translation</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {card.examples.map((ex, exIdx) => (
+                          <tr key={`pex-${ex.id}`}>
+                            <td className="cat-p-num tabular-nums">{exIdx + 1}</td>
+                            <td dir="ltr" style={{ textAlign: 'left' }}>
+                              <div className="font-hanzi" style={{ fontWeight: 700, fontSize: '10.5pt' }}>
+                                {ex.hanzi}
+                              </div>
+                              {showPinyin && (
+                                <div className="font-pinyin" style={{ fontSize: '8.5pt', color: '#111' }}>
+                                  {ex.pinyin}
+                                </div>
+                              )}
+                            </td>
+                            <td className="cat-p-arabic">{ex.arabic}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  )}
                 </div>
-                <table className="vocab-cat-print-table">
-                  <thead>
-                    <tr>
-                      <th style={{ width: '6%' }}>#</th>
-                      <th style={{ width: '52%' }}>Chinese Example &amp; Pinyin</th>
-                      <th style={{ width: '42%' }}>Meaning / Translation</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {card.examples.map((ex, exIdx) => (
-                      <tr key={`pex-${ex.id}`}>
-                        <td className="cat-p-num tabular-nums">{exIdx + 1}</td>
-                        <td dir="ltr" style={{ textAlign: 'left' }}>
-                          <div className="font-hanzi" style={{ fontWeight: 700, fontSize: '10.5pt' }}>
-                            {ex.hanzi}
-                          </div>
-                          <div className="font-pinyin" style={{ fontSize: '8.5pt', color: '#222' }}>
-                            {ex.pinyin}
-                          </div>
-                        </td>
-                        <td className="cat-p-arabic">{ex.arabic}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
               </div>
-            </div>
-          ))}
+            );
+          })}
 
           <div className="vocab-cat-print-footer">
             {COURSE_CONFIG.displayTitle} · Prepared by {COURSE_CONFIG.instructorName} ·

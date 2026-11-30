@@ -138,20 +138,20 @@ export function MatchingThreeColDrill({ question, mode, onComplete }: MatchingTh
       return 'border-[#D97706] dark:border-[#F59E0B] bg-[#D97706]/10 dark:bg-[#F59E0B]/15';
     }
     if (isSelected) {
-      return 'border-[#B91C1C] dark:border-[#EF4444] bg-[#B91C1C]/8 dark:bg-[#EF4444]/12 ring-1 ring-[#B91C1C]/35';
+      return 'border-[#14532D] dark:border-[#38B76E] bg-[#14532D]/8 dark:bg-[#38B76E]/12 ring-1 ring-[#14532D]/35';
     }
-    return 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] hover:border-[#B91C1C]/45 dark:hover:border-[#EF4444]/45';
+    return 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] hover:border-[#14532D]/45 dark:hover:border-[#38B76E]/45';
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm font-semibold text-[#57534E] dark:text-[#A8A29E]">
+    <div className="space-y-4 sm:space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+        <p className="text-xs sm:text-sm font-semibold text-[#57534E] dark:text-[#A8A29E]">
           Select one item from each column (Chinese Character, Pinyin, Meaning) to form a matching
           trio.
         </p>
 
-        <div className="flex items-center gap-3 text-xs tabular-nums">
+        <div className="flex items-center gap-3 text-xs tabular-nums shrink-0">
           <span className="text-[#57534E] dark:text-[#A8A29E]">
             Completed sets:{' '}
             <strong className="text-[#1C1917] dark:text-[#F5F2EB]">
@@ -167,7 +167,7 @@ export function MatchingThreeColDrill({ question, mode, onComplete }: MatchingTh
                 setSelP(null);
                 setSelA(null);
               }}
-              className="inline-flex items-center gap-1 text-[#B91C1C] dark:text-[#EF4444] font-semibold hover:underline"
+              className="inline-flex items-center gap-1 text-[#14532D] dark:text-[#38B76E] font-semibold hover:underline"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset</span>
@@ -176,9 +176,9 @@ export function MatchingThreeColDrill({ question, mode, onComplete }: MatchingTh
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 md:gap-4">
         {/* Column 1: Chinese Character */}
-        <div className="space-y-2.5">
+        <div className="space-y-2 sm:space-y-2.5 min-w-0">
           <h3 className="text-xs font-bold text-[#57534E] dark:text-[#A8A29E] pb-1 border-b border-[#1C1917]/10 dark:border-[#F5F2EB]/10">
             1. Chinese Character
           </h3>
@@ -191,12 +191,14 @@ export function MatchingThreeColDrill({ question, mode, onComplete }: MatchingTh
                 type="button"
                 disabled={mode === 'practice' && tIdx !== null}
                 onClick={() => handlePick('h', item.id)}
-                className={`w-full min-h-[66px] px-4 py-3 rounded-xl border flex items-center justify-between gap-2 transition-all duration-150 ${getCardStyle(
+                className={`w-full min-h-[56px] sm:min-h-[64px] px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl border flex items-center justify-between gap-2 transition-all duration-150 ${getCardStyle(
                   'h',
                   item.id
                 )}`}
               >
-                <span className="font-hanzi text-2xl sm:text-3xl font-bold">{item.hanzi}</span>
+                <span className="font-hanzi text-2xl sm:text-3xl font-bold leading-tight">
+                  {item.hanzi}
+                </span>
                 {mode === 'practice' && tIdx !== null && <CheckCircle2 className="w-4 h-4 shrink-0" />}
                 {isWrong && <XCircle className="w-4 h-4 shrink-0" />}
                 {mode === 'exam' && tIdx !== null && (
@@ -210,7 +212,7 @@ export function MatchingThreeColDrill({ question, mode, onComplete }: MatchingTh
         </div>
 
         {/* Column 2: Pronunciation (Pinyin) */}
-        <div className="space-y-2.5">
+        <div className="space-y-2 sm:space-y-2.5 min-w-0">
           <h3 className="text-xs font-bold text-[#57534E] dark:text-[#A8A29E] pb-1 border-b border-[#1C1917]/10 dark:border-[#F5F2EB]/10">
             2. Pronunciation (Pinyin)
           </h3>
@@ -223,12 +225,12 @@ export function MatchingThreeColDrill({ question, mode, onComplete }: MatchingTh
                 type="button"
                 disabled={mode === 'practice' && tIdx !== null}
                 onClick={() => handlePick('p', item.id)}
-                className={`w-full min-h-[66px] px-4 py-3 rounded-xl border flex items-center justify-between gap-2 transition-all duration-150 ${getCardStyle(
+                className={`w-full min-h-[56px] sm:min-h-[64px] px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl border flex items-center justify-between gap-2 transition-all duration-150 ${getCardStyle(
                   'p',
                   item.id
                 )}`}
               >
-                <span className="font-pinyin text-lg font-bold">{item.pinyin}</span>
+                <span className="font-pinyin text-base sm:text-lg font-bold">{item.pinyin}</span>
                 {mode === 'practice' && tIdx !== null && <CheckCircle2 className="w-4 h-4 shrink-0" />}
                 {isWrong && <XCircle className="w-4 h-4 shrink-0" />}
                 {mode === 'exam' && tIdx !== null && (
@@ -242,7 +244,7 @@ export function MatchingThreeColDrill({ question, mode, onComplete }: MatchingTh
         </div>
 
         {/* Column 3: Meaning */}
-        <div className="space-y-2.5">
+        <div className="space-y-2 sm:space-y-2.5 min-w-0">
           <h3 className="text-xs font-bold text-[#57534E] dark:text-[#A8A29E] pb-1 border-b border-[#1C1917]/10 dark:border-[#F5F2EB]/10">
             3. Meaning
           </h3>
@@ -255,12 +257,12 @@ export function MatchingThreeColDrill({ question, mode, onComplete }: MatchingTh
                 type="button"
                 disabled={mode === 'practice' && tIdx !== null}
                 onClick={() => handlePick('a', item.id)}
-                className={`w-full min-h-[66px] px-4 py-3 rounded-xl border flex items-center justify-between gap-2 text-left font-semibold text-base transition-all duration-150 ${getCardStyle(
+                className={`w-full min-h-[56px] sm:min-h-[64px] px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl border flex items-center justify-between gap-2 text-left font-semibold text-sm sm:text-base transition-all duration-150 ${getCardStyle(
                   'a',
                   item.id
                 )}`}
               >
-                <span>{item.arabic}</span>
+                <span className="break-words min-w-0">{item.arabic}</span>
                 {mode === 'practice' && tIdx !== null && <CheckCircle2 className="w-4 h-4 shrink-0" />}
                 {isWrong && <XCircle className="w-4 h-4 shrink-0" />}
                 {mode === 'exam' && tIdx !== null && (

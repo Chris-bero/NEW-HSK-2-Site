@@ -9,6 +9,7 @@ import {
   VocabItem,
 } from '../types';
 import { shuffleArray } from './drillGenerators';
+import { HSK2_PINYIN_LOOKUP, resolveSmartBlankDistractors } from './hsk2Distractors';
 import {
   buildCloseTranslationDistractors,
   CHINESE_SWAP_RULES,
@@ -53,52 +54,7 @@ const SIMILAR_INITIAL_PAIRS: [string, string][] = [
   ['z', 'c'],
 ];
 
-export const EXTRA_PINYIN_LOOKUP: Record<string, string> = {
-  同学们: 'tóngxuémen',
-  王老师: 'Wáng lǎoshī',
-  学生: 'xuéshēng',
-  谢谢: 'xièxie',
-  不客气: 'bú kèqi',
-  再见: 'zàijiàn',
-  你好: 'nǐ hǎo',
-  您好: 'nín hǎo',
-  大家: 'dàjiā',
-  你们: 'nǐmen',
-  他们: 'tāmen',
-  她们: 'tāmen',
-  它们: 'tāmen',
-  个: 'gè',
-  口: 'kǒu',
-  只: 'zhī',
-  本: 'běn',
-  件: 'jiàn',
-  杯: 'bēi',
-  家: 'jiā',
-  斤: 'jīn',
-  块: 'kuài',
-  元: 'yuán',
-  岁: 'suì',
-  不: 'bù',
-  没: 'méi',
-  没有: 'méiyǒu',
-  在: 'zài',
-  正在: 'zhèngzài',
-  的: 'de',
-  了: 'le',
-  吗: 'ma',
-  呢: 'ne',
-  吧: 'ba',
-  很: 'hěn',
-  太: 'tài',
-  真: 'zhēn',
-  非常: 'fēicháng',
-  也: 'yě',
-  都: 'dōu',
-  还: 'hái',
-  再: 'zài',
-  一点儿: 'yìdiǎnr',
-  有点儿: 'yǒudiǎnr',
-};
+export const EXTRA_PINYIN_LOOKUP: Record<string, string> = HSK2_PINYIN_LOOKUP;
 
 function mutatePinyinTone(pinyin: string, toneShift: number): string {
   const chars = Array.from(pinyin);
@@ -274,14 +230,11 @@ function buildPartTwoQuestions(chapter: ChapterData): ChapterExamQuestion[] {
     const qNum = 11 + idx;
     const blanked = s.hanzi.replace(s.targetBlank, ' ____ ');
 
-    const explicitDistractors: string[] = [];
-    const seen = new Set<string>([s.targetBlank]);
-    for (const d of s.blankDistractors ?? []) {
-      if (d && !seen.has(d)) {
-        seen.add(d);
-        explicitDistractors.push(d);
-      }
-    }
+    const { distractors: smartDistractors, grammarTip } = resolveSmartBlankDistractors(
+      s.targetBlank,
+      s.hanzi,
+      s.blankDistractors ?? []
+    );
 
     const options: ChapterExamOption[] = shuffleArray([
       {
@@ -290,7 +243,7 @@ function buildPartTwoQuestions(chapter: ChapterData): ChapterExamQuestion[] {
         subLabel: lookupPinyin(s.targetBlank),
         isHanzi: true,
       },
-      ...explicitDistractors.slice(0, 3).map((w, i) => ({
+      ...smartDistractors.slice(0, 3).map((w, i) => ({
         id: `d-${i}`,
         label: w,
         subLabel: lookupPinyin(w),
@@ -318,7 +271,9 @@ function buildPartTwoQuestions(chapter: ChapterData): ChapterExamQuestion[] {
       correctDisplay: s.targetBlank,
       correctPinyinDisplay: s.pinyin,
       meaningDisplay: s.arabic,
-      explanation: `Only "${s.targetBlank}" completes the sentence accurately: ${s.hanzi} (${s.arabic}).`,
+      explanation: grammarTip
+        ? `${grammarTip} Full sentence: ${s.hanzi} (${s.arabic}).`
+        : `Only "${s.targetBlank}" completes the sentence accurately: ${s.hanzi} (${s.arabic}).`,
     };
   });
 }

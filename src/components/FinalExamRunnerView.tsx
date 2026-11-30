@@ -283,12 +283,12 @@ export function FinalExamRunnerView({
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.2 }}
-        className="mx-auto max-w-4xl px-4 sm:px-6 py-10 space-y-8"
+        className="mx-auto max-w-3xl lg:max-w-4xl px-3 sm:px-5 lg:px-6 py-6 sm:py-8 lg:py-10 space-y-6 sm:space-y-8"
       >
         {/* Final Score Hero */}
-        <div className="neo-frame rounded-xl p-7 sm:p-9 bg-white dark:bg-[#1E1C1A] text-center space-y-6">
-          <div className="mx-auto cinnabar-seal w-16 h-16 rounded-lg flex items-center justify-center bg-[#B91C1C]/5 dark:bg-[#EF4444]/10">
-            <Award className="w-8 h-8 text-[#B91C1C] dark:text-[#EF4444]" />
+        <div className="neo-frame rounded-xl p-7 sm:p-9 bg-white dark:bg-[#141E18] text-center space-y-6">
+          <div className="mx-auto cinnabar-seal w-16 h-16 rounded-lg flex items-center justify-center bg-[#14532D]/5 dark:bg-[#38B76E]/10">
+            <Award className="w-8 h-8 text-[#14532D] dark:text-[#38B76E]" />
           </div>
 
           <div className="space-y-2">
@@ -321,7 +321,7 @@ export function FinalExamRunnerView({
 
           {/* 4 Summary Metrics */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 max-w-2xl mx-auto">
-            <div className="rounded-lg border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 p-3.5 bg-[#F9F6F0] dark:bg-[#121110]">
+            <div className="rounded-lg border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 p-3.5 bg-[#EDF2EE] dark:bg-[#0B110D]">
               <p className="text-xs text-[#57534E] dark:text-[#A8A29E] mb-1">Questions</p>
               <p className="text-xl font-bold tabular-nums">{finalResult.total}</p>
             </div>
@@ -349,7 +349,7 @@ export function FinalExamRunnerView({
             <button
               type="button"
               onClick={handleRetake}
-              className="inline-flex items-center gap-2 px-6 py-3 min-h-[46px] rounded-lg bg-[#B91C1C] hover:bg-[#991B1B] dark:bg-[#EF4444] dark:hover:bg-[#DC2626] text-white text-sm font-bold transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 min-h-[46px] rounded-lg bg-[#14532D] hover:bg-[#0D3B20] dark:bg-[#166534] dark:hover:bg-[#14532D] text-white text-sm font-bold transition-colors"
             >
               {examPaper.isDeterministic ? (
                 <>
@@ -367,7 +367,7 @@ export function FinalExamRunnerView({
             <button
               type="button"
               onClick={onExit}
-              className="inline-flex items-center gap-2 px-6 py-3 min-h-[46px] rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#F9F6F0] dark:bg-[#121110] hover:border-[#B91C1C]/40 text-sm font-bold transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 min-h-[46px] rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#EDF2EE] dark:bg-[#0B110D] hover:border-[#14532D]/40 text-sm font-bold transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to Final Exams Portal</span>
@@ -376,7 +376,7 @@ export function FinalExamRunnerView({
         </div>
 
         {/* Part I–V Breakdown */}
-        <div className="rounded-xl border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-white dark:bg-[#1E1C1A] p-6 sm:p-7 space-y-5">
+        <div className="rounded-xl border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-white dark:bg-[#141E18] p-6 sm:p-7 space-y-5">
           <h2 className="text-lg font-bold text-[#1C1917] dark:text-[#F5F2EB] border-b border-[#1C1917]/10 dark:border-[#F5F2EB]/10 pb-3.5">
             Part-by-Part Score Breakdown (Parts I–V)
           </h2>
@@ -400,11 +400,11 @@ export function FinalExamRunnerView({
               return (
                 <div
                   key={ps.partNumber}
-                  className="rounded-xl border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-[#F9F6F0]/65 dark:bg-[#141312] p-4 space-y-2.5"
+                  className="rounded-xl border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-[#EDF2EE]/65 dark:bg-[#101813] p-4 space-y-2.5"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="text-[11px] font-bold uppercase tracking-wider text-[#B91C1C] dark:text-[#EF4444]">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-[#14532D] dark:text-[#38B76E]">
                         Part {ps.romanNumeral}
                       </p>
                       <h3 className="text-sm font-bold text-[#1C1917] dark:text-[#F5F2EB] leading-snug">
@@ -430,7 +430,7 @@ export function FinalExamRunnerView({
         </div>
 
         {/* Full Answer Key & Explanations */}
-        <div className="rounded-xl border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-white dark:bg-[#1E1C1A] p-6 sm:p-8 space-y-5">
+        <div className="rounded-xl border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-white dark:bg-[#141E18] p-6 sm:p-8 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1C1917]/10 dark:border-[#F5F2EB]/10 pb-4">
             <div>
               <h2 className="text-lg font-bold text-[#1C1917] dark:text-[#F5F2EB]">
@@ -442,13 +442,13 @@ export function FinalExamRunnerView({
               </p>
             </div>
 
-            <div className="inline-flex p-1 rounded-lg border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#F2ECE1] dark:bg-[#141312]">
+            <div className="inline-flex p-1 rounded-lg border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#E3EBE5] dark:bg-[#101813]">
               <button
                 type="button"
                 onClick={() => setReviewFilter('wrong')}
                 className={`px-3.5 py-1.5 rounded-md text-xs font-bold tabular-nums transition-colors ${
                   reviewFilter === 'wrong'
-                    ? 'bg-white dark:bg-[#292623] text-[#B91C1C] dark:text-[#EF4444] shadow-xs'
+                    ? 'bg-white dark:bg-[#1C2921] text-[#B91C1C] dark:text-[#EF4444] shadow-xs'
                     : 'text-[#57534E] dark:text-[#A8A29E]'
                 }`}
               >
@@ -459,7 +459,7 @@ export function FinalExamRunnerView({
                 onClick={() => setReviewFilter('all')}
                 className={`px-3.5 py-1.5 rounded-md text-xs font-bold tabular-nums transition-colors ${
                   reviewFilter === 'all'
-                    ? 'bg-white dark:bg-[#292623] text-[#1C1917] dark:text-[#F5F2EB] shadow-xs'
+                    ? 'bg-white dark:bg-[#1C2921] text-[#1C1917] dark:text-[#F5F2EB] shadow-xs'
                     : 'text-[#57534E] dark:text-[#A8A29E]'
                 }`}
               >
@@ -495,7 +495,7 @@ export function FinalExamRunnerView({
                             Q{q.number}
                           </span>
                           <span aria-hidden="true">·</span>
-                          <span className="font-semibold text-[#B91C1C] dark:text-[#EF4444]">
+                          <span className="font-semibold text-[#14532D] dark:text-[#38B76E]">
                             Part {roman}
                           </span>
                           <span aria-hidden="true">·</span>
@@ -510,11 +510,11 @@ export function FinalExamRunnerView({
 
                         {/* Reading / Dialogue context in Review */}
                         {q.part === 3 && (q.dialogueLines || q.passageHanzi) && (
-                          <div className="rounded-lg border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-[#F9F6F0]/75 dark:bg-[#141312] p-3.5 space-y-1.5">
+                          <div className="rounded-lg border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-[#EDF2EE]/75 dark:bg-[#101813] p-3.5 space-y-1.5">
                             {q.dialogueLines ? (
                               q.dialogueLines.map((line, idx) => (
                                 <div key={idx} className="text-sm">
-                                  <span className="font-bold text-[#B91C1C] dark:text-[#EF4444] mr-1.5">
+                                  <span className="font-bold text-[#14532D] dark:text-[#38B76E] mr-1.5">
                                     {line.speaker}:
                                   </span>
                                   <span className="font-hanzi font-bold text-[#1C1917] dark:text-[#F5F2EB]">
@@ -637,8 +637,8 @@ export function FinalExamRunnerView({
   return (
     <div className="pb-14">
       {/* Sticky Exam Top Bar */}
-      <div className="sticky top-16 z-30 border-b border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#F9F6F0]/96 dark:bg-[#121110]/96 backdrop-blur-md">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div className="sticky top-[99px] sm:top-[107px] lg:top-16 z-30 border-b border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#EDF2EE]/96 dark:bg-[#0B110D]/96 backdrop-blur-md">
+        <div className="mx-auto max-w-5xl px-3 sm:px-5 lg:px-6 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
@@ -646,14 +646,14 @@ export function FinalExamRunnerView({
                 stopChineseSpeech();
                 onExit();
               }}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[38px] rounded-md border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#1E1C1A] text-xs font-bold hover:border-[#B91C1C]/45 transition-colors shrink-0"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[38px] rounded-md border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#141E18] text-xs font-bold hover:border-[#14532D]/45 transition-colors shrink-0"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Exit</span>
             </button>
 
             <div className="min-w-0">
-              <p className="text-[11px] font-bold text-[#B91C1C] dark:text-[#EF4444] uppercase tracking-wider truncate">
+              <p className="text-[11px] font-bold text-[#14532D] dark:text-[#38B76E] uppercase tracking-wider truncate">
                 {examPaper.modelLabel}
               </p>
               <p className="text-xs font-semibold text-[#57534E] dark:text-[#A8A29E] truncate">
@@ -675,7 +675,7 @@ export function FinalExamRunnerView({
                   className={`px-2.5 py-1.5 rounded-md border text-xs font-bold tabular-nums transition-colors ${
                     partComplete
                       ? 'border-[#15803D]/35 bg-[#15803D]/10 text-[#15803D] dark:text-[#22C55E]'
-                      : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] text-[#57534E] dark:text-[#A8A29E] hover:border-[#B91C1C]/40'
+                      : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] text-[#57534E] dark:text-[#A8A29E] hover:border-[#14532D]/40'
                   }`}
                 >
                   P{part.romanNumeral} ({partAnswered}/{part.questions.length})
@@ -688,7 +688,7 @@ export function FinalExamRunnerView({
           <div className="flex items-center gap-2.5 shrink-0">
             <div
               aria-label="Answered questions"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] text-xs sm:text-sm font-bold tabular-nums text-[#1C1917] dark:text-[#F5F2EB]"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] text-xs sm:text-sm font-bold tabular-nums text-[#1C1917] dark:text-[#F5F2EB]"
             >
               <ClipboardCheck className="w-4 h-4 text-[#15803D] dark:text-[#22C55E] shrink-0" />
               <span>
@@ -703,7 +703,7 @@ export function FinalExamRunnerView({
                   ? 'border-[#B91C1C] bg-[#B91C1C] text-white'
                   : timerWarning
                     ? 'border-[#D97706]/50 bg-[#D97706]/12 text-[#92400E] dark:text-[#F59E0B]'
-                    : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] text-[#B91C1C] dark:text-[#EF4444]'
+                    : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] text-[#14532D] dark:text-[#38B76E]'
               }`}
             >
               <Clock className="w-4 h-4 shrink-0" />
@@ -715,23 +715,23 @@ export function FinalExamRunnerView({
         {/* Thin Answer Progress Bar */}
         <div className="h-1 w-full bg-[#1C1917]/8 dark:bg-[#F5F2EB]/8">
           <div
-            className="h-full bg-[#B91C1C] dark:bg-[#EF4444] transition-all duration-200"
+            className="h-full bg-[#14532D] dark:bg-[#38B76E] transition-all duration-200"
             style={{ width: `${progressPercent}%` }}
           />
         </div>
       </div>
 
       {/* Main Scrollable Exam Paper */}
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 pt-8 space-y-10">
+      <div className="mx-auto max-w-3xl lg:max-w-4xl px-3 sm:px-5 lg:px-6 pt-5 sm:pt-7 lg:pt-8 space-y-6 sm:space-y-8 lg:space-y-10">
         {/* Formal Exam Paper Cover Header */}
-        <div className="neo-frame rounded-xl p-6 sm:p-8 bg-white dark:bg-[#1E1C1A] space-y-5">
+        <div className="neo-frame rounded-xl p-5 sm:p-7 lg:p-8 bg-white dark:bg-[#141E18] space-y-4 sm:space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-4">
-              <span className="cinnabar-seal font-hanzi w-14 h-14 rounded-lg flex items-center justify-center text-2xl font-bold bg-[#F9F6F0] dark:bg-[#141312] shrink-0">
+              <span className="cinnabar-seal font-hanzi w-14 h-14 rounded-lg flex items-center justify-center text-2xl font-bold bg-[#EDF2EE] dark:bg-[#101813] shrink-0">
                 考
               </span>
               <div>
-                <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#B91C1C] dark:text-[#EF4444]">
+                <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#14532D] dark:text-[#38B76E]">
                   {examPaper.isDeterministic ? (
                     <FileCheck2 className="w-3.5 h-3.5" />
                   ) : (
@@ -772,9 +772,9 @@ export function FinalExamRunnerView({
                 key={p.partNumber}
                 type="button"
                 onClick={() => handleJumpToPart(p.partNumber)}
-                className="text-left rounded-lg border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-[#F9F6F0]/70 dark:bg-[#141312] px-3 py-2 hover:border-[#B91C1C]/40 transition-colors"
+                className="text-left rounded-lg border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-[#EDF2EE]/70 dark:bg-[#101813] px-3 py-2 hover:border-[#14532D]/40 transition-colors"
               >
-                <span className="block font-bold text-[#B91C1C] dark:text-[#EF4444]">
+                <span className="block font-bold text-[#14532D] dark:text-[#38B76E]">
                   Part {p.romanNumeral} ({p.questions.length})
                 </span>
                 <span className="block text-[11px] text-[#57534E] dark:text-[#A8A29E] truncate">
@@ -796,9 +796,9 @@ export function FinalExamRunnerView({
               className="scroll-mt-36 space-y-4"
             >
               {/* Part Header Banner */}
-              <div className="rounded-xl border-l-4 border-l-[#B91C1C] dark:border-l-[#EF4444] border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div className="rounded-xl border-l-4 border-l-[#14532D] dark:border-l-[#38B76E] border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-xs font-bold text-[#B91C1C] dark:text-[#EF4444] uppercase tracking-wider">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#14532D] dark:text-[#38B76E] uppercase tracking-wider">
                     <span>Part {part.romanNumeral}</span>
                     <span aria-hidden="true">·</span>
                     <span className="text-[#57534E] dark:text-[#A8A29E] normal-case tracking-normal">
@@ -811,7 +811,7 @@ export function FinalExamRunnerView({
                   <p className="text-xs text-[#57534E] dark:text-[#A8A29E]">{part.instructions}</p>
                 </div>
 
-                <span className="text-xs font-bold tabular-nums px-3 py-1 rounded-md border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#F9F6F0] dark:bg-[#141312] text-[#1C1917] dark:text-[#F5F2EB] self-start sm:self-center shrink-0">
+                <span className="text-xs font-bold tabular-nums px-3 py-1 rounded-md border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#EDF2EE] dark:bg-[#101813] text-[#1C1917] dark:text-[#F5F2EB] self-start sm:self-center shrink-0">
                   {partAnswered} / {part.questions.length} answered
                 </span>
               </div>
@@ -833,7 +833,7 @@ export function FinalExamRunnerView({
         })}
 
         {/* Single Bottom Submit Section */}
-        <div className="neo-frame rounded-xl p-6 sm:p-8 bg-white dark:bg-[#1E1C1A] space-y-4">
+        <div className="neo-frame rounded-xl p-6 sm:p-8 bg-white dark:bg-[#141E18] space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
               <h3 className="text-lg font-bold text-[#1C1917] dark:text-[#F5F2EB]">
@@ -849,7 +849,7 @@ export function FinalExamRunnerView({
             <button
               type="button"
               onClick={handleAttemptSubmit}
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 min-h-[48px] rounded-lg bg-[#B91C1C] hover:bg-[#991B1B] dark:bg-[#EF4444] dark:hover:bg-[#DC2626] text-white font-bold text-sm transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 min-h-[48px] rounded-lg bg-[#14532D] hover:bg-[#0D3B20] dark:bg-[#166534] dark:hover:bg-[#14532D] text-white font-bold text-sm transition-colors whitespace-nowrap shrink-0"
             >
               <ClipboardCheck className="w-4 h-4" />
               <span>Submit Exam</span>
@@ -870,14 +870,14 @@ export function FinalExamRunnerView({
                 <button
                   type="button"
                   onClick={handleJumpToFirstUnanswered}
-                  className="px-3.5 py-2 rounded-md border border-[#1C1917]/20 dark:border-[#F5F2EB]/20 bg-white dark:bg-[#1E1C1A] text-xs font-bold text-[#1C1917] dark:text-[#F5F2EB]"
+                  className="px-3.5 py-2 rounded-md border border-[#1C1917]/20 dark:border-[#F5F2EB]/20 bg-white dark:bg-[#141E18] text-xs font-bold text-[#1C1917] dark:text-[#F5F2EB]"
                 >
                   Review Unanswered
                 </button>
                 <button
                   type="button"
                   onClick={() => void submitExam(false)}
-                  className="px-4 py-2 rounded-md bg-[#B91C1C] hover:bg-[#991B1B] dark:bg-[#EF4444] text-white text-xs font-bold"
+                  className="px-4 py-2 rounded-md bg-[#14532D] hover:bg-[#0D3B20] dark:bg-[#166534] text-white text-xs font-bold"
                 >
                   Confirm &amp; Submit Anyway
                 </button>
@@ -915,7 +915,7 @@ function FinalExamQuestionCard({
   return (
     <article
       id={`final-exam-q-${question.number}`}
-      className={`rounded-xl border p-5 sm:p-6 bg-white dark:bg-[#1E1C1A] space-y-4 transition-colors ${
+      className={`rounded-xl border p-5 sm:p-6 bg-white dark:bg-[#141E18] space-y-4 transition-colors ${
         isAnswered
           ? 'border-[#15803D]/30 dark:border-[#22C55E]/30'
           : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12'
@@ -927,8 +927,8 @@ function FinalExamQuestionCard({
           <span
             className={`w-7 h-7 rounded-md font-bold tabular-nums flex items-center justify-center shrink-0 ${
               isAnswered
-                ? 'bg-[#15803D] dark:bg-[#22C55E] text-white dark:text-[#121110]'
-                : 'bg-[#F2ECE1] dark:bg-[#292623] text-[#1C1917] dark:text-[#F5F2EB]'
+                ? 'bg-[#15803D] dark:bg-[#22C55E] text-white dark:text-[#0B110D]'
+                : 'bg-[#E3EBE5] dark:bg-[#1C2921] text-[#1C1917] dark:text-[#F5F2EB]'
             }`}
           >
             {String(question.number).padStart(2, '0')}
@@ -952,8 +952,8 @@ function FinalExamQuestionCard({
 
       {/* Part III Dialogue / Reading Passage Box */}
       {isReadingPart && (question.dialogueLines || question.passageHanzi) && (
-        <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#F9F6F0]/80 dark:bg-[#141312] p-4 sm:p-5 space-y-2.5">
-          <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#B91C1C] dark:text-[#EF4444]">
+        <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#EDF2EE]/80 dark:bg-[#101813] p-4 sm:p-5 space-y-2.5">
+          <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#14532D] dark:text-[#38B76E]">
             <BookOpenText className="w-3.5 h-3.5" />
             <span>{question.readingFormat === 'dialogue' ? 'Mini-Dialogue' : 'Short Passage'}</span>
           </div>
@@ -962,7 +962,7 @@ function FinalExamQuestionCard({
             <div className="space-y-2.5">
               {question.dialogueLines.map((line, i) => (
                 <div key={i} className="flex items-start gap-2.5">
-                  <span className="w-6 h-6 mt-0.5 rounded-md bg-white dark:bg-[#1E1C1A] border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 text-xs font-extrabold text-[#B91C1C] dark:text-[#EF4444] flex items-center justify-center shrink-0">
+                  <span className="w-6 h-6 mt-0.5 rounded-md bg-white dark:bg-[#141E18] border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 text-xs font-extrabold text-[#14532D] dark:text-[#38B76E] flex items-center justify-center shrink-0">
                     {line.speaker}
                   </span>
                   <div className="min-w-0">
@@ -1007,7 +1007,7 @@ function FinalExamQuestionCard({
             className="font-hanzi text-xl sm:text-2xl font-bold text-[#1C1917] dark:text-[#F5F2EB] leading-relaxed flex flex-wrap items-center gap-1"
           >
             <span>{blankParts[0]}</span>
-            <span className="mx-1 px-2.5 py-0.5 rounded-md border-b-2 border-[#B91C1C] dark:border-[#EF4444] text-[#B91C1C] dark:text-[#EF4444]">
+            <span className="mx-1 px-2.5 py-0.5 rounded-md border-b-2 border-[#14532D] dark:border-[#38B76E] text-[#14532D] dark:text-[#38B76E]">
               {selectedOpt?.label ?? '____'}
             </span>
             <span>{blankParts.slice(1).join('____')}</span>
@@ -1049,7 +1049,7 @@ function FinalExamQuestionCard({
                     ? isTrueChoice
                       ? 'border-[#15803D] dark:border-[#22C55E] bg-[#15803D]/12 dark:bg-[#22C55E]/16 text-[#15803D] dark:text-[#22C55E] ring-1 ring-[#15803D]/30'
                       : 'border-[#B91C1C] dark:border-[#EF4444] bg-[#B91C1C]/12 dark:bg-[#EF4444]/16 text-[#B91C1C] dark:text-[#EF4444] ring-1 ring-[#B91C1C]/30'
-                    : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#F9F6F0]/60 dark:bg-[#141312] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#B91C1C]/40'
+                    : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#EDF2EE]/60 dark:bg-[#101813] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#14532D]/40'
                 }`}
               >
                 {isTrueChoice ? (
@@ -1079,15 +1079,15 @@ function FinalExamQuestionCard({
                 onClick={() => onSelect(opt.id)}
                 className={`text-left px-4 py-3 rounded-lg border flex items-center gap-3 transition-all ${
                   selected
-                    ? 'border-[#B91C1C] dark:border-[#EF4444] bg-[#B91C1C]/8 dark:bg-[#EF4444]/14 text-[#1C1917] dark:text-[#F5F2EB] ring-1 ring-[#B91C1C]/30 dark:ring-[#EF4444]/30'
-                    : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#F9F6F0]/55 dark:bg-[#141312] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#B91C1C]/40'
+                    ? 'border-[#14532D] dark:border-[#38B76E] bg-[#14532D]/8 dark:bg-[#38B76E]/14 text-[#1C1917] dark:text-[#F5F2EB] ring-1 ring-[#14532D]/30 dark:ring-[#38B76E]/30'
+                    : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#EDF2EE]/55 dark:bg-[#101813] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#14532D]/40'
                 }`}
               >
                 <span
                   className={`w-7 h-7 rounded-md border text-xs font-bold flex items-center justify-center shrink-0 ${
                     selected
-                      ? 'border-[#B91C1C] dark:border-[#EF4444] bg-[#B91C1C] dark:bg-[#EF4444] text-white'
-                      : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#1E1C1A] text-[#57534E] dark:text-[#A8A29E]'
+                      ? 'border-[#14532D] dark:border-[#38B76E] bg-[#14532D] dark:bg-[#166534] text-white'
+                      : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#141E18] text-[#57534E] dark:text-[#A8A29E]'
                   }`}
                 >
                   {letter}

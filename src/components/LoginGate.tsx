@@ -67,7 +67,7 @@ export function LoginGate() {
   };
 
   return (
-    <div className="min-h-screen paper-lattice bg-[#F9F6F0] dark:bg-[#121110] text-[#1C1917] dark:text-[#F5F2EB] flex flex-col">
+    <div className="min-h-screen paper-lattice bg-[#EDF2EE] dark:bg-[#0B110D] text-[#1C1917] dark:text-[#F5F2EB] flex flex-col">
       {/* Minimal top header with theme toggle */}
       <div className="mx-auto w-full max-w-6xl px-6 py-5 flex items-center justify-between">
         <div className="flex items-center gap-3">
@@ -86,7 +86,7 @@ export function LoginGate() {
           type="button"
           onClick={toggleTheme}
           aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
-          className="inline-flex items-center gap-2 px-3.5 py-2 min-h-[40px] rounded-md border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#1E1C1A] text-xs font-semibold hover:border-[#B91C1C]/40 dark:hover:border-[#EF4444]/40 transition-colors"
+          className="inline-flex items-center gap-2 px-3.5 py-2 min-h-[40px] rounded-md border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#141E18] text-xs font-semibold hover:border-[#14532D]/40 dark:hover:border-[#38B76E]/40 transition-colors"
         >
           {theme === 'light' ? (
             <>
@@ -111,7 +111,7 @@ export function LoginGate() {
           className="neo-frame w-full max-w-4xl rounded-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch shadow-sm"
         >
           {/* Form Column */}
-          <div className="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-between bg-white dark:bg-[#1E1C1A]">
+          <div className="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-between bg-white dark:bg-[#141E18]">
             <div>
               <div className="flex items-center gap-2 text-xs text-[#57534E] dark:text-[#A8A29E] mb-3">
                 <span>{COURSE_CONFIG.curriculumBadge}</span>
@@ -150,7 +150,7 @@ export function LoginGate() {
                       onChange={(e) => setNameInput(e.target.value)}
                       placeholder="e.g., Alex Morgan"
                       autoComplete="username"
-                      className="w-full pl-10 pr-4 py-3 rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#F9F6F0]/60 dark:bg-[#121110] text-[#1C1917] dark:text-[#F5F2EB] placeholder:text-[#57534E]/60 dark:placeholder:text-[#A8A29E]/50 text-sm focus:outline-none focus:border-[#B91C1C] dark:focus:border-[#EF4444] focus:ring-2 focus:ring-[#B91C1C]/15 dark:focus:ring-[#EF4444]/20 transition-colors disabled:opacity-60"
+                      className="w-full pl-10 pr-4 py-3 rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#EDF2EE]/60 dark:bg-[#0B110D] text-[#1C1917] dark:text-[#F5F2EB] placeholder:text-[#57534E]/60 dark:placeholder:text-[#A8A29E]/50 text-sm focus:outline-none focus:border-[#14532D] dark:focus:border-[#38B76E] focus:ring-2 focus:ring-[#14532D]/15 dark:focus:ring-[#38B76E]/20 transition-colors disabled:opacity-60"
                     />
                   </div>
                 </div>
@@ -175,7 +175,7 @@ export function LoginGate() {
                       onChange={(e) => setCodeInput(e.target.value)}
                       placeholder="Enter your assigned access code"
                       autoComplete="current-password"
-                      className="w-full pl-10 pr-4 py-3 rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#F9F6F0]/60 dark:bg-[#121110] text-[#1C1917] dark:text-[#F5F2EB] placeholder:text-[#57534E]/60 dark:placeholder:text-[#A8A29E]/50 text-sm tabular-nums focus:outline-none focus:border-[#B91C1C] dark:focus:border-[#EF4444] focus:ring-2 focus:ring-[#B91C1C]/15 dark:focus:ring-[#EF4444]/20 transition-colors disabled:opacity-60"
+                      className="w-full pl-10 pr-4 py-3 rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#EDF2EE]/60 dark:bg-[#0B110D] text-[#1C1917] dark:text-[#F5F2EB] placeholder:text-[#57534E]/60 dark:placeholder:text-[#A8A29E]/50 text-sm tabular-nums focus:outline-none focus:border-[#14532D] dark:focus:border-[#38B76E] focus:ring-2 focus:ring-[#14532D]/15 dark:focus:ring-[#38B76E]/20 transition-colors disabled:opacity-60"
                     />
                   </div>
                 </div>
@@ -193,7 +193,7 @@ export function LoginGate() {
                 <button
                   type="submit"
                   disabled={isVerifying}
-                  className="w-full py-3 px-6 min-h-[46px] rounded-lg bg-[#B91C1C] hover:bg-[#991B1B] dark:bg-[#EF4444] dark:hover:bg-[#DC2626] text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#B91C1C] dark:focus-visible:ring-[#EF4444] disabled:opacity-70 disabled:cursor-wait"
+                  className="w-full py-3 px-6 min-h-[46px] rounded-lg bg-[#14532D] hover:bg-[#0D3B20] dark:bg-[#166534] dark:hover:bg-[#14532D] text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#14532D] dark:focus-visible:ring-[#38B76E] disabled:opacity-70 disabled:cursor-wait"
                 >
                   {isVerifying ? (
                     <>
@@ -209,7 +209,7 @@ export function LoginGate() {
           </div>
 
           {/* Ink Scroll Artwork Column */}
-          <div className="lg:col-span-5 relative min-h-[240px] lg:min-h-full bg-[#F2ECE1] dark:bg-[#181614] border-t lg:border-t-0 lg:border-l border-[#1C1917]/10 dark:border-[#F5F2EB]/10 overflow-hidden">
+          <div className="lg:col-span-5 relative min-h-[240px] lg:min-h-full bg-[#E3EBE5] dark:bg-[#131C17] border-t lg:border-t-0 lg:border-l border-[#1C1917]/10 dark:border-[#F5F2EB]/10 overflow-hidden">
             {!imageError ? (
               <img
                 src={LOGIN_SCROLL_ART}
@@ -229,9 +229,12 @@ export function LoginGate() {
               </div>
             )}
 
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#121110]/85 via-[#121110]/45 to-transparent p-6 text-[#F5F2EB]">
-              <p className="font-hanzi text-xl tracking-wide mb-1">千里之行，始于足下</p>
-              <p className="text-xs text-[#F5F2EB]/85 leading-relaxed">
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#060E09]/95 via-[#0B1710]/76 to-transparent pt-16 px-6 pb-6 text-white">
+              <div aria-hidden="true" className="w-8 h-[2px] bg-[#38B76E] mb-2.5" />
+              <p className="font-hanzi text-xl font-bold tracking-wide text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.75)] mb-1">
+                千里之行，始于足下
+              </p>
+              <p className="text-[13px] font-medium text-[#E8F0EA] leading-relaxed drop-shadow-[0_1px_2px_rgba(0,0,0,0.65)]">
                 {COURSE_CONFIG.loginTagline}
               </p>
             </div>

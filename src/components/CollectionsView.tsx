@@ -272,14 +272,14 @@ export function CollectionsView() {
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.18 }}
-      className="vocab-print-root mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-10 space-y-7"
+      className="vocab-print-root mx-auto max-w-6xl px-3 sm:px-5 lg:px-6 py-6 sm:py-8 lg:py-10 space-y-5 sm:space-y-7"
     >
       {/* Page Header & 3 Sub-Tabs (hidden on print) */}
       <div className="no-print space-y-6">
-        <div className="neo-frame rounded-xl p-6 sm:p-8 bg-white dark:bg-[#1E1C1A] space-y-5">
+        <div className="neo-frame rounded-xl p-6 sm:p-8 bg-white dark:bg-[#141E18] space-y-5">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
             <div className="flex items-start gap-4">
-              <span className="cinnabar-seal font-hanzi w-14 h-14 rounded-lg bg-[#B91C1C]/6 dark:bg-[#EF4444]/12 flex items-center justify-center text-2xl font-bold shrink-0">
+              <span className="cinnabar-seal font-hanzi w-14 h-14 rounded-lg bg-[#14532D]/6 dark:bg-[#38B76E]/12 flex items-center justify-center text-2xl font-bold shrink-0">
                 集
               </span>
               <div className="space-y-1.5">
@@ -317,10 +317,10 @@ export function CollectionsView() {
               role="tab"
               aria-selected={subTab === 'vocab'}
               onClick={() => setSubTab('vocab')}
-              className={`inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg text-xs sm:text-sm font-bold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B91C1C] ${
+              className={`inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg text-xs sm:text-sm font-bold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14532D] ${
                 subTab === 'vocab'
-                  ? 'bg-[#B91C1C] dark:bg-[#EF4444] text-white'
-                  : 'border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#F9F6F0] dark:bg-[#121110] text-[#57534E] dark:text-[#A8A29E] hover:text-[#1C1917] dark:hover:text-[#F5F2EB]'
+                  ? 'bg-[#14532D] dark:bg-[#166534] text-white'
+                  : 'border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#EDF2EE] dark:bg-[#0B110D] text-[#57534E] dark:text-[#A8A29E] hover:text-[#1C1917] dark:hover:text-[#F5F2EB]'
               }`}
             >
               <BookMarked className="w-4 h-4 shrink-0" />
@@ -332,10 +332,10 @@ export function CollectionsView() {
               role="tab"
               aria-selected={subTab === 'grammar'}
               onClick={() => setSubTab('grammar')}
-              className={`inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg text-xs sm:text-sm font-bold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B91C1C] ${
+              className={`inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg text-xs sm:text-sm font-bold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14532D] ${
                 subTab === 'grammar'
-                  ? 'bg-[#B91C1C] dark:bg-[#EF4444] text-white'
-                  : 'border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#F9F6F0] dark:bg-[#121110] text-[#57534E] dark:text-[#A8A29E] hover:text-[#1C1917] dark:hover:text-[#F5F2EB]'
+                  ? 'bg-[#14532D] dark:bg-[#166534] text-white'
+                  : 'border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#EDF2EE] dark:bg-[#0B110D] text-[#57534E] dark:text-[#A8A29E] hover:text-[#1C1917] dark:hover:text-[#F5F2EB]'
               }`}
             >
               <BookOpenText className="w-4 h-4 shrink-0" />
@@ -347,10 +347,10 @@ export function CollectionsView() {
               role="tab"
               aria-selected={subTab === 'dialogues'}
               onClick={() => setSubTab('dialogues')}
-              className={`inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg text-xs sm:text-sm font-bold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B91C1C] ${
+              className={`inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg text-xs sm:text-sm font-bold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14532D] ${
                 subTab === 'dialogues'
-                  ? 'bg-[#B91C1C] dark:bg-[#EF4444] text-white'
-                  : 'border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#F9F6F0] dark:bg-[#121110] text-[#57534E] dark:text-[#A8A29E] hover:text-[#1C1917] dark:hover:text-[#F5F2EB]'
+                  ? 'bg-[#14532D] dark:bg-[#166534] text-white'
+                  : 'border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#EDF2EE] dark:bg-[#0B110D] text-[#57534E] dark:text-[#A8A29E] hover:text-[#1C1917] dark:hover:text-[#F5F2EB]'
               }`}
             >
               <MessageSquareText className="w-4 h-4 shrink-0" />
@@ -366,7 +366,7 @@ export function CollectionsView() {
       {subTab === 'vocab' && (
         <div className="space-y-5">
           {/* Controls: Sheet Mode + Word/PDF Export + Chapter Filters */}
-          <div className="no-print rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] p-5 sm:p-6 space-y-5">
+          <div className="no-print rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] p-5 sm:p-6 space-y-5">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-[#1C1917]/10 dark:border-[#F5F2EB]/10">
               {/* Sheet layout mode switcher */}
               <div className="space-y-2">
@@ -376,7 +376,7 @@ export function CollectionsView() {
                 <div
                   role="radiogroup"
                   aria-label="Vocabulary Sheet Mode"
-                  className="inline-flex flex-wrap p-1 rounded-lg border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#F2ECE1] dark:bg-[#141312] gap-1"
+                  className="inline-flex flex-wrap p-1 rounded-lg border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#E3EBE5] dark:bg-[#101813] gap-1"
                 >
                   <button
                     type="button"
@@ -385,7 +385,7 @@ export function CollectionsView() {
                     onClick={() => setSheetMode('hanzi-only')}
                     className={`inline-flex items-center gap-2 px-4 py-2 min-h-[42px] rounded-md text-xs sm:text-sm font-bold transition-colors whitespace-nowrap ${
                       sheetMode === 'hanzi-only'
-                        ? 'bg-white dark:bg-[#292623] text-[#B91C1C] dark:text-[#EF4444] shadow-xs'
+                        ? 'bg-white dark:bg-[#1C2921] text-[#14532D] dark:text-[#38B76E] shadow-xs'
                         : 'text-[#57534E] dark:text-[#A8A29E] hover:text-[#1C1917] dark:hover:text-[#F5F2EB]'
                     }`}
                   >
@@ -400,7 +400,7 @@ export function CollectionsView() {
                     onClick={() => setSheetMode('full-review')}
                     className={`inline-flex items-center gap-2 px-4 py-2 min-h-[42px] rounded-md text-xs sm:text-sm font-bold transition-colors whitespace-nowrap ${
                       sheetMode === 'full-review'
-                        ? 'bg-white dark:bg-[#292623] text-[#15803D] dark:text-[#22C55E] shadow-xs'
+                        ? 'bg-white dark:bg-[#1C2921] text-[#15803D] dark:text-[#22C55E] shadow-xs'
                         : 'text-[#57534E] dark:text-[#A8A29E] hover:text-[#1C1917] dark:hover:text-[#F5F2EB]'
                     }`}
                   >
@@ -415,7 +415,7 @@ export function CollectionsView() {
                     onClick={() => setSheetMode('categorized')}
                     className={`inline-flex items-center gap-2 px-4 py-2 min-h-[42px] rounded-md text-xs sm:text-sm font-bold transition-colors whitespace-nowrap ${
                       sheetMode === 'categorized'
-                        ? 'bg-white dark:bg-[#292623] text-[#B45309] dark:text-[#F59E0B] shadow-xs'
+                        ? 'bg-white dark:bg-[#1C2921] text-[#B45309] dark:text-[#F59E0B] shadow-xs'
                         : 'text-[#57534E] dark:text-[#A8A29E] hover:text-[#1C1917] dark:hover:text-[#F5F2EB]'
                     }`}
                   >
@@ -441,7 +441,7 @@ export function CollectionsView() {
                     type="button"
                     disabled={filteredEntries.length === 0}
                     onClick={handleExportWord}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg bg-[#B91C1C] hover:bg-[#991B1B] dark:bg-[#EF4444] dark:hover:bg-[#DC2626] text-white text-xs sm:text-sm font-bold transition-colors disabled:opacity-45 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#B91C1C]"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg bg-[#14532D] hover:bg-[#0D3B20] dark:bg-[#166534] dark:hover:bg-[#14532D] text-white text-xs sm:text-sm font-bold transition-colors disabled:opacity-45 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#14532D]"
                   >
                     {wordExported ? (
                       <>
@@ -464,7 +464,7 @@ export function CollectionsView() {
                     type="button"
                     disabled={filteredEntries.length === 0}
                     onClick={handlePrintPdf}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg border border-[#1C1917]/20 dark:border-[#F5F2EB]/20 bg-[#F9F6F0] dark:bg-[#121110] hover:border-[#B91C1C]/55 dark:hover:border-[#EF4444]/55 text-[#1C1917] dark:text-[#F5F2EB] text-xs sm:text-sm font-bold transition-colors disabled:opacity-45 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B91C1C]"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg border border-[#1C1917]/20 dark:border-[#F5F2EB]/20 bg-[#EDF2EE] dark:bg-[#0B110D] hover:border-[#14532D]/55 dark:hover:border-[#38B76E]/55 text-[#1C1917] dark:text-[#F5F2EB] text-xs sm:text-sm font-bold transition-colors disabled:opacity-45 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14532D]"
                   >
                     <Printer className="w-4 h-4 text-[#D97706] dark:text-[#F59E0B] shrink-0" />
                     <span>Print / Save PDF (B&amp;W)</span>
@@ -490,7 +490,7 @@ export function CollectionsView() {
                     <div className="inline-flex items-center gap-1.5 text-xs">
                       <span className="text-[#57534E] dark:text-[#A8A29E]">Display columns:</span>
                       {sheetMode === 'hanzi-only' ? (
-                        <div className="inline-flex rounded-md border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 p-0.5 bg-[#F9F6F0] dark:bg-[#121110]">
+                        <div className="inline-flex rounded-md border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 p-0.5 bg-[#EDF2EE] dark:bg-[#0B110D]">
                           {([5, 6, 10] as const).map((n) => (
                             <button
                               key={n}
@@ -498,7 +498,7 @@ export function CollectionsView() {
                               onClick={() => setHanziCols(n)}
                               className={`px-2.5 py-1 rounded text-xs font-bold tabular-nums transition-colors ${
                                 hanziCols === n
-                                  ? 'bg-[#1C1917] dark:bg-[#F5F2EB] text-white dark:text-[#121110]'
+                                  ? 'bg-[#1C1917] dark:bg-[#F5F2EB] text-white dark:text-[#0B110D]'
                                   : 'text-[#57534E] dark:text-[#A8A29E]'
                               }`}
                             >
@@ -507,7 +507,7 @@ export function CollectionsView() {
                           ))}
                         </div>
                       ) : (
-                        <div className="inline-flex rounded-md border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 p-0.5 bg-[#F9F6F0] dark:bg-[#121110]">
+                        <div className="inline-flex rounded-md border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 p-0.5 bg-[#EDF2EE] dark:bg-[#0B110D]">
                           {([3, 4, 6] as const).map((n) => (
                             <button
                               key={n}
@@ -515,7 +515,7 @@ export function CollectionsView() {
                               onClick={() => setReviewCols(n)}
                               className={`px-2.5 py-1 rounded text-xs font-bold tabular-nums transition-colors ${
                                 reviewCols === n
-                                  ? 'bg-[#1C1917] dark:bg-[#F5F2EB] text-white dark:text-[#121110]'
+                                  ? 'bg-[#1C1917] dark:bg-[#F5F2EB] text-white dark:text-[#0B110D]'
                                   : 'text-[#57534E] dark:text-[#A8A29E]'
                               }`}
                             >
@@ -535,14 +535,14 @@ export function CollectionsView() {
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Search Hanzi, Pinyin, or meaning..."
-                      className="w-full pl-9 pr-8 py-1.5 min-h-[38px] rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#F9F6F0] dark:bg-[#121110] text-xs text-[#1C1917] dark:text-[#F5F2EB] placeholder:text-[#57534E]/75 dark:placeholder:text-[#A8A29E]/75 focus:outline-none focus:border-[#B91C1C] dark:focus:border-[#EF4444]"
+                      className="w-full pl-9 pr-8 py-1.5 min-h-[38px] rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#EDF2EE] dark:bg-[#0B110D] text-xs text-[#1C1917] dark:text-[#F5F2EB] placeholder:text-[#57534E]/75 dark:placeholder:text-[#A8A29E]/75 focus:outline-none focus:border-[#14532D] dark:focus:border-[#38B76E]"
                     />
                     {searchQuery && (
                       <button
                         type="button"
                         aria-label="Clear search"
                         onClick={() => setSearchQuery('')}
-                        className="absolute right-2 top-1/2 -translate-y-1/2 text-[#57534E] hover:text-[#B91C1C]"
+                        className="absolute right-2 top-1/2 -translate-y-1/2 text-[#57534E] hover:text-[#14532D]"
                       >
                         <X className="w-3.5 h-3.5" />
                       </button>
@@ -557,8 +557,8 @@ export function CollectionsView() {
                   onClick={() => setSelectedChapterId('all')}
                   className={`px-3.5 py-2 min-h-[38px] rounded-lg border text-xs font-bold transition-colors whitespace-nowrap tabular-nums ${
                     selectedChapterId === 'all'
-                      ? 'border-[#B91C1C] dark:border-[#EF4444] bg-[#B91C1C] dark:bg-[#EF4444] text-white'
-                      : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#F9F6F0] dark:bg-[#121110] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#B91C1C]/45'
+                      ? 'border-[#14532D] dark:border-[#38B76E] bg-[#14532D] dark:bg-[#166534] text-white'
+                      : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#EDF2EE] dark:bg-[#0B110D] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#14532D]/45'
                   }`}
                 >
                   All Unlocked Chapters ({totalUnlockedVocab})
@@ -575,10 +575,10 @@ export function CollectionsView() {
                       onClick={() => handleSelectChapterFilter(ch)}
                       className={`inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] rounded-lg border text-xs font-bold transition-colors whitespace-nowrap tabular-nums ${
                         !unlocked
-                          ? 'border-[#D97706]/25 dark:border-[#F59E0B]/25 bg-[#F2ECE1]/60 dark:bg-[#181614] text-[#57534E] dark:text-[#A8A29E] hover:border-[#D97706]/55'
+                          ? 'border-[#D97706]/25 dark:border-[#F59E0B]/25 bg-[#E3EBE5]/60 dark:bg-[#131C17] text-[#57534E] dark:text-[#A8A29E] hover:border-[#D97706]/55'
                           : isActive
-                            ? 'border-[#B91C1C] dark:border-[#EF4444] bg-[#B91C1C] dark:bg-[#EF4444] text-white'
-                            : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#B91C1C]/45'
+                            ? 'border-[#14532D] dark:border-[#38B76E] bg-[#14532D] dark:bg-[#166534] text-white'
+                            : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#14532D]/45'
                       }`}
                     >
                       {!unlocked && (
@@ -601,7 +601,7 @@ export function CollectionsView() {
                 <span>Showing: {filteredEntries.length} words</span>
               </div>
               <span className="inline-flex items-center gap-1.5">
-                <Volume2 className="w-3.5 h-3.5 text-[#B91C1C] dark:text-[#EF4444]" />
+                <Volume2 className="w-3.5 h-3.5 text-[#14532D] dark:text-[#38B76E]" />
                 <span>Click any word in the sheet to hear its Chinese pronunciation</span>
               </span>
             </div>
@@ -613,7 +613,7 @@ export function CollectionsView() {
           <div
             className={`vocab-print-sheet ${
               sheetMode === 'categorized' ? 'vocab-print-sheet-flow' : ''
-            } rounded-xl border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#1E1C1A] p-4 sm:p-6 shadow-xs`}
+            } rounded-xl border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#141E18] p-4 sm:p-6 shadow-xs`}
           >
             {/* Interactive On-Screen View */}
             <div className="no-print">
@@ -634,11 +634,11 @@ export function CollectionsView() {
                   {/* Table of Contents */}
                   <div
                     id="vocab-cat-toc"
-                    className="scroll-mt-24 rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#F9F6F0]/70 dark:bg-[#141312] p-4 sm:p-5 space-y-3.5"
+                    className="scroll-mt-24 rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#EDF2EE]/70 dark:bg-[#101813] p-4 sm:p-5 space-y-3.5"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#1C1917]/10 dark:border-[#F5F2EB]/10">
                       <div className="flex items-center gap-2">
-                        <ListTree className="w-4 h-4 text-[#B91C1C] dark:text-[#EF4444]" />
+                        <ListTree className="w-4 h-4 text-[#14532D] dark:text-[#38B76E]" />
                         <h2 className="text-base font-bold text-[#1C1917] dark:text-[#F5F2EB]">
                           Thematic Table of Contents (15 Sections)
                         </h2>
@@ -662,7 +662,7 @@ export function CollectionsView() {
                             className={`flex items-center justify-between gap-2 text-left px-3 py-2.5 rounded-lg border transition-colors ${
                               isEmpty
                                 ? 'border-[#1C1917]/8 dark:border-[#F5F2EB]/8 bg-transparent text-[#57534E]/50 dark:text-[#A8A29E]/45 cursor-not-allowed'
-                                : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] hover:border-[#B91C1C]/50 dark:hover:border-[#EF4444]/50 text-[#1C1917] dark:text-[#F5F2EB]'
+                                : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] hover:border-[#14532D]/50 dark:hover:border-[#38B76E]/50 text-[#1C1917] dark:text-[#F5F2EB]'
                             }`}
                           >
                             <div className="min-w-0 flex items-center gap-2.5">
@@ -670,7 +670,7 @@ export function CollectionsView() {
                                 className={`w-6 h-6 rounded-md text-xs font-bold tabular-nums flex items-center justify-center shrink-0 ${
                                   isEmpty
                                     ? 'bg-[#1C1917]/5 dark:bg-[#F5F2EB]/5 text-[#57534E]/60'
-                                    : 'bg-[#B91C1C]/10 dark:bg-[#EF4444]/15 text-[#B91C1C] dark:text-[#EF4444]'
+                                    : 'bg-[#14532D]/10 dark:bg-[#38B76E]/15 text-[#14532D] dark:text-[#38B76E]'
                                 }`}
                               >
                                 {group.category.id}
@@ -696,12 +696,12 @@ export function CollectionsView() {
                       <section
                         key={group.category.id}
                         id={group.category.anchorId}
-                        className="scroll-mt-24 rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 overflow-hidden bg-white dark:bg-[#1E1C1A]"
+                        className="scroll-mt-24 rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 overflow-hidden bg-white dark:bg-[#141E18]"
                       >
-                        <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3.5 bg-[#F2ECE1]/75 dark:bg-[#25221F] border-b border-[#1C1917]/12 dark:border-[#F5F2EB]/12">
+                        <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3.5 bg-[#E3EBE5]/75 dark:bg-[#25221F] border-b border-[#1C1917]/12 dark:border-[#F5F2EB]/12">
                           <div className="space-y-0.5">
                             <h3 className="text-sm sm:text-base font-bold text-[#1C1917] dark:text-[#F5F2EB]">
-                              <span className="text-[#B91C1C] dark:text-[#EF4444] tabular-nums mr-1.5">
+                              <span className="text-[#14532D] dark:text-[#38B76E] tabular-nums mr-1.5">
                                 {group.category.id}.
                               </span>
                               {group.category.titleEn}
@@ -715,7 +715,7 @@ export function CollectionsView() {
                             <button
                               type="button"
                               onClick={() => scrollToElementById('vocab-cat-toc')}
-                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#1E1C1A] hover:border-[#B91C1C]/50 text-[11px] font-bold text-[#57534E] dark:text-[#A8A29E] hover:text-[#B91C1C] dark:hover:text-[#EF4444] transition-colors whitespace-nowrap"
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#141E18] hover:border-[#14532D]/50 text-[11px] font-bold text-[#57534E] dark:text-[#A8A29E] hover:text-[#14532D] dark:hover:text-[#38B76E] transition-colors whitespace-nowrap"
                             >
                               <span>Back to Contents</span>
                               <ArrowUp className="w-3 h-3 shrink-0" />
@@ -726,7 +726,7 @@ export function CollectionsView() {
                         <div className="overflow-x-auto">
                           <table className="w-full min-w-[600px] border-collapse">
                             <thead>
-                              <tr className="bg-[#F9F6F0] dark:bg-[#181614] text-xs font-bold text-[#57534E] dark:text-[#A8A29E] border-b border-[#1C1917]/12 dark:border-[#F5F2EB]/12">
+                              <tr className="bg-[#EDF2EE] dark:bg-[#131C17] text-xs font-bold text-[#57534E] dark:text-[#A8A29E] border-b border-[#1C1917]/12 dark:border-[#F5F2EB]/12">
                                 <th className="w-12 py-2.5 px-2 text-center border-r border-[#1C1917]/10 dark:border-[#F5F2EB]/10">
                                   #
                                 </th>
@@ -754,18 +754,18 @@ export function CollectionsView() {
                                     onClick={() => handlePlayWord(entry)}
                                     className={`border-b last:border-b-0 border-[#1C1917]/10 dark:border-[#F5F2EB]/10 cursor-pointer transition-colors ${
                                       isSpeaking
-                                        ? 'bg-[#B91C1C]/10 dark:bg-[#EF4444]/15'
-                                        : 'hover:bg-[#F9F6F0]/80 dark:hover:bg-[#25221F]/70'
+                                        ? 'bg-[#14532D]/10 dark:bg-[#38B76E]/15'
+                                        : 'hover:bg-[#EDF2EE]/80 dark:hover:bg-[#25221F]/70'
                                     }`}
                                   >
-                                    <td className="py-2.5 px-2 text-center text-xs font-bold text-[#57534E] dark:text-[#A8A29E] tabular-nums bg-[#F9F6F0]/60 dark:bg-[#181614]/60 border-r border-[#1C1917]/10 dark:border-[#F5F2EB]/10">
+                                    <td className="py-2.5 px-2 text-center text-xs font-bold text-[#57534E] dark:text-[#A8A29E] tabular-nums bg-[#EDF2EE]/60 dark:bg-[#131C17]/60 border-r border-[#1C1917]/10 dark:border-[#F5F2EB]/10">
                                       {idx + 1}
                                     </td>
                                     <td className="py-2.5 px-3 text-center border-r border-[#1C1917]/10 dark:border-[#F5F2EB]/10">
                                       <span
                                         className={`font-hanzi text-lg font-bold ${
                                           isSpeaking
-                                            ? 'text-[#B91C1C] dark:text-[#EF4444]'
+                                            ? 'text-[#14532D] dark:text-[#38B76E]'
                                             : 'text-[#1C1917] dark:text-[#F5F2EB]'
                                         }`}
                                       >
@@ -794,8 +794,8 @@ export function CollectionsView() {
                                           }}
                                           className={`inline-flex items-center justify-center w-8 h-8 rounded-md border transition-colors ${
                                             isSpeaking
-                                              ? 'border-[#B91C1C] dark:border-[#EF4444] bg-[#B91C1C] dark:bg-[#EF4444] text-white'
-                                              : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#1E1C1A] text-[#57534E] dark:text-[#A8A29E] hover:text-[#B91C1C] dark:hover:text-[#EF4444]'
+                                              ? 'border-[#14532D] dark:border-[#38B76E] bg-[#14532D] dark:bg-[#166534] text-white'
+                                              : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#141E18] text-[#57534E] dark:text-[#A8A29E] hover:text-[#14532D] dark:hover:text-[#38B76E]'
                                           }`}
                                         >
                                           <Volume2 className="w-3.5 h-3.5" />
@@ -841,7 +841,7 @@ export function CollectionsView() {
                                 <td
                                   key={`empty-${rowIdx}-${colIdx}`}
                                   colSpan={2}
-                                  className="border border-[#1C1917]/20 dark:border-[#F5F2EB]/20 bg-[#F9F6F0]/45 dark:bg-[#141312]/45"
+                                  className="border border-[#1C1917]/20 dark:border-[#F5F2EB]/20 bg-[#EDF2EE]/45 dark:bg-[#101813]/45"
                                 />
                               );
                             }
@@ -850,7 +850,7 @@ export function CollectionsView() {
                               <Fragment key={entry.id}>
                                 <td
                                   style={{ width: `${(25 / hanziCols).toFixed(2)}%` }}
-                                  className="border border-[#1C1917]/25 dark:border-[#F5F2EB]/25 bg-[#EFEAE0] dark:bg-[#292623] text-center text-[11px] font-bold text-[#1C1917] dark:text-[#F5F2EB] tabular-nums py-1.5 px-1 select-none"
+                                  className="border border-[#1C1917]/25 dark:border-[#F5F2EB]/25 bg-[#EFEAE0] dark:bg-[#1C2921] text-center text-[11px] font-bold text-[#1C1917] dark:text-[#F5F2EB] tabular-nums py-1.5 px-1 select-none"
                                 >
                                   {entry.serial}
                                 </td>
@@ -860,8 +860,8 @@ export function CollectionsView() {
                                   title={`Click to listen to ${entry.hanzi}`}
                                   className={`group border border-[#1C1917]/25 dark:border-[#F5F2EB]/25 text-center py-2 px-1 cursor-pointer transition-colors select-none ${
                                     isSpeaking
-                                      ? 'bg-[#B91C1C]/12 dark:bg-[#EF4444]/18 text-[#B91C1C] dark:text-[#EF4444]'
-                                      : 'bg-white dark:bg-[#1E1C1A] hover:bg-[#F9F6F0] dark:hover:bg-[#25221F] text-[#1C1917] dark:text-[#F5F2EB]'
+                                      ? 'bg-[#14532D]/12 dark:bg-[#38B76E]/18 text-[#14532D] dark:text-[#38B76E]'
+                                      : 'bg-white dark:bg-[#141E18] hover:bg-[#EDF2EE] dark:hover:bg-[#25221F] text-[#1C1917] dark:text-[#F5F2EB]'
                                   }`}
                                 >
                                   <div className="relative flex flex-col items-center justify-center gap-1">
@@ -915,7 +915,7 @@ export function CollectionsView() {
                               return (
                                 <td
                                   key={`empty-r-${rowIdx}-${colIdx}`}
-                                  className="border border-[#1C1917]/20 dark:border-[#F5F2EB]/20 bg-[#F9F6F0]/45 dark:bg-[#141312]/45"
+                                  className="border border-[#1C1917]/20 dark:border-[#F5F2EB]/20 bg-[#EDF2EE]/45 dark:bg-[#101813]/45"
                                 />
                               );
                             }
@@ -927,19 +927,19 @@ export function CollectionsView() {
                                 title={`Click to listen to ${entry.hanzi}`}
                                 className={`group border border-[#1C1917]/25 dark:border-[#F5F2EB]/25 p-0 align-middle cursor-pointer transition-colors ${
                                   isSpeaking
-                                    ? 'bg-[#B91C1C]/10 dark:bg-[#EF4444]/16'
-                                    : 'bg-white dark:bg-[#1E1C1A] hover:bg-[#F9F6F0] dark:hover:bg-[#25221F]'
+                                    ? 'bg-[#14532D]/10 dark:bg-[#38B76E]/16'
+                                    : 'bg-white dark:bg-[#141E18] hover:bg-[#EDF2EE] dark:hover:bg-[#25221F]'
                                 }`}
                               >
                                 {reviewCols === 6 ? (
                                   <div className="flex items-center gap-1 px-1.5 py-1 text-[10px] whitespace-nowrap overflow-hidden">
-                                    <span className="inline-flex items-center justify-center min-w-[20px] px-1 py-0.5 bg-[#EFEAE0] dark:bg-[#292623] text-[#1C1917] dark:text-[#F5F2EB] font-bold tabular-nums rounded-[2px] shrink-0">
+                                    <span className="inline-flex items-center justify-center min-w-[20px] px-1 py-0.5 bg-[#EFEAE0] dark:bg-[#1C2921] text-[#1C1917] dark:text-[#F5F2EB] font-bold tabular-nums rounded-[2px] shrink-0">
                                       {entry.serial}
                                     </span>
                                     <span
                                       className={`font-hanzi text-xs font-bold shrink-0 ${
                                         isSpeaking
-                                          ? 'text-[#B91C1C] dark:text-[#EF4444]'
+                                          ? 'text-[#14532D] dark:text-[#38B76E]'
                                           : 'text-[#1C1917] dark:text-[#F5F2EB]'
                                       }`}
                                     >
@@ -954,7 +954,7 @@ export function CollectionsView() {
                                   </div>
                                 ) : (
                                   <div className="flex items-stretch min-h-[46px]">
-                                    <div className="w-9 shrink-0 bg-[#EFEAE0] dark:bg-[#292623] border-r border-[#1C1917]/20 dark:border-[#F5F2EB]/20 flex items-center justify-center text-[11px] font-bold text-[#1C1917] dark:text-[#F5F2EB] tabular-nums">
+                                    <div className="w-9 shrink-0 bg-[#EFEAE0] dark:bg-[#1C2921] border-r border-[#1C1917]/20 dark:border-[#F5F2EB]/20 flex items-center justify-center text-[11px] font-bold text-[#1C1917] dark:text-[#F5F2EB] tabular-nums">
                                       {entry.serial}
                                     </div>
 
@@ -963,7 +963,7 @@ export function CollectionsView() {
                                         <span
                                           className={`font-hanzi text-base font-bold leading-tight block ${
                                             isSpeaking
-                                              ? 'text-[#B91C1C] dark:text-[#EF4444]'
+                                              ? 'text-[#14532D] dark:text-[#38B76E]'
                                               : 'text-[#1C1917] dark:text-[#F5F2EB]'
                                           }`}
                                         >
@@ -1190,7 +1190,7 @@ export function CollectionsView() {
       )}
 
       {/* ===================================================================== */}
-      {/* Tab 3: Dialogues & Sentences Bank (278 sentences across Ch 1–15)      */}
+      {/* Tab 3: Dialogues & Sentences Bank (all sentences across Ch 1–15)     */}
       {/* ===================================================================== */}
       {subTab === 'dialogues' && (
         <DialoguesCollectionTab onSelectLockedChapter={(ch) => setLockedChapterModal(ch)} />

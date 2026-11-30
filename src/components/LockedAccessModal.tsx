@@ -54,11 +54,11 @@ export function LockedAccessModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="locked-access-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#121110]/65 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B110D]/65 backdrop-blur-[2px]"
       onClick={onClose}
     >
       <div
-        className="neo-frame w-full max-w-md max-h-[90vh] overflow-y-auto rounded-xl p-6 sm:p-7 bg-white dark:bg-[#1E1C1A] space-y-5 shadow-xl"
+        className="neo-frame w-full max-w-md max-h-[90vh] overflow-y-auto rounded-xl p-6 sm:p-7 bg-white dark:bg-[#141E18] space-y-5 shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between gap-3">
@@ -96,7 +96,7 @@ export function LockedAccessModal({
         </p>
 
         {/* Student account card (access code remains hidden unless explicitly opted in) */}
-        <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#F9F6F0] dark:bg-[#121110] p-4 space-y-2">
+        <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#EDF2EE] dark:bg-[#0B110D] p-4 space-y-2">
           <div className="flex items-center justify-between gap-2 text-xs">
             <span className="text-[#57534E] dark:text-[#A8A29E]">Student Name</span>
             <strong className="text-sm text-[#1C1917] dark:text-[#F5F2EB]">
@@ -124,7 +124,7 @@ export function LockedAccessModal({
             type="button"
             onClick={handleRefreshAccess}
             disabled={isRefreshing}
-            className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 min-h-[44px] rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#F9F6F0] dark:bg-[#121110] text-xs font-bold text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#B91C1C]/45 disabled:opacity-60 transition-colors"
+            className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 min-h-[44px] rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#EDF2EE] dark:bg-[#0B110D] text-xs font-bold text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#14532D]/45 disabled:opacity-60 transition-colors"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
             <span>{isRefreshing ? 'Checking...' : 'Refresh Access'}</span>
@@ -133,7 +133,7 @@ export function LockedAccessModal({
           <button
             type="button"
             onClick={onClose}
-            className="w-full sm:flex-1 py-2.5 px-4 min-h-[44px] rounded-lg bg-[#B91C1C] hover:bg-[#991B1B] dark:bg-[#EF4444] dark:hover:bg-[#DC2626] text-white text-sm font-bold transition-colors"
+            className="w-full sm:flex-1 py-2.5 px-4 min-h-[44px] rounded-lg bg-[#14532D] hover:bg-[#0D3B20] dark:bg-[#166534] dark:hover:bg-[#14532D] text-white text-sm font-bold transition-colors"
           >
             Close
           </button>

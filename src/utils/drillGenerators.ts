@@ -1,4 +1,4 @@
-import { ALL_DRILL_TYPES } from '../data/chaptersData';
+import { ALL_DRILL_TYPES, CHAPTERS_DATA } from '../data/chaptersData';
 import {
   findTrueFalseItemById,
   getChapterTrueFalseItems,
@@ -15,6 +15,7 @@ import {
   SessionDrillKey,
   VocabItem,
 } from '../types';
+import { HSK2_PINYIN_LOOKUP, resolveSmartBlankDistractors } from './hsk2Distractors';
 import { buildCloseTranslationDistractors } from './translationDistractors';
 
 const TONE_MAP: Record<string, [string, string, string, string]> = {
@@ -50,44 +51,32 @@ const SIMILAR_INITIAL_PAIRS: [string, string][] = [
 ];
 
 const FALLBACK_VOCAB_DISTRACTORS: { hanzi: string; pinyin: string; arabic: string }[] = [
-  { hanzi: '学习', pinyin: 'xué xí', arabic: 'to study / learn' },
-  { hanzi: '朋友', pinyin: 'péng you', arabic: 'friend' },
-  { hanzi: '老师', pinyin: 'lǎo shī', arabic: 'teacher' },
-  { hanzi: '明天', pinyin: 'míng tiān', arabic: 'tomorrow' },
-  { hanzi: '高兴', pinyin: 'gāo xìng', arabic: 'happy' },
+  { hanzi: '旅游', pinyin: 'lǚyóu', arabic: 'v. travel; make a tour' },
+  { hanzi: '准备', pinyin: 'zhǔnbèi', arabic: 'v. prepare' },
+  { hanzi: '希望', pinyin: 'xīwàng', arabic: 'v. hope; wish' },
+  { hanzi: '经常', pinyin: 'jīngcháng', arabic: 'adv. frequently; often' },
+  { hanzi: '舒服', pinyin: 'shūfu', arabic: 'adj. comfortable' },
 ];
 
 const FALLBACK_SENTENCE_DISTRACTORS: { hanzi: string; pinyin: string; arabic: string }[] = [
   {
-    hanzi: '我是学生，我在学习汉语。',
-    pinyin: 'wǒ shì xué shēng, wǒ zài xué xí hàn yǔ.',
-    arabic: 'I am a student, and I am studying Chinese.',
+    hanzi: '我这里比北京冷多了，外边还正下着雪呢！',
+    pinyin: 'Wǒ zhèlǐ bǐ Běijīng lěng duō le, wàibian hái zhèng xiàzhe xuě ne!',
+    arabic: "It's much colder here than in Beijing, and it's even snowing outside right now!",
   },
   {
-    hanzi: '今天天气很好，我们去学校。',
-    pinyin: 'jīn tiān tiān qì hěn hǎo, wǒ men qù xué xiào.',
-    arabic: 'The weather is nice today; we are going to school.',
+    hanzi: '虽然你忘了，但是我记得。',
+    pinyin: 'Suīrán nǐ wàng le, dànshì wǒ jìde.',
+    arabic: 'Even though you forgot, I remembered.',
   },
   {
-    hanzi: '请问，老师在教室吗？',
-    pinyin: 'qǐng wèn, lǎo shī zài jiào shì ma?',
-    arabic: 'Excuse me, is the teacher in the classroom?',
+    hanzi: '这里离家很近，还是走路吧。',
+    pinyin: 'Zhèlǐ lí jiā hěn jìn, háishi zǒulù ba.',
+    arabic: "Here is very close to home—let's walk instead.",
   },
 ];
 
-const EXTRA_PINYIN_LOOKUP: Record<string, string> = {
-  同学们: 'tóngxuémen',
-  王老师: 'Wáng lǎoshī',
-  学生: 'xuéshēng',
-  谢谢: 'xièxie',
-  不客气: 'bú kèqi',
-  再见: 'zàijiàn',
-  你好: 'nǐ hǎo',
-  您好: 'nín hǎo',
-  大家: 'dàjiā',
-  你们: 'nǐmen',
-  他们: 'tāmen',
-};
+const EXTRA_PINYIN_LOOKUP: Record<string, string> = HSK2_PINYIN_LOOKUP;
 
 export function shuffleArray<T>(items: T[]): T[] {
   const arr = [...items];
@@ -440,18 +429,19 @@ function buildSentenceQuestion(
       const lookupPinyin = (hanzi: string) => {
         const fromChapter = chapter.vocab.find((v) => v.hanzi === hanzi);
         if (fromChapter) return fromChapter.pinyin;
+        for (const ch of CHAPTERS_DATA) {
+          const fromAny = ch.vocab.find((v) => v.hanzi === hanzi);
+          if (fromAny) return fromAny.pinyin;
+        }
         return EXTRA_PINYIN_LOOKUP[hanzi];
       };
 
-      // Exclusively use [targetBlank, ...blankDistractors] without pulling random words from other sentences
-      const explicitDistractors: string[] = [];
-      const seen = new Set<string>([s.targetBlank]);
-      for (const d of s.blankDistractors ?? []) {
-        if (d && !seen.has(d)) {
-          seen.add(d);
-          explicitDistractors.push(d);
-        }
-      }
+      // Prioritize realistic HSK 2 grammatical/lexical contrasts, falling back to explicit chapter distractors
+      const { distractors: smartDistractors, grammarTip } = resolveSmartBlankDistractors(
+        s.targetBlank,
+        s.hanzi,
+        s.blankDistractors ?? []
+      );
 
       const options: DrillOption[] = shuffleArray([
         {
@@ -460,7 +450,7 @@ function buildSentenceQuestion(
           subLabel: lookupPinyin(s.targetBlank),
           isHanzi: true,
         },
-        ...explicitDistractors.slice(0, 3).map((w, i) => ({
+        ...smartDistractors.slice(0, 3).map((w, i) => ({
           id: `d-${i}`,
           label: w,
           subLabel: lookupPinyin(w),
@@ -484,6 +474,7 @@ function buildSentenceQuestion(
         correctDisplay: s.targetBlank,
         correctPinyinDisplay: s.pinyin,
         meaningDisplay: s.hanzi,
+        explanation: grammarTip,
       };
     }
 

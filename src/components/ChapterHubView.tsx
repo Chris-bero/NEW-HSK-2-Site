@@ -210,7 +210,7 @@ function getDifficultyColorClasses(tone: 'jade' | 'gold' | 'cinnabar'): string {
   if (tone === 'gold') {
     return 'text-[#B45309] dark:text-[#F59E0B]';
   }
-  return 'text-[#B91C1C] dark:text-[#EF4444]';
+  return 'text-[#14532D] dark:text-[#38B76E]';
 }
 
 function parseChapterSubtitle(subtitle: string): {
@@ -230,7 +230,7 @@ function DrillFormatMiniPreview({ type }: { type: DrillType }) {
       return (
         <div
           aria-hidden="true"
-          className="rounded-lg bg-[#F9F6F0] dark:bg-[#141312] border border-[#1C1917]/8 dark:border-[#F5F2EB]/8 px-3 py-2.5 flex items-center justify-between gap-2"
+          className="rounded-lg bg-[#EDF2EE] dark:bg-[#101813] border border-[#1C1917]/8 dark:border-[#F5F2EB]/8 px-3 py-2.5 flex items-center justify-between gap-2"
         >
           <span className="font-hanzi text-lg font-bold text-[#1C1917] dark:text-[#F5F2EB]">
             你好
@@ -251,12 +251,12 @@ function DrillFormatMiniPreview({ type }: { type: DrillType }) {
       return (
         <div
           aria-hidden="true"
-          className="rounded-lg bg-[#F9F6F0] dark:bg-[#141312] border border-[#1C1917]/8 dark:border-[#F5F2EB]/8 px-3 py-2.5 flex items-center justify-between gap-2"
+          className="rounded-lg bg-[#EDF2EE] dark:bg-[#101813] border border-[#1C1917]/8 dark:border-[#F5F2EB]/8 px-3 py-2.5 flex items-center justify-between gap-2"
         >
           <span className="text-xs font-bold text-[#1C1917] dark:text-[#F5F2EB]">Teacher</span>
           <span className="text-[11px] text-[#57534E] dark:text-[#A8A29E]">→</span>
           <div className="flex items-center gap-1.5 font-hanzi text-sm">
-            <span className="px-2 py-0.5 rounded bg-[#B91C1C]/12 dark:bg-[#EF4444]/18 text-[#B91C1C] dark:text-[#EF4444] font-bold">
+            <span className="px-2 py-0.5 rounded bg-[#14532D]/12 dark:bg-[#38B76E]/18 text-[#14532D] dark:text-[#38B76E] font-bold">
               老师
             </span>
             <span className="px-2 py-0.5 rounded bg-[#1C1917]/6 dark:bg-[#F5F2EB]/8 text-[#57534E] dark:text-[#A8A29E]">
@@ -270,7 +270,7 @@ function DrillFormatMiniPreview({ type }: { type: DrillType }) {
       return (
         <div
           aria-hidden="true"
-          className="rounded-lg bg-[#F9F6F0] dark:bg-[#141312] border border-[#1C1917]/8 dark:border-[#F5F2EB]/8 px-3 py-2.5 flex items-center justify-between gap-2"
+          className="rounded-lg bg-[#EDF2EE] dark:bg-[#101813] border border-[#1C1917]/8 dark:border-[#F5F2EB]/8 px-3 py-2.5 flex items-center justify-between gap-2"
         >
           <span className="font-hanzi text-lg font-bold text-[#1C1917] dark:text-[#F5F2EB]">
             中国
@@ -290,17 +290,17 @@ function DrillFormatMiniPreview({ type }: { type: DrillType }) {
       return (
         <div
           aria-hidden="true"
-          className="rounded-lg bg-[#F9F6F0] dark:bg-[#141312] border border-[#1C1917]/8 dark:border-[#F5F2EB]/8 px-3 py-2.5 flex items-center justify-between gap-2"
+          className="rounded-lg bg-[#EDF2EE] dark:bg-[#101813] border border-[#1C1917]/8 dark:border-[#F5F2EB]/8 px-3 py-2.5 flex items-center justify-between gap-2"
         >
           <div className="flex items-center gap-2">
-            <span className="w-7 h-7 rounded-md bg-[#B91C1C]/12 dark:bg-[#EF4444]/18 text-[#B91C1C] dark:text-[#EF4444] flex items-center justify-center">
+            <span className="w-7 h-7 rounded-md bg-[#14532D]/12 dark:bg-[#38B76E]/18 text-[#14532D] dark:text-[#38B76E] flex items-center justify-center">
               <Volume2 className="w-3.5 h-3.5" />
             </span>
             <div className="flex items-end gap-0.5 h-4">
-              <span className="w-0.5 h-2 bg-[#B91C1C]/70 dark:bg-[#EF4444]/70 rounded-full" />
-              <span className="w-0.5 h-4 bg-[#B91C1C] dark:bg-[#EF4444] rounded-full" />
-              <span className="w-0.5 h-3 bg-[#B91C1C]/80 dark:bg-[#EF4444]/80 rounded-full" />
-              <span className="w-0.5 h-1.5 bg-[#B91C1C]/60 dark:bg-[#EF4444]/60 rounded-full" />
+              <span className="w-0.5 h-2 bg-[#14532D]/70 dark:bg-[#38B76E]/70 rounded-full" />
+              <span className="w-0.5 h-4 bg-[#14532D] dark:bg-[#38B76E] rounded-full" />
+              <span className="w-0.5 h-3 bg-[#14532D]/80 dark:bg-[#38B76E]/80 rounded-full" />
+              <span className="w-0.5 h-1.5 bg-[#14532D]/60 dark:bg-[#38B76E]/60 rounded-full" />
             </div>
           </div>
           <span className="text-[11px] font-semibold text-[#57534E] dark:text-[#A8A29E]">
@@ -313,7 +313,7 @@ function DrillFormatMiniPreview({ type }: { type: DrillType }) {
       return (
         <div
           aria-hidden="true"
-          className="rounded-lg bg-[#F9F6F0] dark:bg-[#141312] border border-[#1C1917]/8 dark:border-[#F5F2EB]/8 px-3 py-2 flex items-center justify-between gap-2 text-[11px]"
+          className="rounded-lg bg-[#EDF2EE] dark:bg-[#101813] border border-[#1C1917]/8 dark:border-[#F5F2EB]/8 px-3 py-2 flex items-center justify-between gap-2 text-[11px]"
         >
           <div className="flex flex-col gap-1 font-hanzi font-bold text-[#1C1917] dark:text-[#F5F2EB]">
             <span>朋友</span>
@@ -331,7 +331,7 @@ function DrillFormatMiniPreview({ type }: { type: DrillType }) {
       return (
         <div
           aria-hidden="true"
-          className="rounded-lg bg-[#F9F6F0] dark:bg-[#141312] border border-[#1C1917]/8 dark:border-[#F5F2EB]/8 px-3 py-2.5 flex items-center justify-between gap-1 text-[11px]"
+          className="rounded-lg bg-[#EDF2EE] dark:bg-[#101813] border border-[#1C1917]/8 dark:border-[#F5F2EB]/8 px-3 py-2.5 flex items-center justify-between gap-1 text-[11px]"
         >
           <span className="font-hanzi font-bold text-[#1C1917] dark:text-[#F5F2EB]">名字</span>
           <span className="text-[#D97706]">↔</span>
@@ -345,7 +345,7 @@ function DrillFormatMiniPreview({ type }: { type: DrillType }) {
       return (
         <div
           aria-hidden="true"
-          className="rounded-lg bg-[#F9F6F0] dark:bg-[#141312] border border-[#1C1917]/8 dark:border-[#F5F2EB]/8 px-3 py-2 space-y-1"
+          className="rounded-lg bg-[#EDF2EE] dark:bg-[#101813] border border-[#1C1917]/8 dark:border-[#F5F2EB]/8 px-3 py-2 space-y-1"
         >
           <p className="font-hanzi text-xs font-bold text-[#1C1917] dark:text-[#F5F2EB] text-left">
             我是中国人。
@@ -360,12 +360,12 @@ function DrillFormatMiniPreview({ type }: { type: DrillType }) {
       return (
         <div
           aria-hidden="true"
-          className="rounded-lg bg-[#F9F6F0] dark:bg-[#141312] border border-[#1C1917]/8 dark:border-[#F5F2EB]/8 px-3 py-2 space-y-1"
+          className="rounded-lg bg-[#EDF2EE] dark:bg-[#101813] border border-[#1C1917]/8 dark:border-[#F5F2EB]/8 px-3 py-2 space-y-1"
         >
           <p className="text-[11px] font-semibold text-[#1C1917] dark:text-[#F5F2EB]">
             Can you speak Chinese?
           </p>
-          <p className="font-hanzi text-xs font-bold text-[#B91C1C] dark:text-[#EF4444] text-left">
+          <p className="font-hanzi text-xs font-bold text-[#14532D] dark:text-[#38B76E] text-left">
             你会说中文吗？
           </p>
         </div>
@@ -375,16 +375,16 @@ function DrillFormatMiniPreview({ type }: { type: DrillType }) {
       return (
         <div
           aria-hidden="true"
-          className="rounded-lg bg-[#F9F6F0] dark:bg-[#141312] border border-[#1C1917]/8 dark:border-[#F5F2EB]/8 px-3 py-2.5 flex items-center justify-between gap-2"
+          className="rounded-lg bg-[#EDF2EE] dark:bg-[#101813] border border-[#1C1917]/8 dark:border-[#F5F2EB]/8 px-3 py-2.5 flex items-center justify-between gap-2"
         >
           <span className="font-hanzi text-xs font-bold text-[#1C1917] dark:text-[#F5F2EB]">
             他{' '}
-            <span className="inline-block border-b-2 border-[#B91C1C] dark:border-[#EF4444] px-1.5 text-[#B91C1C] dark:text-[#EF4444]">
+            <span className="inline-block border-b-2 border-[#14532D] dark:border-[#38B76E] px-1.5 text-[#14532D] dark:text-[#38B76E]">
               ___
             </span>{' '}
             两个孩子
           </span>
-          <span className="font-hanzi text-[11px] px-1.5 py-0.5 rounded bg-[#B91C1C]/12 dark:bg-[#EF4444]/18 text-[#B91C1C] dark:text-[#EF4444] font-bold">
+          <span className="font-hanzi text-[11px] px-1.5 py-0.5 rounded bg-[#14532D]/12 dark:bg-[#38B76E]/18 text-[#14532D] dark:text-[#38B76E] font-bold">
             有
           </span>
         </div>
@@ -394,7 +394,7 @@ function DrillFormatMiniPreview({ type }: { type: DrillType }) {
       return (
         <div
           aria-hidden="true"
-          className="rounded-lg bg-[#F9F6F0] dark:bg-[#141312] border border-[#1C1917]/8 dark:border-[#F5F2EB]/8 px-3 py-2.5 flex items-center justify-between gap-2"
+          className="rounded-lg bg-[#EDF2EE] dark:bg-[#101813] border border-[#1C1917]/8 dark:border-[#F5F2EB]/8 px-3 py-2.5 flex items-center justify-between gap-2"
         >
           <span className="font-hanzi text-xs font-bold text-[#1C1917] dark:text-[#F5F2EB]">
             我明天去学校。
@@ -403,7 +403,7 @@ function DrillFormatMiniPreview({ type }: { type: DrillType }) {
             <span className="px-2 py-0.5 rounded bg-[#15803D]/12 dark:bg-[#22C55E]/18 text-[#15803D] dark:text-[#22C55E]">
               ✓ True
             </span>
-            <span className="px-2 py-0.5 rounded bg-[#B91C1C]/12 dark:bg-[#EF4444]/18 text-[#B91C1C] dark:text-[#EF4444]">
+            <span className="px-2 py-0.5 rounded bg-[#14532D]/12 dark:bg-[#38B76E]/18 text-[#14532D] dark:text-[#38B76E]">
               ✗ False
             </span>
           </div>
@@ -415,15 +415,15 @@ function DrillFormatMiniPreview({ type }: { type: DrillType }) {
       return (
         <div
           aria-hidden="true"
-          className="rounded-lg bg-[#F9F6F0] dark:bg-[#141312] border border-[#1C1917]/8 dark:border-[#F5F2EB]/8 px-3 py-2.5 flex items-center justify-center gap-1.5 font-hanzi text-xs"
+          className="rounded-lg bg-[#EDF2EE] dark:bg-[#101813] border border-[#1C1917]/8 dark:border-[#F5F2EB]/8 px-3 py-2.5 flex items-center justify-center gap-1.5 font-hanzi text-xs"
         >
-          <span className="px-2 py-0.5 rounded border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#1E1C1A] font-bold">
+          <span className="px-2 py-0.5 rounded border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#141E18] font-bold">
             我
           </span>
-          <span className="px-2 py-0.5 rounded border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#1E1C1A] font-bold">
+          <span className="px-2 py-0.5 rounded border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#141E18] font-bold">
             会
           </span>
-          <span className="px-2 py-0.5 rounded border border-[#B91C1C]/35 dark:border-[#EF4444]/35 bg-[#B91C1C]/8 dark:bg-[#EF4444]/12 text-[#B91C1C] dark:text-[#EF4444] font-bold">
+          <span className="px-2 py-0.5 rounded border border-[#14532D]/35 dark:border-[#38B76E]/35 bg-[#14532D]/8 dark:bg-[#38B76E]/12 text-[#14532D] dark:text-[#38B76E] font-bold">
             做饭
           </span>
         </div>
@@ -510,12 +510,12 @@ export function ChapterHubView({
             type="button"
             disabled={!available}
             onClick={() => onStartDrill(cfg.type)}
-            className={`group text-left rounded-xl border p-5 flex flex-col justify-between gap-4 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B91C1C] dark:focus-visible:ring-[#EF4444] ${
+            className={`group text-left rounded-xl border p-5 flex flex-col justify-between gap-4 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14532D] dark:focus-visible:ring-[#38B76E] ${
               !available
-                ? 'border-[#1C1917]/8 dark:border-[#F5F2EB]/8 bg-[#F2ECE1]/60 dark:bg-[#181614] opacity-60 cursor-not-allowed'
+                ? 'border-[#1C1917]/8 dark:border-[#F5F2EB]/8 bg-[#E3EBE5]/60 dark:bg-[#131C17] opacity-60 cursor-not-allowed'
                 : isCompleted
-                  ? 'border-[#15803D]/25 dark:border-[#22C55E]/25 bg-white dark:bg-[#1E1C1A] shadow-[0_1px_2px_rgba(28,25,23,0.03)] hover:shadow-[0_10px_22px_-12px_rgba(21,128,61,0.22)] dark:hover:shadow-[0_10px_22px_-12px_rgba(0,0,0,0.45)] hover:border-[#15803D]/55 dark:hover:border-[#22C55E]/55 hover:-translate-y-0.5'
-                  : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] shadow-[0_1px_2px_rgba(28,25,23,0.03)] hover:shadow-[0_10px_22px_-12px_rgba(28,25,23,0.16)] dark:hover:shadow-[0_10px_22px_-12px_rgba(0,0,0,0.45)] hover:border-[#B91C1C]/45 dark:hover:border-[#EF4444]/45 hover:-translate-y-0.5'
+                  ? 'border-[#15803D]/25 dark:border-[#22C55E]/25 bg-white dark:bg-[#141E18] shadow-[0_1px_2px_rgba(28,25,23,0.03)] hover:shadow-[0_10px_22px_-12px_rgba(21,128,61,0.22)] dark:hover:shadow-[0_10px_22px_-12px_rgba(0,0,0,0.45)] hover:border-[#15803D]/55 dark:hover:border-[#22C55E]/55 hover:-translate-y-0.5'
+                  : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] shadow-[0_1px_2px_rgba(28,25,23,0.03)] hover:shadow-[0_10px_22px_-12px_rgba(28,25,23,0.16)] dark:hover:shadow-[0_10px_22px_-12px_rgba(0,0,0,0.45)] hover:border-[#14532D]/45 dark:hover:border-[#38B76E]/45 hover:-translate-y-0.5'
             }`}
           >
             <div className="space-y-3.5">
@@ -548,7 +548,7 @@ export function ChapterHubView({
               </div>
 
               <div className="space-y-1">
-                <h3 className="text-[15px] sm:text-base font-bold text-[#1C1917] dark:text-[#F5F2EB] leading-snug group-hover:text-[#B91C1C] dark:group-hover:text-[#EF4444] transition-colors">
+                <h3 className="text-[15px] sm:text-base font-bold text-[#1C1917] dark:text-[#F5F2EB] leading-snug group-hover:text-[#14532D] dark:group-hover:text-[#38B76E] transition-colors">
                   {meta.titleAr}
                 </h3>
                 <p className="text-xs text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
@@ -567,7 +567,7 @@ export function ChapterHubView({
                   : 'No items available'}
               </span>
               {available && (
-                <span className="inline-flex items-center gap-1 font-bold text-[#B91C1C] dark:text-[#EF4444]">
+                <span className="inline-flex items-center gap-1 font-bold text-[#14532D] dark:text-[#38B76E]">
                   <span>{selectedMode === 'practice' ? 'Practice' : 'Start Exam'}</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                 </span>
@@ -584,14 +584,14 @@ export function ChapterHubView({
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.2 }}
-      className="mx-auto max-w-6xl px-4 sm:px-6 py-10 space-y-8"
+      className="mx-auto max-w-6xl px-3 sm:px-5 lg:px-6 py-6 sm:py-8 lg:py-10 space-y-6 sm:space-y-8"
     >
       {/* Header & Back Button */}
       <div className="space-y-4">
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-2 text-sm font-semibold text-[#57534E] dark:text-[#A8A29E] hover:text-[#B91C1C] dark:hover:text-[#EF4444] transition-colors"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-[#57534E] dark:text-[#A8A29E] hover:text-[#14532D] dark:hover:text-[#38B76E] transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>
@@ -599,9 +599,9 @@ export function ChapterHubView({
           </span>
         </button>
 
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-[#1C1917]/10 dark:border-[#F5F2EB]/10 pb-6">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-6 border-b border-[#1C1917]/10 dark:border-[#F5F2EB]/10 pb-5 sm:pb-6">
           <div className="flex items-center gap-4">
-            <span className="cinnabar-seal font-hanzi w-14 h-14 rounded-lg flex items-center justify-center text-2xl font-bold bg-white dark:bg-[#1E1C1A] shrink-0">
+            <span className="cinnabar-seal font-hanzi w-14 h-14 rounded-lg flex items-center justify-center text-2xl font-bold bg-white dark:bg-[#141E18] shrink-0">
               {chapter.chineseNumeral}
             </span>
             <div className="space-y-1">
@@ -633,7 +633,7 @@ export function ChapterHubView({
           <div
             role="radiogroup"
             aria-label="Session Mode"
-            className="inline-flex p-1 rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#F2ECE1] dark:bg-[#1E1C1A] self-start lg:self-auto"
+            className="inline-flex p-1 rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#E3EBE5] dark:bg-[#141E18] self-start lg:self-auto"
           >
             <button
               type="button"
@@ -642,7 +642,7 @@ export function ChapterHubView({
               onClick={() => onModeChange('practice')}
               className={`inline-flex items-center gap-2 px-4 py-2.5 min-h-[42px] rounded-md text-xs sm:text-sm font-bold transition-colors whitespace-nowrap ${
                 selectedMode === 'practice'
-                  ? 'bg-white dark:bg-[#292623] text-[#15803D] dark:text-[#22C55E] shadow-xs'
+                  ? 'bg-white dark:bg-[#1C2921] text-[#15803D] dark:text-[#22C55E] shadow-xs'
                   : 'text-[#57534E] dark:text-[#A8A29E] hover:text-[#1C1917] dark:hover:text-[#F5F2EB]'
               }`}
             >
@@ -656,7 +656,7 @@ export function ChapterHubView({
               onClick={() => onModeChange('exam')}
               className={`inline-flex items-center gap-2 px-4 py-2.5 min-h-[42px] rounded-md text-xs sm:text-sm font-bold transition-colors whitespace-nowrap ${
                 selectedMode === 'exam'
-                  ? 'bg-white dark:bg-[#292623] text-[#B91C1C] dark:text-[#EF4444] shadow-xs'
+                  ? 'bg-white dark:bg-[#1C2921] text-[#14532D] dark:text-[#38B76E] shadow-xs'
                   : 'text-[#57534E] dark:text-[#A8A29E] hover:text-[#1C1917] dark:hover:text-[#F5F2EB]'
               }`}
             >
@@ -668,7 +668,7 @@ export function ChapterHubView({
       </div>
 
       {/* Mode Description */}
-      <div className="rounded-lg border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-white dark:bg-[#1E1C1A] px-5 py-3.5 text-sm text-[#57534E] dark:text-[#A8A29E]">
+      <div className="rounded-lg border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-white dark:bg-[#141E18] px-5 py-3.5 text-sm text-[#57534E] dark:text-[#A8A29E]">
         {selectedMode === 'practice' ? (
           <span>
             <strong className="text-[#15803D] dark:text-[#22C55E]">Practice Mode:</strong> Shows
@@ -676,7 +676,7 @@ export function ChapterHubView({
           </span>
         ) : (
           <span>
-            <strong className="text-[#B91C1C] dark:text-[#EF4444]">Exam Mode:</strong> Navigate
+            <strong className="text-[#14532D] dark:text-[#38B76E]">Exam Mode:</strong> Navigate
             freely across questions and edit answers before final submission, followed by a full
             score breakdown.
           </span>
@@ -697,10 +697,10 @@ export function ChapterHubView({
           {/* Dedicated Chapter Exam (40 Questions) + Mixed Comprehensive Review */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
             {/* Dedicated Chapter Exam (40 Questions) Single-Page Assessment Card */}
-            <div className="lg:col-span-7 neo-frame rounded-xl p-6 sm:p-7 flex flex-col justify-between gap-5 bg-white dark:bg-[#1E1C1A]">
+            <div className="lg:col-span-7 neo-frame rounded-xl p-6 sm:p-7 flex flex-col justify-between gap-5 bg-white dark:bg-[#141E18]">
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="inline-flex items-center gap-2 text-xs font-bold text-[#B91C1C] dark:text-[#EF4444]">
+                  <div className="inline-flex items-center gap-2 text-xs font-bold text-[#14532D] dark:text-[#38B76E]">
                     <FileText className="w-4 h-4" />
                     <span>Single-Page Exam Sheet · 4 Parts × 10 Questions</span>
                   </div>
@@ -711,7 +711,7 @@ export function ChapterHubView({
                 </div>
 
                 <h2 className="text-xl sm:text-2xl font-bold text-[#1C1917] dark:text-[#F5F2EB]">
-                  Chapter Exam <span className="text-[#B91C1C] dark:text-[#EF4444]">(40 Questions)</span>
+                  Chapter Exam <span className="text-[#14532D] dark:text-[#38B76E]">(40 Questions)</span>
                 </h2>
 
                 <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
@@ -746,7 +746,7 @@ export function ChapterHubView({
                 <button
                   type="button"
                   onClick={onStartChapterExam}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] rounded-lg bg-[#B91C1C] hover:bg-[#991B1B] dark:bg-[#EF4444] dark:hover:bg-[#DC2626] text-white font-bold text-sm transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] rounded-lg bg-[#14532D] hover:bg-[#0D3B20] dark:bg-[#166534] dark:hover:bg-[#14532D] text-white font-bold text-sm transition-colors whitespace-nowrap shrink-0"
                 >
                   <ClipboardCheck className="w-4 h-4" />
                   <span>Start Chapter Exam</span>
@@ -755,7 +755,7 @@ export function ChapterHubView({
             </div>
 
             {/* Mixed Comprehensive Drill Session Card */}
-            <div className="lg:col-span-5 rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] p-6 sm:p-7 flex flex-col justify-between gap-5">
+            <div className="lg:col-span-5 rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] p-6 sm:p-7 flex flex-col justify-between gap-5">
               <div className="space-y-2">
                 <div className="flex items-center gap-2 text-xs font-bold text-[#D97706] dark:text-[#F59E0B]">
                   <Layers className="w-4 h-4" />
@@ -774,7 +774,7 @@ export function ChapterHubView({
                 <button
                   type="button"
                   onClick={() => onStartDrill('mixed')}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-lg border border-[#B91C1C] dark:border-[#EF4444] text-[#B91C1C] dark:text-[#EF4444] hover:bg-[#B91C1C] hover:text-white dark:hover:bg-[#EF4444] dark:hover:text-white font-bold text-sm transition-colors whitespace-nowrap shrink-0"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-lg border border-[#14532D] dark:border-[#38B76E] text-[#14532D] dark:text-[#38B76E] hover:bg-[#14532D] hover:text-white dark:hover:bg-[#166534] dark:hover:text-white font-bold text-sm transition-colors whitespace-nowrap shrink-0"
                 >
                   <Sparkles className="w-4 h-4" />
                   <span>
@@ -787,9 +787,9 @@ export function ChapterHubView({
 
           {/* Interactive Chapter Labs */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] p-5 flex flex-col justify-between gap-4">
+            <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] p-5 flex flex-col justify-between gap-4">
               <div className="space-y-1">
-                <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#B91C1C] dark:text-[#EF4444]">
+                <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#14532D] dark:text-[#38B76E]">
                   <PenTool className="w-3.5 h-3.5" />
                   <span>Stroke Order &amp; Handwriting</span>
                 </div>
@@ -804,14 +804,14 @@ export function ChapterHubView({
               <button
                 type="button"
                 onClick={() => onOpenLab('writing', chapter.id)}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[42px] rounded-lg border border-[#B91C1C] dark:border-[#EF4444] text-[#B91C1C] dark:text-[#EF4444] hover:bg-[#B91C1C] hover:text-white dark:hover:bg-[#EF4444] dark:hover:text-white font-bold text-xs transition-colors whitespace-nowrap"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[42px] rounded-lg border border-[#14532D] dark:border-[#38B76E] text-[#14532D] dark:text-[#38B76E] hover:bg-[#14532D] hover:text-white dark:hover:bg-[#166534] dark:hover:text-white font-bold text-xs transition-colors whitespace-nowrap"
               >
                 <PenTool className="w-4 h-4 shrink-0" />
                 <span>Open Hanzi Lab</span>
               </button>
             </div>
 
-            <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] p-5 flex flex-col justify-between gap-4">
+            <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] p-5 flex flex-col justify-between gap-4">
               <div className="space-y-1">
                 <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#15803D] dark:text-[#22C55E]">
                   <Mic className="w-3.5 h-3.5" />
@@ -828,14 +828,14 @@ export function ChapterHubView({
               <button
                 type="button"
                 onClick={() => onOpenLab('speaking', chapter.id)}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[42px] rounded-lg border border-[#15803D] dark:border-[#22C55E] text-[#15803D] dark:text-[#22C55E] hover:bg-[#15803D] hover:text-white dark:hover:bg-[#22C55E] dark:hover:text-[#121110] font-bold text-xs transition-colors whitespace-nowrap"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[42px] rounded-lg border border-[#15803D] dark:border-[#22C55E] text-[#15803D] dark:text-[#22C55E] hover:bg-[#15803D] hover:text-white dark:hover:bg-[#22C55E] dark:hover:text-[#0B110D] font-bold text-xs transition-colors whitespace-nowrap"
               >
                 <Mic className="w-4 h-4 shrink-0" />
                 <span>Open Voice Trainer</span>
               </button>
             </div>
 
-            <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] p-5 flex flex-col justify-between gap-4">
+            <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] p-5 flex flex-col justify-between gap-4">
               <div className="space-y-1">
                 <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#D97706] dark:text-[#F59E0B]">
                   <Zap className="w-3.5 h-3.5" />
@@ -852,7 +852,7 @@ export function ChapterHubView({
               <button
                 type="button"
                 onClick={() => onOpenLab('speed', chapter.id)}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[42px] rounded-lg border border-[#D97706] dark:border-[#F59E0B] text-[#B45309] dark:text-[#F59E0B] hover:bg-[#D97706] hover:text-white dark:hover:bg-[#F59E0B] dark:hover:text-[#121110] font-bold text-xs transition-colors whitespace-nowrap"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[42px] rounded-lg border border-[#D97706] dark:border-[#F59E0B] text-[#B45309] dark:text-[#F59E0B] hover:bg-[#D97706] hover:text-white dark:hover:bg-[#F59E0B] dark:hover:text-[#0B110D] font-bold text-xs transition-colors whitespace-nowrap"
               >
                 <Zap className="w-4 h-4 shrink-0" />
                 <span>Start Speed Match</span>
@@ -861,11 +861,11 @@ export function ChapterHubView({
           </div>
 
           {/* Chapter Vocabulary & Sentences Study Drawer with Bookmarks & Notes */}
-          <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] overflow-hidden">
+          <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] overflow-hidden">
             <button
               type="button"
               onClick={() => setStudyDrawerOpen((prev) => !prev)}
-              className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-[#F9F6F0]/70 dark:hover:bg-[#25221F]/60 transition-colors"
+              className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-[#EDF2EE]/70 dark:hover:bg-[#25221F]/60 transition-colors"
             >
               <div className="flex items-center gap-3 min-w-0">
                 <span className="w-10 h-10 rounded-lg border border-[#D97706]/30 dark:border-[#F59E0B]/35 bg-[#D97706]/10 dark:bg-[#F59E0B]/12 flex items-center justify-center shrink-0">
@@ -895,7 +895,7 @@ export function ChapterHubView({
                 </div>
               </div>
 
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#B91C1C] dark:text-[#EF4444] shrink-0">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#14532D] dark:text-[#38B76E] shrink-0">
                 <span>{studyDrawerOpen ? 'Hide List' : 'View List'}</span>
                 {studyDrawerOpen ? (
                   <ChevronUp className="w-4 h-4" />
@@ -908,13 +908,13 @@ export function ChapterHubView({
             {studyDrawerOpen && (
               <div className="border-t border-[#1C1917]/10 dark:border-[#F5F2EB]/10 p-5 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="inline-flex p-1 rounded-lg bg-[#F2ECE1] dark:bg-[#141312] border border-[#1C1917]/10 dark:border-[#F5F2EB]/10">
+                  <div className="inline-flex p-1 rounded-lg bg-[#E3EBE5] dark:bg-[#101813] border border-[#1C1917]/10 dark:border-[#F5F2EB]/10">
                     <button
                       type="button"
                       onClick={() => setStudyDrawerTab('vocab')}
                       className={`px-4 py-1.5 rounded-md text-xs font-bold transition-colors whitespace-nowrap tabular-nums ${
                         studyDrawerTab === 'vocab'
-                          ? 'bg-white dark:bg-[#292623] text-[#B91C1C] dark:text-[#EF4444] shadow-xs'
+                          ? 'bg-white dark:bg-[#1C2921] text-[#14532D] dark:text-[#38B76E] shadow-xs'
                           : 'text-[#57534E] dark:text-[#A8A29E]'
                       }`}
                     >
@@ -925,7 +925,7 @@ export function ChapterHubView({
                       onClick={() => setStudyDrawerTab('sentences')}
                       className={`px-4 py-1.5 rounded-md text-xs font-bold transition-colors whitespace-nowrap tabular-nums ${
                         studyDrawerTab === 'sentences'
-                          ? 'bg-white dark:bg-[#292623] text-[#15803D] dark:text-[#22C55E] shadow-xs'
+                          ? 'bg-white dark:bg-[#1C2921] text-[#15803D] dark:text-[#22C55E] shadow-xs'
                           : 'text-[#57534E] dark:text-[#A8A29E]'
                       }`}
                     >
@@ -945,7 +945,7 @@ export function ChapterHubView({
                       return (
                         <div
                           key={v.id}
-                          className="rounded-lg border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#F9F6F0]/60 dark:bg-[#141312] p-3.5 space-y-2"
+                          className="rounded-lg border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#EDF2EE]/60 dark:bg-[#101813] p-3.5 space-y-2"
                         >
                           <div className="flex items-start justify-between gap-2">
                             <div className="min-w-0">
@@ -971,8 +971,8 @@ export function ChapterHubView({
                                 aria-label={`Listen to ${v.hanzi}`}
                                 className={`inline-flex items-center justify-center w-8 h-8 rounded-md border transition-colors ${
                                   isPlaying
-                                    ? 'border-[#B91C1C] dark:border-[#EF4444] bg-[#B91C1C] dark:bg-[#EF4444] text-white'
-                                    : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] text-[#57534E] dark:text-[#A8A29E] hover:text-[#B91C1C]'
+                                    ? 'border-[#14532D] dark:border-[#38B76E] bg-[#14532D] dark:bg-[#166534] text-white'
+                                    : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] text-[#57534E] dark:text-[#A8A29E] hover:text-[#14532D]'
                                 }`}
                               >
                                 <Volume2 className="w-3.5 h-3.5" />
@@ -989,7 +989,7 @@ export function ChapterHubView({
                           </div>
 
                           {note && (
-                            <p className="text-[11px] text-[#B91C1C] dark:text-[#EF4444] bg-white/80 dark:bg-[#1E1C1A] rounded px-2.5 py-1.5 border border-[#B91C1C]/15 dark:border-[#EF4444]/20">
+                            <p className="text-[11px] text-[#14532D] dark:text-[#38B76E] bg-white/80 dark:bg-[#141E18] rounded px-2.5 py-1.5 border border-[#14532D]/15 dark:border-[#38B76E]/20">
                               <strong className="mr-1">Note:</strong>
                               {note}
                             </p>
@@ -999,7 +999,7 @@ export function ChapterHubView({
                     })}
                   </div>
                 ) : (
-                  <div className="divide-y divide-[#1C1917]/10 dark:divide-[#F5F2EB]/10 rounded-lg border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#F9F6F0]/45 dark:bg-[#141312]">
+                  <div className="divide-y divide-[#1C1917]/10 dark:divide-[#F5F2EB]/10 rounded-lg border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#EDF2EE]/45 dark:bg-[#101813]">
                     {chapter.sentences.map((s, idx) => {
                       const note = getItemNote('sentence', s.id);
                       const activeNormal = speakingItemKey === `${s.id}-1`;
@@ -1026,7 +1026,7 @@ export function ChapterHubView({
                                   {s.arabic}
                                 </p>
                                 {note && (
-                                  <p className="text-[11px] text-[#B91C1C] dark:text-[#EF4444] bg-white dark:bg-[#1E1C1A] rounded px-2.5 py-1.5 border border-[#B91C1C]/15 dark:border-[#EF4444]/20">
+                                  <p className="text-[11px] text-[#14532D] dark:text-[#38B76E] bg-white dark:bg-[#141E18] rounded px-2.5 py-1.5 border border-[#14532D]/15 dark:border-[#38B76E]/20">
                                     <strong className="mr-1">Note:</strong>
                                     {note}
                                   </p>
@@ -1041,8 +1041,8 @@ export function ChapterHubView({
                               onClick={() => handlePlayStudyAudio(s.id, s.hanzi, 1.0)}
                               className={`inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[34px] rounded-md border text-xs font-bold tabular-nums ${
                                 activeNormal
-                                  ? 'border-[#B91C1C] bg-[#B91C1C] text-white'
-                                  : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#1E1C1A] text-[#1C1917] dark:text-[#F5F2EB]'
+                                  ? 'border-[#14532D] bg-[#14532D] text-white'
+                                  : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#141E18] text-[#1C1917] dark:text-[#F5F2EB]'
                               }`}
                             >
                               <Volume2 className="w-3.5 h-3.5" />
@@ -1054,7 +1054,7 @@ export function ChapterHubView({
                               className={`inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[34px] rounded-md border text-xs font-bold tabular-nums ${
                                 activeSlow
                                   ? 'border-[#D97706] bg-[#D97706] text-white'
-                                  : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#1E1C1A] text-[#1C1917] dark:text-[#F5F2EB]'
+                                  : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#141E18] text-[#1C1917] dark:text-[#F5F2EB]'
                               }`}
                             >
                               <Volume2 className="w-3.5 h-3.5" />
@@ -1083,7 +1083,7 @@ export function ChapterHubView({
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#1C1917]/10 dark:border-[#F5F2EB]/10 pb-5">
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2 text-xs text-[#57534E] dark:text-[#A8A29E] tabular-nums">
-                  <span className="font-bold text-[#B91C1C] dark:text-[#EF4444]">
+                  <span className="font-bold text-[#14532D] dark:text-[#38B76E]">
                     Daily Drill Suite
                   </span>
                   <span aria-hidden="true">·</span>
@@ -1102,7 +1102,7 @@ export function ChapterHubView({
               <div
                 role="tablist"
                 aria-label="Filter chapter drills by skill"
-                className="inline-flex flex-wrap items-center gap-1 p-1 rounded-lg border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-[#F2ECE1]/80 dark:bg-[#1A1816]"
+                className="inline-flex flex-wrap items-center gap-1 p-1 rounded-lg border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-[#E3EBE5]/80 dark:bg-[#1A1816]"
               >
                 {SKILL_FILTER_OPTIONS.map((opt) => {
                   const isActive = activeSkillFilter === opt.id;
@@ -1115,7 +1115,7 @@ export function ChapterHubView({
                       onClick={() => setActiveSkillFilter(opt.id)}
                       className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[34px] rounded-md text-xs font-bold transition-colors whitespace-nowrap tabular-nums ${
                         isActive
-                          ? 'bg-white dark:bg-[#2A2724] text-[#B91C1C] dark:text-[#EF4444] shadow-xs'
+                          ? 'bg-white dark:bg-[#1C2921] text-[#14532D] dark:text-[#38B76E] shadow-xs'
                           : 'text-[#57534E] dark:text-[#A8A29E] hover:text-[#1C1917] dark:hover:text-[#F5F2EB]'
                       }`}
                     >
@@ -1123,7 +1123,7 @@ export function ChapterHubView({
                       <span
                         className={`text-[11px] font-semibold ${
                           isActive
-                            ? 'text-[#B91C1C]/80 dark:text-[#EF4444]/85'
+                            ? 'text-[#14532D]/80 dark:text-[#38B76E]/85'
                             : 'text-[#57534E]/75 dark:text-[#A8A29E]/75'
                         }`}
                       >
@@ -1147,14 +1147,14 @@ export function ChapterHubView({
                       ? 'border-[#15803D]/30 dark:border-[#22C55E]/30 bg-[#15803D]/10 dark:bg-[#22C55E]/12 text-[#15803D] dark:text-[#22C55E]'
                       : group.accent === 'gold'
                         ? 'border-[#D97706]/30 dark:border-[#F59E0B]/30 bg-[#D97706]/10 dark:bg-[#F59E0B]/12 text-[#B45309] dark:text-[#F59E0B]'
-                        : 'border-[#B91C1C]/30 dark:border-[#EF4444]/30 bg-[#B91C1C]/10 dark:bg-[#EF4444]/12 text-[#B91C1C] dark:text-[#EF4444]';
+                        : 'border-[#14532D]/30 dark:border-[#38B76E]/30 bg-[#14532D]/10 dark:bg-[#38B76E]/12 text-[#14532D] dark:text-[#38B76E]';
 
                   const kickerClasses =
                     group.accent === 'jade'
                       ? 'text-[#15803D] dark:text-[#22C55E]'
                       : group.accent === 'gold'
                         ? 'text-[#B45309] dark:text-[#F59E0B]'
-                        : 'text-[#B91C1C] dark:text-[#EF4444]';
+                        : 'text-[#14532D] dark:text-[#38B76E]';
 
                   const GroupIcon =
                     group.accent === 'jade'

@@ -280,7 +280,7 @@ export function VaultView({ onNavigate }: VaultViewProps) {
 
   if (isPracticing && practiceDeck.length > 0) {
     return (
-      <section className="mx-auto max-w-4xl px-4 sm:px-6 py-8 sm:py-10 space-y-6">
+      <section className="mx-auto max-w-3xl lg:max-w-4xl px-3 sm:px-5 lg:px-6 py-6 sm:py-8 lg:py-10 space-y-5 sm:space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <button
             type="button"
@@ -288,19 +288,19 @@ export function VaultView({ onNavigate }: VaultViewProps) {
               stopChineseSpeech();
               setIsPracticing(false);
             }}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#57534E] dark:text-[#A8A29E] hover:text-[#B91C1C] dark:hover:text-[#EF4444] transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#57534E] dark:text-[#A8A29E] hover:text-[#14532D] dark:hover:text-[#38B76E] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Study Vault</span>
           </button>
 
-          <div className="inline-flex p-1 rounded-lg border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#F2ECE1] dark:bg-[#1E1C1A]">
+          <div className="inline-flex p-1 rounded-lg border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#E3EBE5] dark:bg-[#141E18]">
             <button
               type="button"
               onClick={() => startPracticeSession('flashcards')}
               className={`px-3.5 py-1.5 rounded-md text-xs font-bold transition-colors whitespace-nowrap ${
                 practiceMode === 'flashcards'
-                  ? 'bg-white dark:bg-[#292623] text-[#B91C1C] dark:text-[#EF4444] shadow-xs'
+                  ? 'bg-white dark:bg-[#1C2921] text-[#14532D] dark:text-[#38B76E] shadow-xs'
                   : 'text-[#57534E] dark:text-[#A8A29E]'
               }`}
             >
@@ -311,7 +311,7 @@ export function VaultView({ onNavigate }: VaultViewProps) {
               onClick={() => startPracticeSession('quiz')}
               className={`px-3.5 py-1.5 rounded-md text-xs font-bold transition-colors whitespace-nowrap ${
                 practiceMode === 'quiz'
-                  ? 'bg-white dark:bg-[#292623] text-[#15803D] dark:text-[#22C55E] shadow-xs'
+                  ? 'bg-white dark:bg-[#1C2921] text-[#15803D] dark:text-[#22C55E] shadow-xs'
                   : 'text-[#57534E] dark:text-[#A8A29E]'
               }`}
             >
@@ -338,7 +338,7 @@ export function VaultView({ onNavigate }: VaultViewProps) {
               <button
                 type="button"
                 onClick={() => startPracticeSession('quiz')}
-                className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg bg-[#B91C1C] hover:bg-[#991B1B] dark:bg-[#EF4444] dark:hover:bg-[#DC2626] text-white text-sm font-bold"
+                className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg bg-[#14532D] hover:bg-[#0D3B20] dark:bg-[#166534] dark:hover:bg-[#14532D] text-white text-sm font-bold"
               >
                 <RotateCcw className="w-4 h-4" />
                 <span>Retake Quick Quiz</span>
@@ -383,9 +383,9 @@ export function VaultView({ onNavigate }: VaultViewProps) {
                     onClick={() =>
                       handleSpeak(activePracticeItem.key, activePracticeItem.hanzi, 1.0)
                     }
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#F9F6F0] dark:bg-[#121110] text-xs font-bold text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#B91C1C]/50"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#EDF2EE] dark:bg-[#0B110D] text-xs font-bold text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#14532D]/50"
                   >
-                    <Volume2 className="w-4 h-4 text-[#B91C1C] dark:text-[#EF4444]" />
+                    <Volume2 className="w-4 h-4 text-[#14532D] dark:text-[#38B76E]" />
                     <span>Listen (1.0x)</span>
                   </button>
                   <button
@@ -393,7 +393,7 @@ export function VaultView({ onNavigate }: VaultViewProps) {
                     onClick={() =>
                       handleSpeak(activePracticeItem.key, activePracticeItem.hanzi, 0.7)
                     }
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#F9F6F0] dark:bg-[#121110] text-xs font-bold text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#D97706]/50"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#EDF2EE] dark:bg-[#0B110D] text-xs font-bold text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#D97706]/50"
                   >
                     <Volume2 className="w-4 h-4 text-[#D97706] dark:text-[#F59E0B]" />
                     <span>Slow (0.7x)</span>
@@ -413,7 +413,7 @@ export function VaultView({ onNavigate }: VaultViewProps) {
                       </p>
                       {activePracticeItem.note && (
                         <div className="mt-3 pt-3 border-t border-[#15803D]/20 dark:border-[#22C55E]/20 text-xs text-[#1C1917] dark:text-[#F5F2EB]">
-                          <strong className="text-[#B91C1C] dark:text-[#EF4444] mr-1">
+                          <strong className="text-[#14532D] dark:text-[#38B76E] mr-1">
                             Your Note:
                           </strong>
                           {activePracticeItem.note}
@@ -424,7 +424,7 @@ export function VaultView({ onNavigate }: VaultViewProps) {
                     <button
                       type="button"
                       onClick={() => setIsFlipped(true)}
-                      className="w-full py-4 rounded-xl border border-dashed border-[#B91C1C]/45 dark:border-[#EF4444]/45 bg-[#F9F6F0]/70 dark:bg-[#141312] text-sm font-bold text-[#B91C1C] dark:text-[#EF4444] hover:bg-[#B91C1C]/8 transition-colors"
+                      className="w-full py-4 rounded-xl border border-dashed border-[#14532D]/45 dark:border-[#38B76E]/45 bg-[#EDF2EE]/70 dark:bg-[#101813] text-sm font-bold text-[#14532D] dark:text-[#38B76E] hover:bg-[#14532D]/8 transition-colors"
                     >
                       Tap to Reveal Meaning &amp; Personal Note
                     </button>
@@ -442,7 +442,7 @@ export function VaultView({ onNavigate }: VaultViewProps) {
                     <button
                       type="button"
                       onClick={handleNextPracticeCard}
-                      className="inline-flex items-center gap-1.5 px-5 py-2.5 min-h-[42px] rounded-lg bg-[#B91C1C] hover:bg-[#991B1B] dark:bg-[#EF4444] dark:hover:bg-[#DC2626] text-white text-xs font-bold"
+                      className="inline-flex items-center gap-1.5 px-5 py-2.5 min-h-[42px] rounded-lg bg-[#14532D] hover:bg-[#0D3B20] dark:bg-[#166534] dark:hover:bg-[#14532D] text-white text-xs font-bold"
                     >
                       <span>Next</span>
                       <ChevronRight className="w-4 h-4" />
@@ -456,7 +456,7 @@ export function VaultView({ onNavigate }: VaultViewProps) {
                       const isChosen = quizSelectedAnswer === opt;
                       const isCorrectOpt = opt === activePracticeItem.arabic;
                       let stateCls =
-                        'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#1E1C1A] hover:border-[#B91C1C]/50 text-[#1C1917] dark:text-[#F5F2EB]';
+                        'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#141E18] hover:border-[#14532D]/50 text-[#1C1917] dark:text-[#F5F2EB]';
                       if (quizSelectedAnswer !== null) {
                         if (isCorrectOpt) {
                           stateCls =
@@ -488,7 +488,7 @@ export function VaultView({ onNavigate }: VaultViewProps) {
                       <div className="text-xs text-[#57534E] dark:text-[#A8A29E]">
                         {activePracticeItem.note ? (
                           <span>
-                            <strong className="text-[#B91C1C] dark:text-[#EF4444] mr-1">
+                            <strong className="text-[#14532D] dark:text-[#38B76E] mr-1">
                               Your Note:
                             </strong>
                             {activePracticeItem.note}
@@ -504,7 +504,7 @@ export function VaultView({ onNavigate }: VaultViewProps) {
                       <button
                         type="button"
                         onClick={handleNextPracticeCard}
-                        className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 min-h-[42px] rounded-lg bg-[#B91C1C] hover:bg-[#991B1B] dark:bg-[#EF4444] dark:hover:bg-[#DC2626] text-white text-xs font-bold shrink-0"
+                        className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 min-h-[42px] rounded-lg bg-[#14532D] hover:bg-[#0D3B20] dark:bg-[#166534] dark:hover:bg-[#14532D] text-white text-xs font-bold shrink-0"
                       >
                         <span>
                           {cardIdx + 1 >= practiceDeck.length ? 'View Results' : 'Next Question'}
@@ -523,7 +523,7 @@ export function VaultView({ onNavigate }: VaultViewProps) {
   }
 
   return (
-    <section className="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-10 space-y-6">
+    <section className="mx-auto max-w-6xl px-3 sm:px-5 lg:px-6 py-6 sm:py-8 lg:py-10 space-y-5 sm:space-y-6">
       {/* Header & Action Bar (hidden when printing) */}
       <div className="no-print neo-frame rounded-xl p-6 sm:p-7 space-y-5">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
@@ -553,7 +553,7 @@ export function VaultView({ onNavigate }: VaultViewProps) {
               type="button"
               disabled={resolvedItems.length === 0}
               onClick={() => startPracticeSession('flashcards')}
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg bg-[#B91C1C] hover:bg-[#991B1B] dark:bg-[#EF4444] dark:hover:bg-[#DC2626] text-white text-xs sm:text-sm font-bold transition-colors disabled:opacity-45 whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg bg-[#14532D] hover:bg-[#0D3B20] dark:bg-[#166534] dark:hover:bg-[#14532D] text-white text-xs sm:text-sm font-bold transition-colors disabled:opacity-45 whitespace-nowrap shrink-0"
             >
               <Play className="w-4 h-4 shrink-0" />
               <span>Practice Saved Items</span>
@@ -563,7 +563,7 @@ export function VaultView({ onNavigate }: VaultViewProps) {
               type="button"
               disabled={resolvedItems.length === 0}
               onClick={handlePrintVault}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg border border-[#1C1917]/18 dark:border-[#F5F2EB]/18 bg-[#F9F6F0] dark:bg-[#121110] hover:border-[#B91C1C]/50 dark:hover:border-[#EF4444]/50 text-[#1C1917] dark:text-[#F5F2EB] text-xs sm:text-sm font-bold transition-colors disabled:opacity-45 whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg border border-[#1C1917]/18 dark:border-[#F5F2EB]/18 bg-[#EDF2EE] dark:bg-[#0B110D] hover:border-[#14532D]/50 dark:hover:border-[#38B76E]/50 text-[#1C1917] dark:text-[#F5F2EB] text-xs sm:text-sm font-bold transition-colors disabled:opacity-45 whitespace-nowrap shrink-0"
             >
               <Printer className="w-4 h-4 text-[#D97706] dark:text-[#F59E0B] shrink-0" />
               <span>Print Exam-Night Sheet (PDF)</span>
@@ -573,7 +573,7 @@ export function VaultView({ onNavigate }: VaultViewProps) {
 
         {/* Filters + Pinyin Toggle */}
         <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#1C1917]/10 dark:border-[#F5F2EB]/10">
-          <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[#F2ECE1] dark:bg-[#141312] border border-[#1C1917]/10 dark:border-[#F5F2EB]/10">
+          <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[#E3EBE5] dark:bg-[#101813] border border-[#1C1917]/10 dark:border-[#F5F2EB]/10">
             {(
               [
                 { id: 'all', label: `All (${counts.all})` },
@@ -588,7 +588,7 @@ export function VaultView({ onNavigate }: VaultViewProps) {
                 onClick={() => setFilter(btn.id)}
                 className={`px-3.5 py-2 rounded-md text-xs font-bold transition-colors whitespace-nowrap tabular-nums ${
                   filter === btn.id
-                    ? 'bg-white dark:bg-[#292623] text-[#B91C1C] dark:text-[#EF4444] shadow-xs'
+                    ? 'bg-white dark:bg-[#1C2921] text-[#14532D] dark:text-[#38B76E] shadow-xs'
                     : 'text-[#57534E] dark:text-[#A8A29E] hover:text-[#1C1917] dark:hover:text-[#F5F2EB]'
                 }`}
               >
@@ -604,7 +604,7 @@ export function VaultView({ onNavigate }: VaultViewProps) {
             className={`inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] rounded-lg border text-xs font-bold transition-colors whitespace-nowrap ${
               showPinyin
                 ? 'border-[#D97706]/40 dark:border-[#F59E0B]/40 bg-[#D97706]/10 dark:bg-[#F59E0B]/15 text-[#92400E] dark:text-[#F59E0B]'
-                : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#1E1C1A] text-[#57534E] dark:text-[#A8A29E]'
+                : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#141E18] text-[#57534E] dark:text-[#A8A29E]'
             }`}
           >
             {showPinyin ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
@@ -616,7 +616,7 @@ export function VaultView({ onNavigate }: VaultViewProps) {
       {/* Screen Vault List */}
       <div className="no-print">
         {resolvedItems.length === 0 ? (
-          <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] p-10 sm:p-14 text-center space-y-4">
+          <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] p-10 sm:p-14 text-center space-y-4">
             <div className="w-14 h-14 mx-auto rounded-xl border border-[#D97706]/30 dark:border-[#F59E0B]/35 bg-[#D97706]/10 dark:bg-[#F59E0B]/12 flex items-center justify-center text-[#D97706] dark:text-[#F59E0B]">
               <Star className="w-7 h-7" />
             </div>
@@ -633,7 +633,7 @@ export function VaultView({ onNavigate }: VaultViewProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('chapters')}
-                className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg bg-[#B91C1C] hover:bg-[#991B1B] dark:bg-[#EF4444] dark:hover:bg-[#DC2626] text-white text-sm font-bold"
+                className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg bg-[#14532D] hover:bg-[#0D3B20] dark:bg-[#166534] dark:hover:bg-[#14532D] text-white text-sm font-bold"
               >
                 <BookOpen className="w-4 h-4" />
                 <span>Browse Chapters</span>
@@ -641,14 +641,14 @@ export function VaultView({ onNavigate }: VaultViewProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('collections')}
-                className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#F9F6F0] dark:bg-[#121110] text-sm font-bold text-[#1C1917] dark:text-[#F5F2EB]"
+                className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#EDF2EE] dark:bg-[#0B110D] text-sm font-bold text-[#1C1917] dark:text-[#F5F2EB]"
               >
                 <span>Open Study Packs</span>
               </button>
             </div>
           </div>
         ) : filteredItems.length === 0 ? (
-          <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] p-10 text-center space-y-2">
+          <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] p-10 text-center space-y-2">
             <p className="text-base font-bold text-[#1C1917] dark:text-[#F5F2EB]">
               No items match this filter
             </p>
@@ -666,12 +666,12 @@ export function VaultView({ onNavigate }: VaultViewProps) {
               return (
                 <article
                   key={item.key}
-                  className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] p-5 flex flex-col justify-between gap-4"
+                  className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] p-5 flex flex-col justify-between gap-4"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2 text-xs text-[#57534E] dark:text-[#A8A29E]">
                       <div className="flex items-center gap-2 min-w-0">
-                        <span className="font-hanzi font-bold text-[#B91C1C] dark:text-[#EF4444]">
+                        <span className="font-hanzi font-bold text-[#14532D] dark:text-[#38B76E]">
                           第{item.chapterId}课
                         </span>
                         <span aria-hidden="true">·</span>
@@ -713,7 +713,7 @@ export function VaultView({ onNavigate }: VaultViewProps) {
                             value={editingNoteText}
                             onChange={(e) => setEditingNoteText(e.target.value)}
                             placeholder="Write your personal study note here..."
-                            className="w-full rounded-lg border border-[#B91C1C]/45 dark:border-[#EF4444]/45 bg-[#F9F6F0] dark:bg-[#121110] px-3 py-2 text-xs text-[#1C1917] dark:text-[#F5F2EB] focus:outline-none resize-none"
+                            className="w-full rounded-lg border border-[#14532D]/45 dark:border-[#38B76E]/45 bg-[#EDF2EE] dark:bg-[#0B110D] px-3 py-2 text-xs text-[#1C1917] dark:text-[#F5F2EB] focus:outline-none resize-none"
                           />
                           <div className="flex items-center justify-end gap-2">
                             <button
@@ -727,7 +727,7 @@ export function VaultView({ onNavigate }: VaultViewProps) {
                             <button
                               type="button"
                               onClick={() => handleSaveInlineNote(item)}
-                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-[#15803D] dark:bg-[#22C55E] text-white dark:text-[#121110] text-xs font-bold"
+                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-[#15803D] dark:bg-[#22C55E] text-white dark:text-[#0B110D] text-xs font-bold"
                             >
                               <Check className="w-3.5 h-3.5" />
                               <span>Save</span>
@@ -735,9 +735,9 @@ export function VaultView({ onNavigate }: VaultViewProps) {
                           </div>
                         </div>
                       ) : item.note.trim().length > 0 ? (
-                        <div className="flex items-start justify-between gap-2 rounded-lg bg-[#F9F6F0] dark:bg-[#141312] border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 p-3">
+                        <div className="flex items-start justify-between gap-2 rounded-lg bg-[#EDF2EE] dark:bg-[#101813] border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 p-3">
                           <div className="text-xs text-[#1C1917] dark:text-[#F5F2EB] leading-relaxed min-w-0">
-                            <span className="font-bold text-[#B91C1C] dark:text-[#EF4444] mr-1.5">
+                            <span className="font-bold text-[#14532D] dark:text-[#38B76E] mr-1.5">
                               My Note:
                             </span>
                             {item.note}
@@ -745,7 +745,7 @@ export function VaultView({ onNavigate }: VaultViewProps) {
                           <button
                             type="button"
                             onClick={() => handleStartEditNote(item)}
-                            className="text-[11px] font-bold text-[#57534E] dark:text-[#A8A29E] hover:text-[#B91C1C] dark:hover:text-[#EF4444] shrink-0"
+                            className="text-[11px] font-bold text-[#57534E] dark:text-[#A8A29E] hover:text-[#14532D] dark:hover:text-[#38B76E] shrink-0"
                           >
                             Edit
                           </button>
@@ -754,7 +754,7 @@ export function VaultView({ onNavigate }: VaultViewProps) {
                         <button
                           type="button"
                           onClick={() => handleStartEditNote(item)}
-                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#57534E] dark:text-[#A8A29E] hover:text-[#B91C1C] dark:hover:text-[#EF4444] transition-colors"
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#57534E] dark:text-[#A8A29E] hover:text-[#14532D] dark:hover:text-[#38B76E] transition-colors"
                         >
                           <StickyNote className="w-3.5 h-3.5" />
                           <span>Add personal note for this item</span>
@@ -770,8 +770,8 @@ export function VaultView({ onNavigate }: VaultViewProps) {
                       onClick={() => handleSpeak(item.key, item.hanzi, 1.0)}
                       className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-md border text-xs font-bold tabular-nums transition-colors ${
                         activeNormal
-                          ? 'border-[#B91C1C] dark:border-[#EF4444] bg-[#B91C1C] dark:bg-[#EF4444] text-white'
-                          : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#F9F6F0] dark:bg-[#141312] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#B91C1C]/50'
+                          ? 'border-[#14532D] dark:border-[#38B76E] bg-[#14532D] dark:bg-[#166534] text-white'
+                          : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#EDF2EE] dark:bg-[#101813] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#14532D]/50'
                       }`}
                     >
                       <Volume2 className="w-3.5 h-3.5 shrink-0" />
@@ -782,8 +782,8 @@ export function VaultView({ onNavigate }: VaultViewProps) {
                       onClick={() => handleSpeak(item.key, item.hanzi, 0.7)}
                       className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-md border text-xs font-bold tabular-nums transition-colors ${
                         activeSlow
-                          ? 'border-[#D97706] dark:border-[#F59E0B] bg-[#D97706] dark:bg-[#F59E0B] text-white dark:text-[#121110]'
-                          : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#F9F6F0] dark:bg-[#141312] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#D97706]/50'
+                          ? 'border-[#D97706] dark:border-[#F59E0B] bg-[#D97706] dark:bg-[#F59E0B] text-white dark:text-[#0B110D]'
+                          : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#EDF2EE] dark:bg-[#101813] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#D97706]/50'
                       }`}
                     >
                       <Volume2 className="w-3.5 h-3.5 shrink-0" />

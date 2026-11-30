@@ -234,14 +234,14 @@ export function CustomQuizBuilderView({
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.2 }}
-      className="mx-auto max-w-6xl px-4 sm:px-6 py-10 space-y-8"
+      className="mx-auto max-w-6xl px-3 sm:px-5 lg:px-6 py-6 sm:py-8 lg:py-10 space-y-6 sm:space-y-8"
     >
       {/* Header & Back Button */}
       <div className="space-y-4">
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-2 text-sm font-semibold text-[#57534E] dark:text-[#A8A29E] hover:text-[#B91C1C] dark:hover:text-[#EF4444] transition-colors"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-[#57534E] dark:text-[#A8A29E] hover:text-[#14532D] dark:hover:text-[#38B76E] transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Home</span>
@@ -249,8 +249,8 @@ export function CustomQuizBuilderView({
 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#1C1917]/10 dark:border-[#F5F2EB]/10 pb-6">
           <div className="flex items-center gap-4">
-            <span className="cinnabar-seal w-14 h-14 rounded-lg flex items-center justify-center bg-white dark:bg-[#1E1C1A] shrink-0">
-              <SlidersHorizontal className="w-6 h-6 text-[#B91C1C] dark:text-[#EF4444]" />
+            <span className="cinnabar-seal w-14 h-14 rounded-lg flex items-center justify-center bg-white dark:bg-[#141E18] shrink-0">
+              <SlidersHorizontal className="w-6 h-6 text-[#14532D] dark:text-[#38B76E]" />
             </span>
             <div>
               <div className="flex items-center gap-2 text-xs text-[#57534E] dark:text-[#A8A29E] mb-1">
@@ -272,7 +272,7 @@ export function CustomQuizBuilderView({
       </div>
 
       {/* 1. Chapter Selection */}
-      <div className="rounded-xl border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-white dark:bg-[#1E1C1A] p-6 sm:p-7 space-y-5">
+      <div className="rounded-xl border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-white dark:bg-[#141E18] p-6 sm:p-7 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1C1917]/8 dark:border-[#F5F2EB]/8 pb-4">
           <div>
             <h2 className="text-lg font-bold text-[#1C1917] dark:text-[#F5F2EB]">
@@ -289,7 +289,7 @@ export function CustomQuizBuilderView({
               type="button"
               onClick={handleSelectAllPopulated}
               disabled={allPopulatedSelected}
-              className="px-3.5 py-2 min-h-[38px] rounded-md border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#F9F6F0] dark:bg-[#121110] text-xs font-bold text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#B91C1C]/45 disabled:opacity-45 transition-colors"
+              className="px-3.5 py-2 min-h-[38px] rounded-md border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#EDF2EE] dark:bg-[#0B110D] text-xs font-bold text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#14532D]/45 disabled:opacity-45 transition-colors"
             >
               Select All
             </button>
@@ -297,7 +297,7 @@ export function CustomQuizBuilderView({
               type="button"
               onClick={handleClearChapters}
               disabled={selectedChapterIds.length === 0}
-              className="px-3.5 py-2 min-h-[38px] rounded-md border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 text-xs font-semibold text-[#57534E] dark:text-[#A8A29E] hover:text-[#B91C1C] dark:hover:text-[#EF4444] disabled:opacity-40 transition-colors"
+              className="px-3.5 py-2 min-h-[38px] rounded-md border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 text-xs font-semibold text-[#57534E] dark:text-[#A8A29E] hover:text-[#14532D] dark:hover:text-[#38B76E] disabled:opacity-40 transition-colors"
             >
               Clear Selection
             </button>
@@ -319,12 +319,12 @@ export function CustomQuizBuilderView({
                 aria-pressed={isSelected}
                 className={`text-left rounded-xl border p-4 flex items-center justify-between gap-3 transition-all duration-150 ${
                   !isUnlocked
-                    ? 'border-[#D97706]/25 dark:border-[#F59E0B]/25 bg-[#F2ECE1]/65 dark:bg-[#181614] hover:border-[#D97706]/55'
+                    ? 'border-[#D97706]/25 dark:border-[#F59E0B]/25 bg-[#E3EBE5]/65 dark:bg-[#131C17] hover:border-[#D97706]/55'
                     : isEmpty
-                      ? 'border-[#1C1917]/8 dark:border-[#F5F2EB]/8 bg-[#F2ECE1]/45 dark:bg-[#181614] opacity-55 cursor-not-allowed'
+                      ? 'border-[#1C1917]/8 dark:border-[#F5F2EB]/8 bg-[#E3EBE5]/45 dark:bg-[#131C17] opacity-55 cursor-not-allowed'
                       : isSelected
-                        ? 'border-[#B91C1C] dark:border-[#EF4444] bg-[#B91C1C]/7 dark:bg-[#EF4444]/12 ring-1 ring-[#B91C1C]/25 dark:ring-[#EF4444]/25'
-                        : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#F9F6F0]/60 dark:bg-[#121110]/60 hover:border-[#B91C1C]/40'
+                        ? 'border-[#14532D] dark:border-[#38B76E] bg-[#14532D]/7 dark:bg-[#38B76E]/12 ring-1 ring-[#14532D]/25 dark:ring-[#38B76E]/25'
+                        : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#EDF2EE]/60 dark:bg-[#0B110D]/60 hover:border-[#14532D]/40'
                 }`}
               >
                 <div className="flex items-center gap-3 min-w-0">
@@ -333,8 +333,8 @@ export function CustomQuizBuilderView({
                       !isUnlocked
                         ? 'border-[#D97706]/35 bg-[#D97706]/10 text-[#B45309] dark:text-[#F59E0B]'
                         : isSelected
-                          ? 'border-[#B91C1C] dark:border-[#EF4444] bg-[#B91C1C] dark:bg-[#EF4444] text-white'
-                          : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] text-[#1C1917] dark:text-[#F5F2EB]'
+                          ? 'border-[#14532D] dark:border-[#38B76E] bg-[#14532D] dark:bg-[#166534] text-white'
+                          : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] text-[#1C1917] dark:text-[#F5F2EB]'
                     }`}
                   >
                     {chapter.chineseNumeral}
@@ -360,8 +360,8 @@ export function CustomQuizBuilderView({
                     <span
                       className={`w-5 h-5 rounded border flex items-center justify-center shrink-0 transition-colors ${
                         isSelected
-                          ? 'border-[#B91C1C] dark:border-[#EF4444] bg-[#B91C1C] dark:bg-[#EF4444] text-white'
-                          : 'border-[#1C1917]/25 dark:border-[#F5F2EB]/25 bg-white dark:bg-[#1E1C1A]'
+                          ? 'border-[#14532D] dark:border-[#38B76E] bg-[#14532D] dark:bg-[#166534] text-white'
+                          : 'border-[#1C1917]/25 dark:border-[#F5F2EB]/25 bg-white dark:bg-[#141E18]'
                       }`}
                     >
                       {isSelected && <Check className="w-3.5 h-3.5" />}
@@ -375,7 +375,7 @@ export function CustomQuizBuilderView({
       </div>
 
       {/* 2. Drill Skill Scope */}
-      <div className="rounded-xl border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-white dark:bg-[#1E1C1A] p-6 sm:p-7 space-y-6">
+      <div className="rounded-xl border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-white dark:bg-[#141E18] p-6 sm:p-7 space-y-6">
         <div className="border-b border-[#1C1917]/8 dark:border-[#F5F2EB]/8 pb-4">
           <h2 className="text-lg font-bold text-[#1C1917] dark:text-[#F5F2EB]">
             2. Select Drill Skill
@@ -390,8 +390,8 @@ export function CustomQuizBuilderView({
           onClick={() => setDrillScope('all')}
           className={`w-full text-left rounded-xl border p-4 sm:p-5 flex items-center justify-between gap-4 transition-all duration-150 ${
             drillScope === 'all'
-              ? 'border-[#B91C1C] dark:border-[#EF4444] bg-[#B91C1C]/7 dark:bg-[#EF4444]/12 ring-1 ring-[#B91C1C]/25 dark:ring-[#EF4444]/25'
-              : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#F9F6F0]/60 dark:bg-[#121110]/60 hover:border-[#B91C1C]/40'
+              ? 'border-[#14532D] dark:border-[#38B76E] bg-[#14532D]/7 dark:bg-[#38B76E]/12 ring-1 ring-[#14532D]/25 dark:ring-[#38B76E]/25'
+              : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#EDF2EE]/60 dark:bg-[#0B110D]/60 hover:border-[#14532D]/40'
           }`}
         >
           <div className="flex items-center gap-3.5">
@@ -456,8 +456,8 @@ export function CustomQuizBuilderView({
                         onClick={() => setDrillScope(item.type)}
                         className={`text-left rounded-xl border p-4 flex flex-col justify-between gap-2.5 transition-all duration-150 ${
                           isSelected
-                            ? 'border-[#B91C1C] dark:border-[#EF4444] bg-[#B91C1C]/7 dark:bg-[#EF4444]/12 ring-1 ring-[#B91C1C]/25 dark:ring-[#EF4444]/25'
-                            : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#F9F6F0]/55 dark:bg-[#121110]/55 hover:border-[#B91C1C]/40 dark:hover:border-[#EF4444]/40'
+                            ? 'border-[#14532D] dark:border-[#38B76E] bg-[#14532D]/7 dark:bg-[#38B76E]/12 ring-1 ring-[#14532D]/25 dark:ring-[#38B76E]/25'
+                            : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#EDF2EE]/55 dark:bg-[#0B110D]/55 hover:border-[#14532D]/40 dark:hover:border-[#38B76E]/40'
                         }`}
                       >
                         <div className="space-y-1.5">
@@ -496,7 +496,7 @@ export function CustomQuizBuilderView({
 
       {/* 3. Question Limit & 4. Session Mode */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="rounded-xl border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-white dark:bg-[#1E1C1A] p-6 space-y-4">
+        <div className="rounded-xl border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-white dark:bg-[#141E18] p-6 space-y-4">
           <h2 className="text-base font-bold text-[#1C1917] dark:text-[#F5F2EB]">
             3. Question Count
           </h2>
@@ -510,8 +510,8 @@ export function CustomQuizBuilderView({
                   onClick={() => setQuestionLimit(opt.value)}
                   className={`py-3 px-3 min-h-[46px] rounded-lg border text-sm font-bold transition-colors ${
                     active
-                      ? 'border-[#B91C1C] dark:border-[#EF4444] bg-[#B91C1C] dark:bg-[#EF4444] text-white'
-                      : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#F9F6F0] dark:bg-[#121110] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#B91C1C]/40'
+                      ? 'border-[#14532D] dark:border-[#38B76E] bg-[#14532D] dark:bg-[#166534] text-white'
+                      : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#EDF2EE] dark:bg-[#0B110D] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#14532D]/40'
                   }`}
                 >
                   {opt.label}
@@ -521,7 +521,7 @@ export function CustomQuizBuilderView({
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-white dark:bg-[#1E1C1A] p-6 space-y-4">
+        <div className="rounded-xl border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-white dark:bg-[#141E18] p-6 space-y-4">
           <h2 className="text-base font-bold text-[#1C1917] dark:text-[#F5F2EB]">
             4. Session Mode
           </h2>
@@ -532,7 +532,7 @@ export function CustomQuizBuilderView({
               className={`p-3.5 rounded-lg border text-left transition-all ${
                 mode === 'practice'
                   ? 'border-[#15803D] dark:border-[#22C55E] bg-[#15803D]/10 dark:bg-[#22C55E]/15 text-[#15803D] dark:text-[#22C55E]'
-                  : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#F9F6F0] dark:bg-[#121110] text-[#57534E] dark:text-[#A8A29E]'
+                  : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#EDF2EE] dark:bg-[#0B110D] text-[#57534E] dark:text-[#A8A29E]'
               }`}
             >
               <div className="flex items-center gap-2 font-bold text-sm mb-1">
@@ -547,8 +547,8 @@ export function CustomQuizBuilderView({
               onClick={() => setMode('exam')}
               className={`p-3.5 rounded-lg border text-left transition-all ${
                 mode === 'exam'
-                  ? 'border-[#B91C1C] dark:border-[#EF4444] bg-[#B91C1C]/10 dark:bg-[#EF4444]/15 text-[#B91C1C] dark:text-[#EF4444]'
-                  : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#F9F6F0] dark:bg-[#121110] text-[#57534E] dark:text-[#A8A29E]'
+                  ? 'border-[#14532D] dark:border-[#38B76E] bg-[#14532D]/10 dark:bg-[#38B76E]/15 text-[#14532D] dark:text-[#38B76E]'
+                  : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#EDF2EE] dark:bg-[#0B110D] text-[#57534E] dark:text-[#A8A29E]'
               }`}
             >
               <div className="flex items-center gap-2 font-bold text-sm mb-1">
@@ -562,7 +562,7 @@ export function CustomQuizBuilderView({
       </div>
 
       {/* Launch Bar */}
-      <div className="neo-frame rounded-xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-[#1E1C1A]">
+      <div className="neo-frame rounded-xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-[#141E18]">
         <div className="space-y-1">
           <p className="text-xs text-[#57534E] dark:text-[#A8A29E]">Custom Session Summary</p>
           <p className="text-base font-bold text-[#1C1917] dark:text-[#F5F2EB] tabular-nums">
@@ -578,7 +578,7 @@ export function CustomQuizBuilderView({
           type="button"
           disabled={!canStart}
           onClick={handleLaunch}
-          className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 min-h-[48px] rounded-lg bg-[#B91C1C] hover:bg-[#991B1B] dark:bg-[#EF4444] dark:hover:bg-[#DC2626] text-white font-bold text-sm transition-colors disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
+          className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 min-h-[48px] rounded-lg bg-[#14532D] hover:bg-[#0D3B20] dark:bg-[#166534] dark:hover:bg-[#14532D] text-white font-bold text-sm transition-colors disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
         >
           <span>Start Custom Session</span>
           <ArrowRight className="w-4 h-4" />

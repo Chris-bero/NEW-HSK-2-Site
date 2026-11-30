@@ -18,7 +18,7 @@ export const HSK_RADICALS_DATA: RadicalItem[] = [
     meaningEn: 'Person',
     memoryTipAr:
       'Resembles a person standing in profile — appears on the left of characters related to people, pronouns, and everyday human actions such as 你, 他, 们, 做, and 住.',
-    matchChars: ['你', '们', '他', '休', '做', '住', '件', '便', '什', '候', '你'],
+    matchChars: ['你', '们', '他', '休', '做', '住', '件', '便', '什', '候', '但', '位', '体', '像', '介'],
   },
   {
     id: 'rad-shui',
@@ -27,8 +27,8 @@ export const HSK_RADICALS_DATA: RadicalItem[] = [
     meaningAr: 'Water / Liquid',
     meaningEn: 'Water',
     memoryTipAr:
-      'Three droplets of water stacked on the left — appears in characters linked to liquids, flow, and Chinese language/culture such as 没, 法, 汉 (汉语), and 漂.',
-    matchChars: ['没', '法', '汉', '漂', '泰'],
+      'Three droplets of water stacked on the left — appears in characters linked to liquids, water, and flow such as 洗 (wash), 游, 泳 (swim), 酒 (hotel/wine), and 没.',
+    matchChars: ['没', '法', '汉', '漂', '泰', '洗', '游', '泳', '酒'],
   },
   {
     id: 'rad-kou',
@@ -37,10 +37,11 @@ export const HSK_RADICALS_DATA: RadicalItem[] = [
     meaningAr: 'Mouth / Speech / Eating',
     meaningEn: 'Mouth',
     memoryTipAr:
-      'A square depicting an open mouth — appears in verbs of eating, drinking, singing, calling, and question particles such as 吃, 喝, 叫, 唱, 吗, 呢, and 吧.',
+      'A square depicting an open mouth — appears in verbs of eating, drinking, speaking, and particles such as 吃, 喝, 叫, 啊, 咖, 啡, 告, 右, 可, and 商.',
     matchChars: [
-      '口', '叫', '吗', '呢', '吃', '喝', '唱', '听', '问', '吧',
+      '口', '叫', '吗', '呢', '吃', '喝', '唱', '听', '问', '吧', '啊',
       '喂', '哪', '哥', '同', '喜', '售', '员', '号', '商', '回', '只', '和',
+      '咖', '啡', '告', '右', '可', '名', '虽', '向',
     ],
   },
   {
@@ -50,8 +51,8 @@ export const HSK_RADICALS_DATA: RadicalItem[] = [
     meaningAr: 'Speech / Words / Language',
     meaningEn: 'Speech',
     memoryTipAr:
-      'A dot over a vertical hook symbolizing spoken words — consistently linked to speaking, reading, lessons, and language such as 请, 谢, 说, 话, 认, 识, 读, 课, and 谁.',
-    matchChars: ['请', '谢', '说', '话', '认', '识', '读', '课', '谁'],
+      'A dot over a vertical hook symbolizing spoken words — consistently linked to speaking, words, and language such as 让, 试, 记 (remember), 词 (word), 诉 (tell), 请, 谢, and 说.',
+    matchChars: ['请', '谢', '说', '话', '认', '识', '读', '课', '谁', '让', '试', '记', '词', '诉'],
   },
   {
     id: 'rad-nv',
@@ -60,8 +61,8 @@ export const HSK_RADICALS_DATA: RadicalItem[] = [
     meaningAr: 'Woman / Female',
     meaningEn: 'Woman',
     memoryTipAr:
-      'Depicts a seated woman — appears in female family members, the pronoun 她, and 好 (woman 女 + child 子 = good!).',
-    matchChars: ['女', '她', '好', '妈', '姐', '妹', '奶'],
+      'Depicts a seated woman — appears in female family members, surnames, and 好 (woman 女 + child 子 = good!), as in 奶, 妻, 姓, 始, and 女孩儿.',
+    matchChars: ['女', '她', '好', '妈', '姐', '妹', '奶', '妻', '姓', '始'],
   },
   {
     id: 'rad-mu',
@@ -71,7 +72,7 @@ export const HSK_RADICALS_DATA: RadicalItem[] = [
     meaningEn: 'Tree / Wood',
     memoryTipAr:
       'A tree trunk with branches and roots — appears in furniture, school, fruit, and cups such as 桌 (table), 椅 (chair), 杯 (cup), 校, 果, and 本.',
-    matchChars: ['桌', '椅', '本', '校', '机', '休', '杯', '样', '果', '来'],
+    matchChars: ['桌', '椅', '本', '校', '机', '休', '杯', '样', '果', '来', '楼', '条', '床'],
   },
   {
     id: 'rad-ri',
@@ -80,8 +81,8 @@ export const HSK_RADICALS_DATA: RadicalItem[] = [
     meaningAr: 'Sun / Day / Time',
     meaningEn: 'Sun / Day',
     memoryTipAr:
-      'A rectangular window representing the sun — appears in characters tied to time, morning, evening, and days such as 日, 明, 时, 早, 晚, 星, 昨, and 是.',
-    matchChars: ['日', '明', '时', '早', '晚', '星', '昨', '是'],
+      'A rectangular window representing the sun — appears in characters tied to time, weather, and days such as 晴 (sunny), 时 (time), 日 (day), 明, 早, 晚, and 是.',
+    matchChars: ['日', '明', '时', '早', '晚', '星', '昨', '是', '晴'],
   },
   {
     id: 'rad-yue',
@@ -90,8 +91,8 @@ export const HSK_RADICALS_DATA: RadicalItem[] = [
     meaningAr: 'Moon / Month / Body',
     meaningEn: 'Moon / Body',
     memoryTipAr:
-      'A crescent moon with two inner strokes — marks months and time (月, 期, 明), friendship (朋 = two moons together), clothing (服), and body/mind (脑).',
-    matchChars: ['月', '明', '期', '朋', '脑', '服', '能', '有', '胡'],
+      'A crescent moon with two inner strokes — marks months, time, and body/health terms such as 服 (舒服), 能 (可能), 阴 (cloudy), 有, 朋, and 月.',
+    matchChars: ['月', '明', '期', '朋', '脑', '服', '能', '有', '胡', '阴'],
   },
   {
     id: 'rad-xin',
@@ -100,8 +101,8 @@ export const HSK_RADICALS_DATA: RadicalItem[] = [
     meaningAr: 'Heart / Emotion / Thought',
     meaningEn: 'Heart / Mind',
     memoryTipAr:
-      'Appears in two forms: 心 at the bottom (您 polite "you" from the heart, 想 think/miss, 怎, 息) or 忄 on the left (忙 busy: heart + losing focus).',
-    matchChars: ['您', '想', '忙', '怎', '息'],
+      'Appears in two forms: 心 at the bottom (意, 思, 忘 forget, 您, 想) or 忄 on the left (快 fast, 慢 slow, 懂 understand, 情, 忙 busy).',
+    matchChars: ['您', '想', '忙', '怎', '息', '忘', '懂', '意', '思', '快', '慢', '情'],
   },
   {
     id: 'rad-shou',
@@ -110,8 +111,8 @@ export const HSK_RADICALS_DATA: RadicalItem[] = [
     meaningAr: 'Hand / Manual Action',
     meaningEn: 'Hand',
     memoryTipAr:
-      'A condensed form of hand (手) on the left — signals physical actions done with the hands such as 打 (call/hit), 找 (look for), and 接 (pick up/receive).',
-    matchChars: ['打', '找', '接', '手'],
+      'A condensed form of hand (手) on the left — signals physical actions done with the hands such as 打 (play/call), 接 (pick up), 拿 (hold), and 找.',
+    matchChars: ['打', '找', '接', '手', '拿'],
   },
   {
     id: 'rad-zouzhi',
@@ -120,8 +121,8 @@ export const HSK_RADICALS_DATA: RadicalItem[] = [
     meaningAr: 'Walk / Movement / Path',
     meaningEn: 'Walk / Path',
     memoryTipAr:
-      'Looks like a winding road or boat carrying the character — denotes direction, motion, and paths as in 这, 边, 还, and 道.',
-    matchChars: ['这', '边', '还', '道'],
+      'Looks like a winding road carrying the character — denotes direction, motion, and distance as in 过, 远 (far), 近 (near), 进 (enter), 送 (send/give), 运 (sport), 这, 边, and 还.',
+    matchChars: ['这', '边', '还', '道', '过', '远', '近', '进', '送', '运'],
   },
   {
     id: 'rad-baogai',
@@ -130,8 +131,8 @@ export const HSK_RADICALS_DATA: RadicalItem[] = [
     meaningAr: 'Roof / Home / Shelter',
     meaningEn: 'Roof / House',
     memoryTipAr:
-      'Resembles the roof of a house overarching the character — appears in home, safety, hospitality, and writing such as 家 (home), 客 (guest), 安 (peace), 宜, 字, and 它.',
-    matchChars: ['家', '客', '安', '宜', '字', '它'],
+      'Resembles the roof of a house overarching the character — appears in rooms, completion, and home such as 室 (教室 classroom), 完 (complete), 家, 客, 安, and 字.',
+    matchChars: ['家', '客', '安', '宜', '字', '它', '完', '室'],
   },
   {
     id: 'rad-shi',
@@ -140,8 +141,8 @@ export const HSK_RADICALS_DATA: RadicalItem[] = [
     meaningAr: 'Food / Meal',
     meaningEn: 'Food / Eat',
     memoryTipAr:
-      'A simplified food vessel on the left — immediately signals food, meals, or restaurants as in 饭 (meal/rice/restaurant) and 饺 (dumpling).',
-    matchChars: ['饭', '饺'],
+      'A simplified food vessel on the left — immediately signals food, meals, or restaurants as in 饭馆 (restaurant), 饭 (meal), and 饺 (dumpling).',
+    matchChars: ['饭', '饺', '馆'],
   },
   {
     id: 'rad-mu-eye',
@@ -150,8 +151,8 @@ export const HSK_RADICALS_DATA: RadicalItem[] = [
     meaningAr: 'Eye / Sight / Sleep',
     meaningEn: 'Eye',
     memoryTipAr:
-      'Depicts an eye with three horizontal lines — appears in seeing, sleeping, and truth such as 看 (hand 手 over eye 目 = look!), 睡 (sleep), and 真 (real/truly).',
-    matchChars: ['看', '睡', '真'],
+      'Depicts an eye with three horizontal lines — appears in sight and eyes such as 眼, 睛 (眼睛 eye), 看 (look), 睡 (sleep), and 真.',
+    matchChars: ['看', '睡', '真', '眼', '睛'],
   },
   {
     id: 'rad-che',
@@ -160,7 +161,7 @@ export const HSK_RADICALS_DATA: RadicalItem[] = [
     meaningAr: 'Vehicle / Car / Cart',
     meaningEn: 'Vehicle',
     memoryTipAr:
-      'Depicts a wheeled carriage and axle — appears in land transport terms across the course including 车, 开车 (drive), 出租车 (taxi), and 火车 (train).',
+      'Depicts a wheeled carriage and axle — appears in land transport terms across the course including 公交车 (bus), 车站 (station), 打车 (hail a taxi), and 车.',
     matchChars: ['车'],
   },
   {
@@ -170,8 +171,8 @@ export const HSK_RADICALS_DATA: RadicalItem[] = [
     meaningAr: 'Gate / Doorway',
     meaningEn: 'Gate / Door',
     memoryTipAr:
-      'Resembles a double swinging door — notice the vivid logic: mouth 口 inside door 门 = 问 (ask), and sun 日 inside door 门 = 间 (room / space / time)!',
-    matchChars: ['问', '间', '们'],
+      'Resembles a double swinging door — seen in 门 (door), 门口 (entrance), 门票 (ticket), 出门 (go out), and 间 (room / 洗手间 washroom).',
+    matchChars: ['门', '问', '间', '们'],
   },
   {
     id: 'rad-cao',
@@ -180,8 +181,8 @@ export const HSK_RADICALS_DATA: RadicalItem[] = [
     meaningAr: 'Plant / Grass / Herbs',
     meaningEn: 'Grass / Plant',
     memoryTipAr:
-      'Two tiny sprouts atop the character — marks plant-based or herbal items such as 菜 (vegetable/dish), 茶 (tea), 苹 (apple), and 药 (medicine).',
-    matchChars: ['菜', '茶', '苹', '药'],
+      'Two tiny sprouts atop the character — marks plants, tea, herbs, and flowers such as 花 (flower/spend), 药 (medicine), 茶 (奶茶 milk tea), 蓝 (basketball), and 菜.',
+    matchChars: ['菜', '茶', '苹', '药', '花', '蓝'],
   },
   {
     id: 'rad-yu',
@@ -210,7 +211,7 @@ export const HSK_RADICALS_DATA: RadicalItem[] = [
     meaningAr: 'Foot / Stepping / Rising',
     meaningEn: 'Foot / Stepping',
     memoryTipAr:
-      'The radicals 足 (foot) and 走 (walk/move) indicate foot motion or rising — seen in 起 (起床 get up, 对不起 sorry) and 超 (超市 supermarket).',
-    matchChars: ['足', '起', '超', '路', '跑'],
+      'The radicals 足 (foot) and 走 (walk/move) indicate foot motion, sports, or paths — seen in 跑 (run), 踢 (kick), 跳 (dance/jump), 跟 (follow/with), 路 (road), 走 (walk), and 一起.',
+    matchChars: ['足', '走', '起', '超', '路', '跑', '踢', '跟', '跳'],
   },
 ];

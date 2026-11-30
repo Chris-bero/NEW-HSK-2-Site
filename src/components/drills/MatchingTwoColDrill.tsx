@@ -121,14 +121,14 @@ export function MatchingTwoColDrill({
   });
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm font-semibold text-[#57534E] dark:text-[#A8A29E]">
+    <div className="space-y-4 sm:space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+        <p className="text-xs sm:text-sm font-semibold text-[#57534E] dark:text-[#A8A29E]">
           Select a Chinese character from the first column, then tap its matching meaning in the
           second column.
         </p>
 
-        <div className="flex items-center gap-3 text-xs tabular-nums">
+        <div className="flex items-center gap-3 text-xs tabular-nums shrink-0">
           <span className="text-[#57534E] dark:text-[#A8A29E]">
             Paired:{' '}
             <strong className="text-[#1C1917] dark:text-[#F5F2EB]">
@@ -139,7 +139,7 @@ export function MatchingTwoColDrill({
             <button
               type="button"
               onClick={handleResetExamPairs}
-              className="inline-flex items-center gap-1 text-[#B91C1C] dark:text-[#EF4444] font-semibold hover:underline"
+              className="inline-flex items-center gap-1 text-[#14532D] dark:text-[#38B76E] font-semibold hover:underline"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset Matching</span>
@@ -148,9 +148,9 @@ export function MatchingTwoColDrill({
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-4 sm:gap-6">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-5">
         {/* Column 1: Chinese characters */}
-        <div className="space-y-3">
+        <div className="space-y-2.5 sm:space-y-3 min-w-0">
           <h3 className="text-xs font-bold text-[#57534E] dark:text-[#A8A29E] pb-1 border-b border-[#1C1917]/10 dark:border-[#F5F2EB]/10">
             Chinese Characters
           </h3>
@@ -161,7 +161,7 @@ export function MatchingTwoColDrill({
             const pairNum = pairIndexByHanzi[item.id];
 
             let cls =
-              'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] hover:border-[#B91C1C]/45 dark:hover:border-[#EF4444]/45';
+              'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] hover:border-[#14532D]/45 dark:hover:border-[#38B76E]/45';
             if (isWrong) {
               cls =
                 'border-[#B91C1C] dark:border-[#EF4444] bg-[#B91C1C]/12 dark:bg-[#EF4444]/15 text-[#B91C1C] dark:text-[#EF4444]';
@@ -173,7 +173,7 @@ export function MatchingTwoColDrill({
                 'border-[#D97706] dark:border-[#F59E0B] bg-[#D97706]/10 dark:bg-[#F59E0B]/15';
             } else if (isSelected) {
               cls =
-                'border-[#B91C1C] dark:border-[#EF4444] bg-[#B91C1C]/8 dark:bg-[#EF4444]/12 ring-1 ring-[#B91C1C]/35';
+                'border-[#14532D] dark:border-[#38B76E] bg-[#14532D]/8 dark:bg-[#38B76E]/12 ring-1 ring-[#14532D]/35';
             }
 
             return (
@@ -182,21 +182,23 @@ export function MatchingTwoColDrill({
                 type="button"
                 disabled={mode === 'practice' && isMatched}
                 onClick={() => handleSelectHanzi(item.id)}
-                className={`w-full min-h-[74px] px-4 py-3 rounded-xl border flex items-center justify-between gap-2 transition-all duration-150 ${cls}`}
+                className={`w-full min-h-[64px] sm:min-h-[72px] px-3 py-2.5 sm:px-4 sm:py-3 rounded-xl border flex items-center justify-between gap-1.5 sm:gap-2 transition-all duration-150 ${cls}`}
               >
-                <div className="flex flex-col items-start text-left">
-                  <span className="font-hanzi text-2xl sm:text-3xl font-bold">{item.hanzi}</span>
+                <div className="flex flex-col items-start text-left min-w-0">
+                  <span className="font-hanzi text-xl sm:text-3xl font-bold leading-tight">
+                    {item.hanzi}
+                  </span>
                   {showPinyin && (
-                    <span className="font-pinyin text-xs text-[#57534E] dark:text-[#A8A29E] mt-0.5">
+                    <span className="font-pinyin text-[11px] sm:text-xs text-[#57534E] dark:text-[#A8A29E] mt-0.5 truncate max-w-full">
                       {item.pinyin}
                     </span>
                   )}
                 </div>
-                {mode === 'practice' && isMatched && <CheckCircle2 className="w-5 h-5 shrink-0" />}
-                {isWrong && <XCircle className="w-5 h-5 shrink-0" />}
+                {mode === 'practice' && isMatched && <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />}
+                {isWrong && <XCircle className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />}
                 {mode === 'exam' && pairNum && (
-                  <span className="text-xs font-bold tabular-nums text-[#D97706] dark:text-[#F59E0B]">
-                    Pair {pairNum}
+                  <span className="text-[11px] sm:text-xs font-bold tabular-nums text-[#D97706] dark:text-[#F59E0B] whitespace-nowrap shrink-0">
+                    #{pairNum}
                   </span>
                 )}
               </button>
@@ -205,7 +207,7 @@ export function MatchingTwoColDrill({
         </div>
 
         {/* Column 2: Meanings */}
-        <div className="space-y-3">
+        <div className="space-y-2.5 sm:space-y-3 min-w-0">
           <h3 className="text-xs font-bold text-[#57534E] dark:text-[#A8A29E] pb-1 border-b border-[#1C1917]/10 dark:border-[#F5F2EB]/10">
             Meaning
           </h3>
@@ -216,7 +218,7 @@ export function MatchingTwoColDrill({
             const pairNum = pairIndexByArabic[item.id];
 
             let cls =
-              'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] hover:border-[#B91C1C]/45 dark:hover:border-[#EF4444]/45';
+              'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] hover:border-[#14532D]/45 dark:hover:border-[#38B76E]/45';
             if (isWrong) {
               cls =
                 'border-[#B91C1C] dark:border-[#EF4444] bg-[#B91C1C]/12 dark:bg-[#EF4444]/15 text-[#B91C1C] dark:text-[#EF4444]';
@@ -228,7 +230,7 @@ export function MatchingTwoColDrill({
                 'border-[#D97706] dark:border-[#F59E0B] bg-[#D97706]/10 dark:bg-[#F59E0B]/15';
             } else if (isSelected) {
               cls =
-                'border-[#B91C1C] dark:border-[#EF4444] bg-[#B91C1C]/8 dark:bg-[#EF4444]/12 ring-1 ring-[#B91C1C]/35';
+                'border-[#14532D] dark:border-[#38B76E] bg-[#14532D]/8 dark:bg-[#38B76E]/12 ring-1 ring-[#14532D]/35';
             }
 
             return (
@@ -237,14 +239,14 @@ export function MatchingTwoColDrill({
                 type="button"
                 disabled={mode === 'practice' && isMatched}
                 onClick={() => handleSelectArabic(item.id)}
-                className={`w-full min-h-[74px] px-4 py-3 rounded-xl border flex items-center justify-between gap-2 text-left font-semibold text-base transition-all duration-150 ${cls}`}
+                className={`w-full min-h-[64px] sm:min-h-[72px] px-3 py-2.5 sm:px-4 sm:py-3 rounded-xl border flex items-center justify-between gap-1.5 sm:gap-2 text-left font-semibold text-xs sm:text-base transition-all duration-150 ${cls}`}
               >
-                <span>{item.arabic}</span>
-                {mode === 'practice' && isMatched && <CheckCircle2 className="w-5 h-5 shrink-0" />}
-                {isWrong && <XCircle className="w-5 h-5 shrink-0" />}
+                <span className="break-words min-w-0 leading-snug">{item.arabic}</span>
+                {mode === 'practice' && isMatched && <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />}
+                {isWrong && <XCircle className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />}
                 {mode === 'exam' && pairNum && (
-                  <span className="text-xs font-bold tabular-nums text-[#D97706] dark:text-[#F59E0B]">
-                    Pair {pairNum}
+                  <span className="text-[11px] sm:text-xs font-bold tabular-nums text-[#D97706] dark:text-[#F59E0B] whitespace-nowrap shrink-0">
+                    #{pairNum}
                   </span>
                 )}
               </button>

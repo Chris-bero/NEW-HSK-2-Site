@@ -149,7 +149,7 @@ export function ConfusablesTrapsLab() {
               stopChineseSpeech();
               setIsQuizMode(false);
             }}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#57534E] dark:text-[#A8A29E] hover:text-[#B91C1C] dark:hover:text-[#EF4444] transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#57534E] dark:text-[#A8A29E] hover:text-[#14532D] dark:hover:text-[#38B76E] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Similarity & Exam Traps Guide</span>
@@ -162,7 +162,7 @@ export function ConfusablesTrapsLab() {
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg border text-xs font-bold transition-colors whitespace-nowrap ${
               showPinyin
                 ? 'border-[#D97706]/40 dark:border-[#F59E0B]/40 bg-[#D97706]/10 dark:bg-[#F59E0B]/15 text-[#92400E] dark:text-[#F59E0B]'
-                : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#1E1C1A] text-[#57534E] dark:text-[#A8A29E]'
+                : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#141E18] text-[#57534E] dark:text-[#A8A29E]'
             }`}
           >
             {showPinyin ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
@@ -179,7 +179,7 @@ export function ConfusablesTrapsLab() {
               <h2 className="text-2xl font-bold text-[#1C1917] dark:text-[#F5F2EB]">
                 Similarity & Exam Traps Quiz Result
               </h2>
-              <p className="text-base font-bold tabular-nums text-[#B91C1C] dark:text-[#EF4444]">
+              <p className="text-base font-bold tabular-nums text-[#14532D] dark:text-[#38B76E]">
                 {correctCount} / {quizDeck.length} ({Math.round((correctCount / quizDeck.length) * 100)}%)
               </p>
               <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A8A29E] max-w-md mx-auto">
@@ -194,7 +194,7 @@ export function ConfusablesTrapsLab() {
               <button
                 type="button"
                 onClick={startQuiz}
-                className="inline-flex items-center gap-2 px-6 py-2.5 min-h-[44px] rounded-lg bg-[#B91C1C] hover:bg-[#991B1B] dark:bg-[#EF4444] dark:hover:bg-[#DC2626] text-white text-sm font-bold"
+                className="inline-flex items-center gap-2 px-6 py-2.5 min-h-[44px] rounded-lg bg-[#14532D] hover:bg-[#0D3B20] dark:bg-[#166534] dark:hover:bg-[#14532D] text-white text-sm font-bold"
               >
                 <RotateCcw className="w-4 h-4" />
                 <span>Retake Quiz (15 Questions)</span>
@@ -224,16 +224,16 @@ export function ConfusablesTrapsLab() {
                     Correct: {correctCount}
                   </span>
                 </div>
-                <div className="w-full h-2 rounded-full bg-[#F2ECE1] dark:bg-[#292623] overflow-hidden">
+                <div className="w-full h-2 rounded-full bg-[#E3EBE5] dark:bg-[#1C2921] overflow-hidden">
                   <div
-                    className="h-full bg-[#B91C1C] dark:bg-[#EF4444] transition-all duration-200"
+                    className="h-full bg-[#14532D] dark:bg-[#38B76E] transition-all duration-200"
                     style={{ width: `${((quizIndex + 1) / quizDeck.length) * 100}%` }}
                   />
                 </div>
               </div>
 
               {/* Question prompt */}
-              <div className="rounded-xl border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-[#F9F6F0]/75 dark:bg-[#141312] p-6 text-center space-y-2.5">
+              <div className="rounded-xl border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-[#EDF2EE]/75 dark:bg-[#101813] p-6 text-center space-y-2.5">
                 <p
                   dir="ltr"
                   className="font-hanzi text-2xl sm:text-3xl font-bold text-[#1C1917] dark:text-[#F5F2EB] leading-relaxed"
@@ -256,7 +256,7 @@ export function ConfusablesTrapsLab() {
                   const isSelected = selectedOption === idx;
                   const isCorrect = idx === currentQuestion.correctIndex;
                   let btnCls =
-                    'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#1E1C1A] hover:border-[#B91C1C]/55 text-[#1C1917] dark:text-[#F5F2EB]';
+                    'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#141E18] hover:border-[#14532D]/55 text-[#1C1917] dark:text-[#F5F2EB]';
 
                   if (selectedOption !== null) {
                     if (isCorrect) {
@@ -322,9 +322,9 @@ export function ConfusablesTrapsLab() {
                     <button
                       type="button"
                       onClick={() => handleSpeak(`quiz-${currentQuestion.id}`, completedPrompt, 1.0)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#1E1C1A] text-xs font-bold text-[#1C1917] dark:text-[#F5F2EB]"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#141E18] text-xs font-bold text-[#1C1917] dark:text-[#F5F2EB]"
                     >
-                      <Volume2 className="w-3.5 h-3.5 text-[#B91C1C] dark:text-[#EF4444]" />
+                      <Volume2 className="w-3.5 h-3.5 text-[#14532D] dark:text-[#38B76E]" />
                       <span>Listen to Correct Sentence</span>
                     </button>
                   </div>
@@ -337,7 +337,7 @@ export function ConfusablesTrapsLab() {
                     <button
                       type="button"
                       onClick={handleNextQuestion}
-                      className="inline-flex items-center gap-1.5 px-5 py-2.5 min-h-[42px] rounded-lg bg-[#B91C1C] hover:bg-[#991B1B] dark:bg-[#EF4444] dark:hover:bg-[#DC2626] text-white text-xs sm:text-sm font-bold"
+                      className="inline-flex items-center gap-1.5 px-5 py-2.5 min-h-[42px] rounded-lg bg-[#14532D] hover:bg-[#0D3B20] dark:bg-[#166534] dark:hover:bg-[#14532D] text-white text-xs sm:text-sm font-bold"
                     >
                       <span>
                         {quizIndex + 1 >= quizDeck.length ? 'View Final Score' : 'Next Question'}
@@ -357,11 +357,11 @@ export function ConfusablesTrapsLab() {
   return (
     <div className="space-y-6">
       {/* Top control bar (hidden on print) */}
-      <div className="no-print rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] p-5 sm:p-6 space-y-5">
+      <div className="no-print rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] p-5 sm:p-6 space-y-5">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-[#1C1917]/10 dark:border-[#F5F2EB]/10">
           <div className="space-y-1">
             <div className="flex items-center gap-2 text-xs text-[#57534E] dark:text-[#A8A29E] tabular-nums">
-              <span className="font-bold text-[#B91C1C] dark:text-[#EF4444]">
+              <span className="font-bold text-[#14532D] dark:text-[#38B76E]">
                 Similarity & Exam Traps Lab
               </span>
               <span aria-hidden="true">·</span>
@@ -378,7 +378,7 @@ export function ConfusablesTrapsLab() {
             <button
               type="button"
               onClick={startQuiz}
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg bg-[#B91C1C] hover:bg-[#991B1B] dark:bg-[#EF4444] dark:hover:bg-[#DC2626] text-white text-xs sm:text-sm font-bold transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg bg-[#14532D] hover:bg-[#0D3B20] dark:bg-[#166534] dark:hover:bg-[#14532D] text-white text-xs sm:text-sm font-bold transition-colors whitespace-nowrap shrink-0"
             >
               <Play className="w-4 h-4 shrink-0" />
               <span>Take Similarity Quiz (15 Qs)</span>
@@ -387,7 +387,7 @@ export function ConfusablesTrapsLab() {
             <button
               type="button"
               onClick={handlePrintCheatSheet}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg border border-[#1C1917]/18 dark:border-[#F5F2EB]/18 bg-[#F9F6F0] dark:bg-[#121110] hover:border-[#B91C1C]/50 dark:hover:border-[#EF4444]/50 text-[#1C1917] dark:text-[#F5F2EB] text-xs sm:text-sm font-bold transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg border border-[#1C1917]/18 dark:border-[#F5F2EB]/18 bg-[#EDF2EE] dark:bg-[#0B110D] hover:border-[#14532D]/50 dark:hover:border-[#38B76E]/50 text-[#1C1917] dark:text-[#F5F2EB] text-xs sm:text-sm font-bold transition-colors whitespace-nowrap shrink-0"
             >
               <Printer className="w-4 h-4 text-[#D97706] dark:text-[#F59E0B] shrink-0" />
               <span>Print Cheat Sheet (B&W PDF)</span>
@@ -400,7 +400,7 @@ export function ConfusablesTrapsLab() {
           <div
             role="tablist"
             aria-label="Similarity Lab sections"
-            className="inline-flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[#F2ECE1] dark:bg-[#141312] border border-[#1C1917]/10 dark:border-[#F5F2EB]/10"
+            className="inline-flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[#E3EBE5] dark:bg-[#101813] border border-[#1C1917]/10 dark:border-[#F5F2EB]/10"
           >
             <button
               type="button"
@@ -409,7 +409,7 @@ export function ConfusablesTrapsLab() {
               onClick={() => setActiveCategory('visual-phonetic')}
               className={`inline-flex items-center gap-2 px-4 py-2 rounded-md text-xs sm:text-sm font-bold transition-colors whitespace-nowrap ${
                 activeCategory === 'visual-phonetic'
-                  ? 'bg-white dark:bg-[#292623] text-[#B91C1C] dark:text-[#EF4444] shadow-xs'
+                  ? 'bg-white dark:bg-[#1C2921] text-[#14532D] dark:text-[#38B76E] shadow-xs'
                   : 'text-[#57534E] dark:text-[#A8A29E] hover:text-[#1C1917] dark:hover:text-[#F5F2EB]'
               }`}
             >
@@ -424,7 +424,7 @@ export function ConfusablesTrapsLab() {
               onClick={() => setActiveCategory('grammar-trap')}
               className={`inline-flex items-center gap-2 px-4 py-2 rounded-md text-xs sm:text-sm font-bold transition-colors whitespace-nowrap ${
                 activeCategory === 'grammar-trap'
-                  ? 'bg-white dark:bg-[#292623] text-[#15803D] dark:text-[#22C55E] shadow-xs'
+                  ? 'bg-white dark:bg-[#1C2921] text-[#15803D] dark:text-[#22C55E] shadow-xs'
                   : 'text-[#57534E] dark:text-[#A8A29E] hover:text-[#1C1917] dark:hover:text-[#F5F2EB]'
               }`}
             >
@@ -440,7 +440,7 @@ export function ConfusablesTrapsLab() {
             className={`inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] rounded-lg border text-xs font-bold transition-colors whitespace-nowrap ${
               showPinyin
                 ? 'border-[#D97706]/40 dark:border-[#F59E0B]/40 bg-[#D97706]/10 dark:bg-[#F59E0B]/15 text-[#92400E] dark:text-[#F59E0B]'
-                : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#1E1C1A] text-[#57534E] dark:text-[#A8A29E]'
+                : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#141E18] text-[#57534E] dark:text-[#A8A29E]'
             }`}
           >
             {showPinyin ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
@@ -462,12 +462,12 @@ export function ConfusablesTrapsLab() {
           return (
             <article
               key={group.id}
-              className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] p-5 sm:p-6 space-y-5"
+              className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] p-5 sm:p-6 space-y-5"
             >
               {/* Card header */}
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#1C1917]/10 dark:border-[#F5F2EB]/10">
                 <div className="flex items-center gap-2.5">
-                  <span className="text-xs font-bold tabular-nums text-[#B91C1C] dark:text-[#EF4444]">
+                  <span className="text-xs font-bold tabular-nums text-[#14532D] dark:text-[#38B76E]">
                     {String(group.number).padStart(2, '0')}.
                   </span>
                   <h3 className="text-base sm:text-lg font-bold text-[#1C1917] dark:text-[#F5F2EB]">
@@ -490,7 +490,7 @@ export function ConfusablesTrapsLab() {
                   return (
                     <div
                       key={keyBase}
-                      className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#F9F6F0]/65 dark:bg-[#141312] p-4 flex flex-col justify-between gap-3"
+                      className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#EDF2EE]/65 dark:bg-[#101813] p-4 flex flex-col justify-between gap-3"
                     >
                       <div className="space-y-1.5 text-center">
                         <div className="text-3xl sm:text-4xl font-bold text-[#1C1917] dark:text-[#F5F2EB] leading-snug">
@@ -501,7 +501,7 @@ export function ConfusablesTrapsLab() {
                           />
                         </div>
                         {showPinyin && (
-                          <div className="font-pinyin text-xs font-semibold text-[#B91C1C] dark:text-[#EF4444]">
+                          <div className="font-pinyin text-xs font-semibold text-[#14532D] dark:text-[#38B76E]">
                             {item.pinyin}
                           </div>
                         )}
@@ -521,8 +521,8 @@ export function ConfusablesTrapsLab() {
                           onClick={() => handleSpeak(keyBase, speakTarget, 1.0)}
                           className={`inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[32px] rounded-md border text-xs font-bold tabular-nums transition-colors ${
                             activeNormal
-                              ? 'border-[#B91C1C] dark:border-[#EF4444] bg-[#B91C1C] dark:bg-[#EF4444] text-white'
-                              : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#1E1C1A] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#B91C1C]/50'
+                              ? 'border-[#14532D] dark:border-[#38B76E] bg-[#14532D] dark:bg-[#166534] text-white'
+                              : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#141E18] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#14532D]/50'
                           }`}
                         >
                           <Volume2 className="w-3.5 h-3.5 shrink-0" />
@@ -533,8 +533,8 @@ export function ConfusablesTrapsLab() {
                           onClick={() => handleSpeak(keyBase, speakTarget, 0.7)}
                           className={`inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[32px] rounded-md border text-xs font-bold tabular-nums transition-colors ${
                             activeSlow
-                              ? 'border-[#D97706] dark:border-[#F59E0B] bg-[#D97706] dark:bg-[#F59E0B] text-white dark:text-[#121110]'
-                              : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#1E1C1A] text-[#57534E] dark:text-[#A8A29E] hover:border-[#D97706]/50'
+                              ? 'border-[#D97706] dark:border-[#F59E0B] bg-[#D97706] dark:bg-[#F59E0B] text-white dark:text-[#0B110D]'
+                              : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#141E18] text-[#57534E] dark:text-[#A8A29E] hover:border-[#D97706]/50'
                           }`}
                         >
                           <Volume2 className="w-3.5 h-3.5 shrink-0" />
@@ -570,7 +570,7 @@ export function ConfusablesTrapsLab() {
                     return (
                       <div
                         key={exKey}
-                        className="rounded-lg border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-[#F9F6F0]/45 dark:bg-[#181614] p-3.5 flex items-center justify-between gap-3"
+                        className="rounded-lg border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-[#EDF2EE]/45 dark:bg-[#131C17] p-3.5 flex items-center justify-between gap-3"
                       >
                         <div className="space-y-1 min-w-0">
                           <div className="text-base font-bold text-[#1C1917] dark:text-[#F5F2EB]">
@@ -590,8 +590,8 @@ export function ConfusablesTrapsLab() {
                             aria-label="Listen at normal speed"
                             className={`inline-flex items-center gap-1 px-2 py-1.5 min-h-[32px] rounded-md border text-[11px] font-bold tabular-nums ${
                               exNormal
-                                ? 'border-[#B91C1C] bg-[#B91C1C] text-white'
-                                : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#1E1C1A] text-[#1C1917] dark:text-[#F5F2EB]'
+                                ? 'border-[#14532D] bg-[#14532D] text-white'
+                                : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#141E18] text-[#1C1917] dark:text-[#F5F2EB]'
                             }`}
                           >
                             <Volume2 className="w-3 h-3" />
@@ -604,7 +604,7 @@ export function ConfusablesTrapsLab() {
                             className={`inline-flex items-center gap-1 px-2 py-1.5 min-h-[32px] rounded-md border text-[11px] font-bold tabular-nums ${
                               exSlow
                                 ? 'border-[#D97706] bg-[#D97706] text-white'
-                                : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#1E1C1A] text-[#57534E] dark:text-[#A8A29E]'
+                                : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#141E18] text-[#57534E] dark:text-[#A8A29E]'
                             }`}
                           >
                             <span>0.7x</span>

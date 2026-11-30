@@ -1,24 +1,37 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
+  AlertTriangle,
   BookOpen,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Eye,
   EyeOff,
+  Loader2,
   Lock,
   MessageSquareText,
   Mic,
   MicOff,
   RotateCcw,
   Volume2,
+  X,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { CHAPTERS_DATA } from '../../data/chaptersData';
 import { ChapterData } from '../../types';
 import { isChapterUnlocked } from '../../utils/accessControl';
 import { speakChinese, stopChineseSpeech } from '../../utils/speech';
+import {
+  extractRecognitionTranscripts,
+  getSpeechEnvironment,
+  mapSpeechRecognitionError,
+  MicFeedbackMessage,
+  queryMicrophonePermissionState,
+  SpeechRecognitionErrorEventLike,
+  SpeechRecognitionEventLike,
+  SpeechRecognitionInstance,
+} from '../../utils/speechRecognition';
 import { RubyChinese } from '../RubyChinese';
 
 interface VoicePronunciationLabProps {
@@ -26,49 +39,12 @@ interface VoicePronunciationLabProps {
   onSelectLockedChapter: (chapter: ChapterData) => void;
 }
 
-interface SpeechRecognitionAlternativeLike {
-  transcript: string;
-  confidence: number;
-}
+type MicStatus = 'idle' | 'starting' | 'listening';
 
-interface SpeechRecognitionResultLike {
-  readonly isFinal: boolean;
-  readonly length: number;
-  [index: number]: SpeechRecognitionAlternativeLike;
-}
-
-interface SpeechRecognitionEventLike {
-  readonly resultIndex: number;
-  readonly results: {
-    readonly length: number;
-    [index: number]: SpeechRecognitionResultLike;
-  };
-}
-
-interface SpeechRecognitionErrorEventLike {
-  readonly error: string;
-}
-
-interface SpeechRecognitionInstance {
-  lang: string;
-  continuous: boolean;
-  interimResults: boolean;
-  maxAlternatives: number;
-  onstart: (() => void) | null;
-  onend: (() => void) | null;
-  onresult: ((event: SpeechRecognitionEventLike) => void) | null;
-  onerror: ((event: SpeechRecognitionErrorEventLike) => void) | null;
-  start: () => void;
-  stop: () => void;
-  abort: () => void;
-}
-
-type SpeechRecognitionConstructor = new () => SpeechRecognitionInstance;
-
-interface WindowWithSpeechRecognition extends Window {
-  SpeechRecognition?: SpeechRecognitionConstructor;
-  webkitSpeechRecognition?: SpeechRecognitionConstructor;
-}
+const START_TIMEOUT_MS = 4500;
+const MAX_LISTEN_MS = 12000;
+const STOP_FALLBACK_MS = 1000;
+const EARLY_END_THRESHOLD_MS = 1200;
 
 interface SpeakingTargetItem {
   id: string;
@@ -193,18 +169,77 @@ export function VoicePronunciationLab({
   const [practiceType, setPracticeType] = useState<'vocab' | 'sentences'>('vocab');
   const [activeIndex, setActiveIndex] = useState<number>(0);
 
-  const [isListening, setIsListening] = useState(false);
+  const [micStatus, setMicStatus] = useState<MicStatus>('idle');
   const [interimText, setInterimText] = useState('');
   const [evaluation, setEvaluation] = useState<PronunciationEvaluation | null>(null);
-  const [micError, setMicError] = useState<string | null>(null);
+  const [micFeedback, setMicFeedback] = useState<MicFeedbackMessage | null>(null);
+  const [micPermission, setMicPermission] = useState<PermissionState | null>(null);
   const [speakingRate, setSpeakingRate] = useState<1.0 | 0.7 | null>(null);
 
   const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
+  const sessionIdRef = useRef<number>(0);
+  const hasFinalResultRef = useRef<boolean>(false);
+  const hasErrorRef = useRef<boolean>(false);
+  const manualStopRef = useRef<boolean>(false);
+  const sessionStartedAtRef = useRef<number>(0);
+  const latestCandidatesRef = useRef<string[]>([]);
+  const activeTargetHanziRef = useRef<string>('');
 
-  const speechApiSupported = useMemo(() => {
-    if (typeof window === 'undefined') return false;
-    const w = window as WindowWithSpeechRecognition;
-    return Boolean(w.SpeechRecognition || w.webkitSpeechRecognition);
+  const startTimerRef = useRef<number | null>(null);
+  const maxListenTimerRef = useRef<number | null>(null);
+  const stopFallbackTimerRef = useRef<number | null>(null);
+
+  const speechEnv = useMemo(() => getSpeechEnvironment(), []);
+  const speechApiSupported = speechEnv.isSupported && speechEnv.isSecureContext;
+  const isListening = micStatus === 'listening';
+  const isStarting = micStatus === 'starting';
+
+  const clearTimers = useCallback(() => {
+    if (startTimerRef.current !== null) {
+      window.clearTimeout(startTimerRef.current);
+      startTimerRef.current = null;
+    }
+    if (maxListenTimerRef.current !== null) {
+      window.clearTimeout(maxListenTimerRef.current);
+      maxListenTimerRef.current = null;
+    }
+    if (stopFallbackTimerRef.current !== null) {
+      window.clearTimeout(stopFallbackTimerRef.current);
+      stopFallbackTimerRef.current = null;
+    }
+  }, []);
+
+  const detachAndAbortRecognition = useCallback(() => {
+    clearTimers();
+    sessionIdRef.current += 1;
+    const rec = recognitionRef.current;
+    recognitionRef.current = null;
+    if (rec) {
+      rec.onstart = null;
+      rec.onresult = null;
+      rec.onerror = null;
+      rec.onend = null;
+      rec.onnomatch = null;
+      try {
+        rec.abort();
+      } catch {
+        // ignore abort errors on already-stopped instances
+      }
+    }
+    setMicStatus('idle');
+    setInterimText('');
+  }, [clearTimers]);
+
+  useEffect(() => {
+    let active = true;
+    queryMicrophonePermissionState().then((state) => {
+      if (active && state) {
+        setMicPermission(state);
+      }
+    });
+    return () => {
+      active = false;
+    };
   }, []);
 
   useEffect(() => {
@@ -212,11 +247,13 @@ export function VoicePronunciationLab({
       initialChapterId &&
       unlockedChapters.some((ch) => ch.id === initialChapterId)
     ) {
+      detachAndAbortRecognition();
       setSelectedChapterId(initialChapterId);
       setActiveIndex(0);
       setEvaluation(null);
+      setMicFeedback(null);
     }
-  }, [initialChapterId, unlockedChapters]);
+  }, [initialChapterId, unlockedChapters, detachAndAbortRecognition]);
 
   const activeChapter = useMemo(
     () =>
@@ -246,58 +283,82 @@ export function VoicePronunciationLab({
   const safeIndex = Math.min(activeIndex, Math.max(0, items.length - 1));
   const currentItem = items[safeIndex] ?? null;
 
-  const stopRecognition = () => {
-    if (recognitionRef.current) {
-      try {
-        recognitionRef.current.stop();
-      } catch {
-        // ignore stop errors
-      }
-      recognitionRef.current = null;
+  const requestGracefulStop = useCallback(() => {
+    const rec = recognitionRef.current;
+    if (!rec) {
+      clearTimers();
+      setMicStatus('idle');
+      return;
     }
-    setIsListening(false);
-  };
+
+    manualStopRef.current = true;
+    const activeSessionId = sessionIdRef.current;
+
+    if (maxListenTimerRef.current !== null) {
+      window.clearTimeout(maxListenTimerRef.current);
+      maxListenTimerRef.current = null;
+    }
+
+    try {
+      rec.stop();
+    } catch {
+      detachAndAbortRecognition();
+      return;
+    }
+
+    // Guarantee UI cannot remain stuck if the browser fails to emit onend after stop()
+    if (stopFallbackTimerRef.current !== null) {
+      window.clearTimeout(stopFallbackTimerRef.current);
+    }
+    stopFallbackTimerRef.current = window.setTimeout(() => {
+      if (sessionIdRef.current !== activeSessionId) return;
+      const pendingCandidates = latestCandidatesRef.current;
+      const targetHanzi = activeTargetHanziRef.current;
+      const alreadyEvaluated = hasFinalResultRef.current;
+      detachAndAbortRecognition();
+      if (!alreadyEvaluated && pendingCandidates.length > 0 && targetHanzi) {
+        setEvaluation(evaluatePronunciation(targetHanzi, pendingCandidates));
+      }
+    }, STOP_FALLBACK_MS);
+  }, [clearTimers, detachAndAbortRecognition]);
 
   useEffect(() => {
     return () => {
-      stopRecognition();
+      detachAndAbortRecognition();
       stopChineseSpeech();
     };
-  }, []);
+  }, [detachAndAbortRecognition]);
 
   const handleSelectChapter = (ch: ChapterData) => {
     if (!isChapterUnlocked(unlockedAccess, ch.id)) {
       onSelectLockedChapter(ch);
       return;
     }
-    stopRecognition();
+    detachAndAbortRecognition();
     setSelectedChapterId(ch.id);
     setActiveIndex(0);
     setEvaluation(null);
-    setInterimText('');
-    setMicError(null);
+    setMicFeedback(null);
   };
 
   const handleChangeType = (type: 'vocab' | 'sentences') => {
-    stopRecognition();
+    detachAndAbortRecognition();
     setPracticeType(type);
     setActiveIndex(0);
     setEvaluation(null);
-    setInterimText('');
-    setMicError(null);
+    setMicFeedback(null);
   };
 
   const handleSelectIndex = (idx: number) => {
-    stopRecognition();
+    detachAndAbortRecognition();
     setActiveIndex(idx);
     setEvaluation(null);
-    setInterimText('');
-    setMicError(null);
+    setMicFeedback(null);
   };
 
   const handlePlayTarget = (rate: 1.0 | 0.7) => {
     if (!currentItem) return;
-    stopRecognition();
+    detachAndAbortRecognition();
     if (speakingRate === rate) {
       stopChineseSpeech();
       setSpeakingRate(null);
@@ -314,119 +375,185 @@ export function VoicePronunciationLab({
   const handleToggleMic = () => {
     if (!currentItem) return;
 
-    if (isListening) {
-      stopRecognition();
+    if (micStatus === 'listening') {
+      requestGracefulStop();
       return;
     }
 
-    const w = window as WindowWithSpeechRecognition;
-    const SpeechRecCtor = w.SpeechRecognition || w.webkitSpeechRecognition;
-    if (!SpeechRecCtor) {
-      setMicError(
-        'Your current browser does not support automatic speech recognition. We recommend Google Chrome or Microsoft Edge.'
-      );
+    if (micStatus === 'starting') {
+      detachAndAbortRecognition();
       return;
     }
 
+    const env = getSpeechEnvironment();
+    if (!env.isSecureContext) {
+      setMicFeedback(mapSpeechRecognitionError('insecure-context', env));
+      return;
+    }
+    if (!env.isSupported || !env.constructor) {
+      setMicFeedback(mapSpeechRecognitionError('unsupported', env));
+      return;
+    }
+
+    // Abort any lingering instance before starting a fresh session
+    detachAndAbortRecognition();
     stopChineseSpeech();
     setSpeakingRate(null);
-    setMicError(null);
+    setMicFeedback(null);
     setInterimText('');
     setEvaluation(null);
 
+    const sessionId = sessionIdRef.current + 1;
+    sessionIdRef.current = sessionId;
+    hasFinalResultRef.current = false;
+    hasErrorRef.current = false;
+    manualStopRef.current = false;
+    latestCandidatesRef.current = [];
+    activeTargetHanziRef.current = currentItem.hanzi;
+    sessionStartedAtRef.current = Date.now();
+
+    const targetHanzi = currentItem.hanzi;
+
     try {
-      const recognition = new SpeechRecCtor();
+      const recognition = new env.constructor();
       recognition.lang = 'zh-CN';
       recognition.continuous = false;
       recognition.interimResults = true;
-      recognition.maxAlternatives = 3;
+      recognition.maxAlternatives = 4;
 
       recognition.onstart = () => {
-        setIsListening(true);
+        if (sessionIdRef.current !== sessionId) return;
+        if (startTimerRef.current !== null) {
+          window.clearTimeout(startTimerRef.current);
+          startTimerRef.current = null;
+        }
+        sessionStartedAtRef.current = Date.now();
+        setMicPermission('granted');
+        setMicStatus('listening');
+
+        maxListenTimerRef.current = window.setTimeout(() => {
+          if (sessionIdRef.current !== sessionId) return;
+          try {
+            recognition.stop();
+          } catch {
+            detachAndAbortRecognition();
+          }
+        }, MAX_LISTEN_MS);
       };
 
       recognition.onresult = (event: SpeechRecognitionEventLike) => {
-        const latest = event.results[event.results.length - 1];
-        if (!latest) return;
-
-        const candidates: string[] = [];
-        for (let i = 0; i < latest.length; i++) {
-          const alt = latest[i];
-          if (alt?.transcript) {
-            candidates.push(alt.transcript);
-          }
+        if (sessionIdRef.current !== sessionId) return;
+        const { isFinal, candidates, interimPreview } = extractRecognitionTranscripts(event);
+        if (candidates.length > 0) {
+          latestCandidatesRef.current = candidates;
         }
 
-        if (latest.isFinal) {
+        if (isFinal && candidates.length > 0) {
+          hasFinalResultRef.current = true;
           setInterimText('');
-          if (candidates.length > 0) {
-            setEvaluation(evaluatePronunciation(currentItem.hanzi, candidates));
-          }
-        } else if (candidates[0]) {
-          setInterimText(candidates[0]);
+          setMicFeedback(null);
+          setEvaluation(evaluatePronunciation(targetHanzi, candidates));
+        } else if (interimPreview) {
+          setInterimText(interimPreview);
+        }
+      };
+
+      recognition.onnomatch = () => {
+        if (sessionIdRef.current !== sessionId) return;
+        if (!hasFinalResultRef.current && latestCandidatesRef.current.length === 0) {
+          hasErrorRef.current = true;
+          setMicFeedback(mapSpeechRecognitionError('nomatch', env));
         }
       };
 
       recognition.onerror = (event: SpeechRecognitionErrorEventLike) => {
-        setIsListening(false);
+        if (sessionIdRef.current !== sessionId) return;
+        clearTimers();
+        hasErrorRef.current = true;
+        setMicStatus('idle');
+        setInterimText('');
+
         if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
-          setMicError(
-            'Microphone access was denied. Please enable microphone permission in your browser settings and try again.'
-          );
-        } else if (event.error === 'no-speech') {
-          setMicError(
-            'No clear speech detected — tap "Start Speaking" and speak clearly near your microphone.'
-          );
-        } else if (event.error === 'network') {
-          setMicError(
-            'Could not reach the browser speech recognition service. Please check your internet connection.'
-          );
-        } else if (event.error !== 'aborted') {
-          setMicError('An error occurred while capturing audio. Please try again.');
+          setMicPermission('denied');
+        }
+
+        const mapped = mapSpeechRecognitionError(event.error, env);
+        if (mapped) {
+          setMicFeedback(mapped);
         }
       };
 
       recognition.onend = () => {
-        setIsListening(false);
+        if (sessionIdRef.current !== sessionId) return;
+        clearTimers();
         recognitionRef.current = null;
+        setMicStatus('idle');
+        setInterimText('');
+
+        if (!hasFinalResultRef.current && !hasErrorRef.current) {
+          if (latestCandidatesRef.current.length > 0) {
+            hasFinalResultRef.current = true;
+            setMicFeedback(null);
+            setEvaluation(evaluatePronunciation(targetHanzi, latestCandidatesRef.current));
+          } else if (!manualStopRef.current) {
+            const elapsedMs = Date.now() - sessionStartedAtRef.current;
+            const code = elapsedMs < EARLY_END_THRESHOLD_MS ? 'ended-early' : 'no-speech';
+            setMicFeedback(mapSpeechRecognitionError(code, env));
+          }
+        }
       };
 
       recognitionRef.current = recognition;
+      setMicStatus('starting');
+
+      startTimerRef.current = window.setTimeout(() => {
+        if (sessionIdRef.current !== sessionId) return;
+        detachAndAbortRecognition();
+        setMicFeedback(mapSpeechRecognitionError('start-timeout', env));
+      }, START_TIMEOUT_MS);
+
       recognition.start();
-    } catch {
-      setIsListening(false);
-      setMicError(
-        'Unable to start the microphone. Make sure no other app is using it and try again.'
-      );
+    } catch (err) {
+      detachAndAbortRecognition();
+      const errName = err instanceof Error ? err.name : '';
+      if (errName === 'NotAllowedError' || errName === 'SecurityError') {
+        setMicPermission('denied');
+        setMicFeedback(mapSpeechRecognitionError('not-allowed', env));
+      } else {
+        setMicFeedback(mapSpeechRecognitionError('audio-capture', env));
+      }
     }
   };
 
   return (
     <div className="space-y-6">
-      {/* Browser compatibility notice if SpeechRecognition is unavailable */}
+      {/* Browser / HTTPS compatibility notice if SpeechRecognition is unavailable */}
       {!speechApiSupported && (
         <div className="rounded-xl border border-[#D97706]/40 dark:border-[#F59E0B]/40 bg-[#D97706]/10 dark:bg-[#F59E0B]/15 p-4 flex items-start gap-3">
           <AlertCircle className="w-5 h-5 text-[#B45309] dark:text-[#F59E0B] shrink-0 mt-0.5" />
           <div className="space-y-1 text-xs sm:text-sm text-[#78350F] dark:text-[#FDE68A]">
             <p className="font-bold">
-              Your browser does not support live speech recognition (Web Speech API)
+              {!speechEnv.isSecureContext
+                ? 'HTTPS is required for live Chinese speech recognition'
+                : 'Your browser does not support live speech recognition (Web Speech API)'}
             </p>
             <p className="leading-relaxed">
-              To use the microphone Speaking Voice Trainer, please open the portal in{' '}
-              <strong>Google Chrome</strong> or <strong>Microsoft Edge</strong>. You can still
-              listen to native Chinese pronunciation at two speeds (1.0x and 0.7x) below.
+              To use the microphone Speaking Voice Trainer for Mandarin (<code>zh-CN</code>), open
+              the portal in <strong>Google Chrome</strong> or <strong>Microsoft Edge</strong> over
+              HTTPS. You can still listen to native Chinese pronunciation at two speeds (1.0x and
+              0.7x) below.
             </p>
           </div>
         </div>
       )}
 
       {/* Chapter selector + Vocabulary / Sentences toggle */}
-      <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] p-4 sm:p-5 space-y-4">
+      <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] p-4 sm:p-5 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div
             role="radiogroup"
             aria-label="Speaking practice mode"
-            className="inline-flex flex-wrap max-w-full p-1 rounded-lg border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#F2ECE1] dark:bg-[#141312] gap-1 self-start"
+            className="inline-flex flex-wrap max-w-full p-1 rounded-lg border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#E3EBE5] dark:bg-[#101813] gap-1 self-start"
           >
             <button
               type="button"
@@ -435,7 +562,7 @@ export function VoicePronunciationLab({
               onClick={() => handleChangeType('vocab')}
               className={`inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 min-h-[40px] rounded-md text-xs sm:text-sm font-bold transition-colors ${
                 practiceType === 'vocab'
-                  ? 'bg-white dark:bg-[#292623] text-[#B91C1C] dark:text-[#EF4444] shadow-xs'
+                  ? 'bg-white dark:bg-[#1C2921] text-[#14532D] dark:text-[#38B76E] shadow-xs'
                   : 'text-[#57534E] dark:text-[#A8A29E]'
               }`}
             >
@@ -450,7 +577,7 @@ export function VoicePronunciationLab({
               onClick={() => handleChangeType('sentences')}
               className={`inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 min-h-[40px] rounded-md text-xs sm:text-sm font-bold transition-colors ${
                 practiceType === 'sentences'
-                  ? 'bg-white dark:bg-[#292623] text-[#15803D] dark:text-[#22C55E] shadow-xs'
+                  ? 'bg-white dark:bg-[#1C2921] text-[#15803D] dark:text-[#22C55E] shadow-xs'
                   : 'text-[#57534E] dark:text-[#A8A29E]'
               }`}
             >
@@ -466,7 +593,7 @@ export function VoicePronunciationLab({
             className={`inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-lg border text-xs font-bold transition-colors self-start sm:self-auto ${
               showPinyin
                 ? 'border-[#D97706]/40 dark:border-[#F59E0B]/40 bg-[#D97706]/10 dark:bg-[#F59E0B]/15 text-[#92400E] dark:text-[#F59E0B]'
-                : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#F9F6F0] dark:bg-[#141312] text-[#57534E] dark:text-[#A8A29E]'
+                : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#EDF2EE] dark:bg-[#101813] text-[#57534E] dark:text-[#A8A29E]'
             }`}
           >
             {showPinyin ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
@@ -485,10 +612,10 @@ export function VoicePronunciationLab({
                 onClick={() => handleSelectChapter(ch)}
                 className={`inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] rounded-lg border text-xs font-bold transition-colors whitespace-nowrap tabular-nums ${
                   !unlocked
-                    ? 'border-[#D97706]/25 dark:border-[#F59E0B]/25 bg-[#F2ECE1]/60 dark:bg-[#181614] text-[#57534E] dark:text-[#A8A29E] hover:border-[#D97706]/55'
+                    ? 'border-[#D97706]/25 dark:border-[#F59E0B]/25 bg-[#E3EBE5]/60 dark:bg-[#131C17] text-[#57534E] dark:text-[#A8A29E] hover:border-[#D97706]/55'
                     : isActive
-                      ? 'border-[#B91C1C] dark:border-[#EF4444] bg-[#B91C1C] dark:bg-[#EF4444] text-white'
-                      : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#F9F6F0] dark:bg-[#141312] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#B91C1C]/45'
+                      ? 'border-[#14532D] dark:border-[#38B76E] bg-[#14532D] dark:bg-[#166534] text-white'
+                      : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#EDF2EE] dark:bg-[#101813] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#14532D]/45'
                 }`}
               >
                 {!unlocked && (
@@ -504,8 +631,8 @@ export function VoicePronunciationLab({
       {/* Interactive speaking practice workspace */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Quick item picker sidebar */}
-        <aside className="order-2 lg:order-1 lg:col-span-4 rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] overflow-hidden">
-          <div className="px-4 py-3 bg-[#F2ECE1]/75 dark:bg-[#25221F] border-b border-[#1C1917]/10 dark:border-[#F5F2EB]/10 flex items-center justify-between">
+        <aside className="order-2 lg:order-1 lg:col-span-4 rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] overflow-hidden">
+          <div className="px-4 py-3 bg-[#E3EBE5]/75 dark:bg-[#25221F] border-b border-[#1C1917]/10 dark:border-[#F5F2EB]/10 flex items-center justify-between">
             <h3 className="text-sm font-bold text-[#1C1917] dark:text-[#F5F2EB]">
               {activeChapter.titleAr} {practiceType === 'vocab' ? 'Vocabulary' : 'Sentences'}
             </h3>
@@ -524,8 +651,8 @@ export function VoicePronunciationLab({
                   onClick={() => handleSelectIndex(idx)}
                   className={`w-full text-left px-4 py-3 flex items-center justify-between gap-2.5 transition-colors ${
                     isSelected
-                      ? 'bg-[#B91C1C]/10 dark:bg-[#EF4444]/15 border-l-4 border-[#B91C1C] dark:border-[#EF4444]'
-                      : 'hover:bg-[#F9F6F0] dark:hover:bg-[#25221F]'
+                      ? 'bg-[#14532D]/10 dark:bg-[#38B76E]/15 border-l-4 border-[#14532D] dark:border-[#38B76E]'
+                      : 'hover:bg-[#EDF2EE] dark:hover:bg-[#25221F]'
                   }`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
@@ -547,7 +674,7 @@ export function VoicePronunciationLab({
 
         {/* Pronunciation & microphone card */}
         {currentItem && (
-          <div className="order-1 lg:order-2 lg:col-span-8 rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] p-6 sm:p-8 space-y-6">
+          <div className="order-1 lg:order-2 lg:col-span-8 rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] p-6 sm:p-8 space-y-6">
             {/* Top item pagination */}
             <div className="flex items-center justify-between gap-2 pb-4 border-b border-[#1C1917]/10 dark:border-[#F5F2EB]/10">
               <span className="text-xs font-bold text-[#57534E] dark:text-[#A8A29E] tabular-nums">
@@ -596,8 +723,8 @@ export function VoicePronunciationLab({
                   onClick={() => handlePlayTarget(1.0)}
                   className={`inline-flex items-center gap-2 px-4 py-2 min-h-[42px] rounded-lg border text-xs sm:text-sm font-bold transition-colors ${
                     speakingRate === 1.0
-                      ? 'border-[#B91C1C] dark:border-[#EF4444] bg-[#B91C1C] dark:bg-[#EF4444] text-white'
-                      : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#F9F6F0] dark:bg-[#141312] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#B91C1C]/50'
+                      ? 'border-[#14532D] dark:border-[#38B76E] bg-[#14532D] dark:bg-[#166534] text-white'
+                      : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#EDF2EE] dark:bg-[#101813] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#14532D]/50'
                   }`}
                 >
                   <Volume2 className="w-4 h-4 shrink-0" />
@@ -609,8 +736,8 @@ export function VoicePronunciationLab({
                   onClick={() => handlePlayTarget(0.7)}
                   className={`inline-flex items-center gap-2 px-4 py-2 min-h-[42px] rounded-lg border text-xs sm:text-sm font-bold transition-colors ${
                     speakingRate === 0.7
-                      ? 'border-[#D97706] dark:border-[#F59E0B] bg-[#D97706] dark:bg-[#F59E0B] text-white dark:text-[#121110]'
-                      : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#F9F6F0] dark:bg-[#141312] text-[#57534E] dark:text-[#A8A29E] hover:border-[#D97706]/50'
+                      ? 'border-[#D97706] dark:border-[#F59E0B] bg-[#D97706] dark:bg-[#F59E0B] text-white dark:text-[#0B110D]'
+                      : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#EDF2EE] dark:bg-[#101813] text-[#57534E] dark:text-[#A8A29E] hover:border-[#D97706]/50'
                   }`}
                 >
                   <span>Slow Audio (0.7x)</span>
@@ -624,20 +751,29 @@ export function VoicePronunciationLab({
                 {isListening && (
                   <span
                     aria-hidden="true"
-                    className="absolute -inset-2 rounded-full bg-[#B91C1C]/25 dark:bg-[#EF4444]/30 animate-ping"
+                    className="absolute -inset-2 rounded-full bg-[#14532D]/25 dark:bg-[#38B76E]/30 animate-ping"
                   />
                 )}
                 <button
                   type="button"
-                  disabled={!speechApiSupported}
                   onClick={handleToggleMic}
-                  className={`relative z-10 inline-flex items-center justify-center gap-2.5 px-7 py-4 min-h-[56px] rounded-full text-sm sm:text-base font-bold transition-all shadow-sm disabled:opacity-45 disabled:cursor-not-allowed ${
-                    isListening
-                      ? 'bg-[#B91C1C] dark:bg-[#EF4444] text-white scale-105'
-                      : 'bg-[#1C1917] hover:bg-[#B91C1C] dark:bg-[#F5F2EB] dark:hover:bg-[#EF4444] text-white dark:text-[#121110] dark:hover:text-white'
+                  aria-live="polite"
+                  className={`relative z-10 inline-flex items-center justify-center gap-2.5 px-7 py-4 min-h-[56px] rounded-full text-sm sm:text-base font-bold transition-all shadow-sm ${
+                    !speechApiSupported
+                      ? 'bg-[#57534E]/80 dark:bg-[#44403C] text-white cursor-not-allowed opacity-80'
+                      : isListening
+                        ? 'bg-[#14532D] dark:bg-[#166534] text-white scale-105'
+                        : isStarting
+                          ? 'bg-[#14532D]/85 dark:bg-[#166534]/85 text-white'
+                          : 'bg-[#1C1917] hover:bg-[#14532D] dark:bg-[#F5F2EB] dark:hover:bg-[#166534] text-white dark:text-[#0B110D] dark:hover:text-white'
                   }`}
                 >
-                  {isListening ? (
+                  {isStarting ? (
+                    <>
+                      <Loader2 className="w-5 h-5 shrink-0 animate-spin" />
+                      <span>Connecting Microphone...</span>
+                    </>
+                  ) : isListening ? (
                     <>
                       <MicOff className="w-5 h-5 shrink-0" />
                       <span>Listening... Tap to Stop</span>
@@ -651,18 +787,64 @@ export function VoicePronunciationLab({
                 </button>
               </div>
 
-              {isListening && (
-                <p className="text-xs font-semibold text-[#B91C1C] dark:text-[#EF4444]">
-                  {interimText
-                    ? `Hearing: "${interimText}"`
-                    : 'Speak the word or sentence clearly in Mandarin Chinese (zh-CN)...'}
+              {isStarting && (
+                <p className="text-xs font-semibold text-[#57534E] dark:text-[#A8A29E] text-center">
+                  Requesting microphone access for Mandarin (zh-CN)...
                 </p>
               )}
 
-              {micError && (
-                <p className="text-xs sm:text-sm font-semibold text-[#B91C1C] dark:text-[#EF4444] text-center max-w-md">
-                  {micError}
+              {isListening && (
+                <p className="text-xs sm:text-sm font-semibold text-[#14532D] dark:text-[#38B76E] text-center">
+                  {interimText
+                    ? `Hearing: "${interimText}"`
+                    : 'Speak clearly in Mandarin Chinese (zh-CN)...'}
                 </p>
+              )}
+
+              {!isListening && !isStarting && !micFeedback && micPermission === 'denied' && speechApiSupported && (
+                <p className="text-xs font-medium text-[#B45309] dark:text-[#F59E0B] text-center max-w-md">
+                  Microphone permission is currently blocked in this browser. Allow microphone access
+                  in site settings before speaking.
+                </p>
+              )}
+
+              {micFeedback && (
+                <div
+                  role="alert"
+                  className={`w-full max-w-lg rounded-xl border p-3.5 sm:p-4 flex items-start gap-3 text-left ${
+                    micFeedback.severity === 'error'
+                      ? 'border-[#B91C1C]/35 dark:border-[#EF4444]/40 bg-[#B91C1C]/8 dark:bg-[#EF4444]/12'
+                      : 'border-[#D97706]/40 dark:border-[#F59E0B]/40 bg-[#D97706]/10 dark:bg-[#F59E0B]/12'
+                  }`}
+                >
+                  {micFeedback.severity === 'error' ? (
+                    <AlertCircle className="w-4 h-4 sm:w-5 sm:h-5 text-[#B91C1C] dark:text-[#EF4444] shrink-0 mt-0.5" />
+                  ) : (
+                    <AlertTriangle className="w-4 h-4 sm:w-5 sm:h-5 text-[#B45309] dark:text-[#F59E0B] shrink-0 mt-0.5" />
+                  )}
+                  <div className="flex-1 min-w-0 space-y-1">
+                    <p
+                      className={`text-xs sm:text-sm font-bold ${
+                        micFeedback.severity === 'error'
+                          ? 'text-[#991B1B] dark:text-[#FCA5A5]'
+                          : 'text-[#92400E] dark:text-[#FDE68A]'
+                      }`}
+                    >
+                      {micFeedback.title}
+                    </p>
+                    <p className="text-xs leading-relaxed text-[#44403C] dark:text-[#D6D3D1]">
+                      {micFeedback.detail}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    aria-label="Dismiss microphone notice"
+                    onClick={() => setMicFeedback(null)}
+                    className="p-1 rounded-md text-[#57534E] hover:text-[#1C1917] dark:text-[#A8A29E] dark:hover:text-[#F5F2EB] shrink-0"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
               )}
             </div>
 
@@ -712,7 +894,7 @@ export function VoicePronunciationLab({
 
                 {/* Character comparison: green = matched, red = retry */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div className="rounded-lg bg-white dark:bg-[#1E1C1A] border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 p-3.5 space-y-1.5">
+                  <div className="rounded-lg bg-white dark:bg-[#141E18] border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 p-3.5 space-y-1.5">
                     <p className="text-[11px] font-bold text-[#57534E] dark:text-[#A8A29E]">
                       Target analysis (Green = matched · Red = needs practice):
                     </p>
@@ -734,7 +916,7 @@ export function VoicePronunciationLab({
                     </div>
                   </div>
 
-                  <div className="rounded-lg bg-white dark:bg-[#1E1C1A] border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 p-3.5 space-y-1.5">
+                  <div className="rounded-lg bg-white dark:bg-[#141E18] border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 p-3.5 space-y-1.5">
                     <p className="text-[11px] font-bold text-[#57534E] dark:text-[#A8A29E]">
                       Detected speech:
                     </p>
@@ -751,7 +933,7 @@ export function VoicePronunciationLab({
                   <button
                     type="button"
                     onClick={handleToggleMic}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#1E1C1A] text-xs font-bold text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#B91C1C]/50"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#141E18] text-xs font-bold text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#14532D]/50"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span>Try Again</span>
@@ -761,7 +943,7 @@ export function VoicePronunciationLab({
                     <button
                       type="button"
                       onClick={() => handleSelectIndex(safeIndex + 1)}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#15803D] hover:bg-[#166534] dark:bg-[#22C55E] dark:text-[#121110] text-white text-xs font-bold"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#15803D] hover:bg-[#166534] dark:bg-[#22C55E] dark:text-[#0B110D] text-white text-xs font-bold"
                     >
                       <span>Next Item</span>
                       <ChevronRight className="w-3.5 h-3.5" />

@@ -141,26 +141,26 @@ export function FinalExamsPortalView({
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.2 }}
-      className="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-12 space-y-8"
+      className="mx-auto max-w-6xl px-3 sm:px-5 lg:px-6 py-6 sm:py-8 lg:py-10 space-y-6 sm:space-y-8"
     >
       {/* Top Breadcrumb & Header */}
       <div className="space-y-4">
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#57534E] dark:text-[#A8A29E] hover:text-[#B91C1C] dark:hover:text-[#EF4444] transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#57534E] dark:text-[#A8A29E] hover:text-[#14532D] dark:hover:text-[#38B76E] transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Home</span>
         </button>
 
-        <div className="neo-frame rounded-xl p-6 sm:p-8 bg-white dark:bg-[#1E1C1A] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div className="neo-frame rounded-xl p-6 sm:p-8 bg-white dark:bg-[#141E18] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="flex items-start gap-4">
-            <span className="cinnabar-seal font-hanzi w-14 h-14 rounded-lg flex items-center justify-center text-2xl font-bold bg-[#F9F6F0] dark:bg-[#141312] shrink-0">
+            <span className="cinnabar-seal font-hanzi w-14 h-14 rounded-lg flex items-center justify-center text-2xl font-bold bg-[#EDF2EE] dark:bg-[#101813] shrink-0">
               考
             </span>
             <div className="space-y-1.5">
-              <div className="inline-flex items-center gap-2 text-xs font-bold text-[#B91C1C] dark:text-[#EF4444] uppercase tracking-wider">
+              <div className="inline-flex items-center gap-2 text-xs font-bold text-[#14532D] dark:text-[#38B76E] uppercase tracking-wider">
                 <FileCheck2 className="w-3.5 h-3.5" />
                 <span>
                   {COURSE_CONFIG.levelTitle} · {COURSE_CONFIG.labels.finalAssessmentCenter}
@@ -178,7 +178,7 @@ export function FinalExamsPortalView({
           </div>
 
           <div className="grid grid-cols-3 gap-2.5 shrink-0 text-center">
-            <div className="rounded-lg border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-[#F9F6F0] dark:bg-[#141312] px-3.5 py-2.5">
+            <div className="rounded-lg border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-[#EDF2EE] dark:bg-[#101813] px-3.5 py-2.5">
               <p className="text-lg font-extrabold text-[#1C1917] dark:text-[#F5F2EB] tabular-nums">
                 {scopeStats.estimatedTotalQuestions}
               </p>
@@ -186,15 +186,15 @@ export function FinalExamsPortalView({
                 Questions
               </p>
             </div>
-            <div className="rounded-lg border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-[#F9F6F0] dark:bg-[#141312] px-3.5 py-2.5">
-              <p className="text-lg font-extrabold text-[#B91C1C] dark:text-[#EF4444] tabular-nums">
+            <div className="rounded-lg border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-[#EDF2EE] dark:bg-[#101813] px-3.5 py-2.5">
+              <p className="text-lg font-extrabold text-[#14532D] dark:text-[#38B76E] tabular-nums">
                 5
               </p>
               <p className="text-[11px] font-semibold text-[#57534E] dark:text-[#A8A29E]">
                 Parts
               </p>
             </div>
-            <div className="rounded-lg border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-[#F9F6F0] dark:bg-[#141312] px-3.5 py-2.5">
+            <div className="rounded-lg border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-[#EDF2EE] dark:bg-[#101813] px-3.5 py-2.5">
               <p className="text-lg font-extrabold text-[#D97706] dark:text-[#F59E0B] tabular-nums">
                 {FINAL_EXAM_DURATION_MINUTES}m
               </p>
@@ -207,11 +207,11 @@ export function FinalExamsPortalView({
       </div>
 
       {/* Step 1: Custom Chapter Scope Filter */}
-      <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] p-6 sm:p-7 space-y-5">
+      <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] p-6 sm:p-7 space-y-5">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#1C1917]/10 dark:border-[#F5F2EB]/10">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <Filter className="w-4 h-4 text-[#B91C1C] dark:text-[#EF4444]" />
+              <Filter className="w-4 h-4 text-[#14532D] dark:text-[#38B76E]" />
               <h2 className="text-base sm:text-lg font-bold text-[#1C1917] dark:text-[#F5F2EB]">
                 Step 1 · Select Chapter Scope
               </h2>
@@ -238,8 +238,8 @@ export function FinalExamsPortalView({
             onClick={() => setSelectedChapterIds([...unlockedChapterIds])}
             className={`px-3.5 py-2 min-h-[38px] rounded-lg border text-xs font-bold transition-colors ${
               selectedChapterIds.length === unlockedChapterIds.length && unlockedChapterIds.length > 0
-                ? 'border-[#B91C1C] dark:border-[#EF4444] bg-[#B91C1C] dark:bg-[#EF4444] text-white'
-                : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#F9F6F0] dark:bg-[#141312] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#B91C1C]/45'
+                ? 'border-[#14532D] dark:border-[#38B76E] bg-[#14532D] dark:bg-[#166534] text-white'
+                : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#EDF2EE] dark:bg-[#101813] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#14532D]/45'
             }`}
           >
             All Chapters ({unlockedChapterIds.length})
@@ -248,7 +248,7 @@ export function FinalExamsPortalView({
           <button
             type="button"
             onClick={() => applyRangePreset(1, 5)}
-            className="px-3.5 py-2 min-h-[38px] rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#F9F6F0] dark:bg-[#141312] hover:border-[#B91C1C]/45 text-xs font-bold text-[#1C1917] dark:text-[#F5F2EB] transition-colors"
+            className="px-3.5 py-2 min-h-[38px] rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#EDF2EE] dark:bg-[#101813] hover:border-[#14532D]/45 text-xs font-bold text-[#1C1917] dark:text-[#F5F2EB] transition-colors"
           >
             Chapters 1–5
           </button>
@@ -256,7 +256,7 @@ export function FinalExamsPortalView({
           <button
             type="button"
             onClick={() => applyRangePreset(6, 10)}
-            className="px-3.5 py-2 min-h-[38px] rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#F9F6F0] dark:bg-[#141312] hover:border-[#B91C1C]/45 text-xs font-bold text-[#1C1917] dark:text-[#F5F2EB] transition-colors"
+            className="px-3.5 py-2 min-h-[38px] rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#EDF2EE] dark:bg-[#101813] hover:border-[#14532D]/45 text-xs font-bold text-[#1C1917] dark:text-[#F5F2EB] transition-colors"
           >
             Chapters 6–10
           </button>
@@ -264,7 +264,7 @@ export function FinalExamsPortalView({
           <button
             type="button"
             onClick={() => applyRangePreset(11, 15)}
-            className="px-3.5 py-2 min-h-[38px] rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#F9F6F0] dark:bg-[#141312] hover:border-[#B91C1C]/45 text-xs font-bold text-[#1C1917] dark:text-[#F5F2EB] transition-colors"
+            className="px-3.5 py-2 min-h-[38px] rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#EDF2EE] dark:bg-[#101813] hover:border-[#14532D]/45 text-xs font-bold text-[#1C1917] dark:text-[#F5F2EB] transition-colors"
           >
             Chapters 11–15
           </button>
@@ -280,7 +280,7 @@ export function FinalExamsPortalView({
           <button
             type="button"
             onClick={() => setSelectedChapterIds([])}
-            className="px-3 py-2 min-h-[38px] rounded-lg border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 text-xs font-semibold text-[#57534E] dark:text-[#A8A29E] hover:text-[#B91C1C] dark:hover:text-[#EF4444] transition-colors"
+            className="px-3 py-2 min-h-[38px] rounded-lg border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 text-xs font-semibold text-[#57534E] dark:text-[#A8A29E] hover:text-[#14532D] dark:hover:text-[#38B76E] transition-colors"
           >
             Clear
           </button>
@@ -299,10 +299,10 @@ export function FinalExamsPortalView({
                 onClick={() => toggleChapter(ch)}
                 className={`text-left rounded-lg border p-3 transition-all flex items-start gap-2.5 ${
                   !unlocked
-                    ? 'border-[#D97706]/25 bg-[#F2ECE1]/55 dark:bg-[#181614] opacity-75 hover:border-[#D97706]/55'
+                    ? 'border-[#D97706]/25 bg-[#E3EBE5]/55 dark:bg-[#131C17] opacity-75 hover:border-[#D97706]/55'
                     : checked
-                      ? 'border-[#B91C1C] dark:border-[#EF4444] bg-[#B91C1C]/8 dark:bg-[#EF4444]/14 ring-1 ring-[#B91C1C]/25'
-                      : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#F9F6F0]/55 dark:bg-[#141312] hover:border-[#B91C1C]/40'
+                      ? 'border-[#14532D] dark:border-[#38B76E] bg-[#14532D]/8 dark:bg-[#38B76E]/14 ring-1 ring-[#14532D]/25'
+                      : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#EDF2EE]/55 dark:bg-[#101813] hover:border-[#14532D]/40'
                 }`}
               >
                 <span
@@ -310,8 +310,8 @@ export function FinalExamsPortalView({
                     !unlocked
                       ? 'border-[#D97706]/40 bg-[#D97706]/10 text-[#B45309] dark:text-[#F59E0B]'
                       : checked
-                        ? 'border-[#B91C1C] dark:border-[#EF4444] bg-[#B91C1C] dark:bg-[#EF4444] text-white'
-                        : 'border-[#1C1917]/25 dark:border-[#F5F2EB]/25 bg-white dark:bg-[#1E1C1A]'
+                        ? 'border-[#14532D] dark:border-[#38B76E] bg-[#14532D] dark:bg-[#166534] text-white'
+                        : 'border-[#1C1917]/25 dark:border-[#F5F2EB]/25 bg-white dark:bg-[#141E18]'
                   }`}
                 >
                   {!unlocked ? (
@@ -383,8 +383,8 @@ export function FinalExamsPortalView({
                 key={model.id}
                 className={`rounded-xl border p-6 flex flex-col justify-between gap-5 transition-all ${
                   isRandom
-                    ? 'border-[#D97706]/40 dark:border-[#F59E0B]/40 bg-gradient-to-br from-white via-white to-[#D97706]/6 dark:from-[#1E1C1A] dark:via-[#1E1C1A] dark:to-[#F59E0B]/8'
-                    : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] hover:border-[#B91C1C]/45 dark:hover:border-[#EF4444]/45'
+                    ? 'border-[#D97706]/40 dark:border-[#F59E0B]/40 bg-gradient-to-br from-white via-white to-[#D97706]/6 dark:from-[#141E18] dark:via-[#141E18] dark:to-[#F59E0B]/8'
+                    : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] hover:border-[#14532D]/45 dark:hover:border-[#38B76E]/45'
                 }`}
               >
                 <div className="space-y-3.5">
@@ -394,7 +394,7 @@ export function FinalExamsPortalView({
                         className={`w-10 h-10 rounded-lg border flex items-center justify-center shrink-0 ${
                           isRandom
                             ? 'border-[#D97706]/35 bg-[#D97706]/12 text-[#B45309] dark:text-[#F59E0B]'
-                            : 'border-[#B91C1C]/30 bg-[#B91C1C]/10 text-[#B91C1C] dark:text-[#EF4444]'
+                            : 'border-[#14532D]/30 bg-[#14532D]/10 text-[#14532D] dark:text-[#38B76E]'
                         }`}
                       >
                         {isRandom ? (
@@ -409,7 +409,7 @@ export function FinalExamsPortalView({
                             className={`text-[11px] font-extrabold uppercase tracking-wider ${
                               isRandom
                                 ? 'text-[#B45309] dark:text-[#F59E0B]'
-                                : 'text-[#B91C1C] dark:text-[#EF4444]'
+                                : 'text-[#14532D] dark:text-[#38B76E]'
                             }`}
                           >
                             {model.code}
@@ -435,7 +435,7 @@ export function FinalExamsPortalView({
                               ? 'bg-[#15803D]/12 text-[#15803D] dark:text-[#22C55E]'
                               : stats.bestPercentage >= 70
                                 ? 'bg-[#D97706]/12 text-[#B45309] dark:text-[#F59E0B]'
-                                : 'bg-[#B91C1C]/12 text-[#B91C1C] dark:text-[#EF4444]'
+                                : 'bg-[#14532D]/12 text-[#14532D] dark:text-[#38B76E]'
                           }`}
                         >
                           <Award className="w-3.5 h-3.5" />
@@ -483,8 +483,8 @@ export function FinalExamsPortalView({
                     onClick={() => onStartFinalExam(model.id, selectedChapterIds)}
                     className={`inline-flex items-center gap-2 px-5 py-2.5 min-h-[42px] rounded-lg text-xs sm:text-sm font-bold transition-colors disabled:opacity-45 ${
                       isRandom
-                        ? 'bg-[#D97706] hover:bg-[#B45309] dark:bg-[#F59E0B] dark:hover:bg-[#D97706] text-white dark:text-[#121110]'
-                        : 'bg-[#B91C1C] hover:bg-[#991B1B] dark:bg-[#EF4444] dark:hover:bg-[#DC2626] text-white'
+                        ? 'bg-[#D97706] hover:bg-[#B45309] dark:bg-[#F59E0B] dark:hover:bg-[#D97706] text-white dark:text-[#0B110D]'
+                        : 'bg-[#14532D] hover:bg-[#0D3B20] dark:bg-[#166534] dark:hover:bg-[#14532D] text-white'
                     }`}
                   >
                     {isRandom ? (
@@ -508,7 +508,7 @@ export function FinalExamsPortalView({
 
       {/* Recent Final Exam History */}
       {finalResults.length > 0 && (
-        <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] overflow-hidden">
+        <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] overflow-hidden">
           <div className="px-6 py-4 border-b border-[#1C1917]/10 dark:border-[#F5F2EB]/10 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-[#15803D] dark:text-[#22C55E]" />
@@ -523,7 +523,7 @@ export function FinalExamsPortalView({
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="bg-[#F9F6F0] dark:bg-[#141312] text-[#57534E] dark:text-[#A8A29E] text-xs">
+              <thead className="bg-[#EDF2EE] dark:bg-[#101813] text-[#57534E] dark:text-[#A8A29E] text-xs">
                 <tr>
                   <th className="px-5 py-3 font-bold">Model</th>
                   <th className="px-4 py-3 font-bold">Chapter Scope</th>
@@ -545,7 +545,7 @@ export function FinalExamsPortalView({
                     .map((p) => `P${p.romanNumeral}:${p.correct}/${p.total}`)
                     .join(' · ');
                   return (
-                    <tr key={res.id} className="hover:bg-[#F9F6F0]/60 dark:hover:bg-[#25221F]/50">
+                    <tr key={res.id} className="hover:bg-[#EDF2EE]/60 dark:hover:bg-[#25221F]/50">
                       <td className="px-5 py-3 font-bold text-[#1C1917] dark:text-[#F5F2EB] whitespace-nowrap">
                         {res.modelLabel}
                       </td>

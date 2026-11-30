@@ -119,7 +119,7 @@ function MainShell() {
   };
 
   return (
-    <div className="min-h-screen paper-lattice bg-[#F9F6F0] dark:bg-[#121110] text-[#1C1917] dark:text-[#F5F2EB] flex flex-col">
+    <div className="min-h-screen overflow-x-clip paper-lattice bg-[#EDF2EE] dark:bg-[#0B110D] text-[#1C1917] dark:text-[#F5F2EB] flex flex-col">
       <Navbar
         currentView={view}
         onNavigate={handleNavigate}
@@ -207,8 +207,8 @@ function MainShell() {
         )}
       </main>
 
-      <footer className="border-t border-[#1C1917]/10 dark:border-[#F5F2EB]/10 py-6 mt-12">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#57534E] dark:text-[#A8A29E]">
+      <footer className="border-t border-[#1C1917]/10 dark:border-[#F5F2EB]/10 py-5 sm:py-6 mt-8 sm:mt-12">
+        <div className="mx-auto max-w-6xl px-3 sm:px-5 lg:px-6 flex flex-col sm:flex-row items-center justify-between gap-1.5 sm:gap-2 text-center sm:text-left text-xs text-[#57534E] dark:text-[#A8A29E]">
           <span>{COURSE_CONFIG.displayTitle}</span>
           <span>
             Interactive Training Platform · {COURSE_CONFIG.totalChapters} Chapters ·{' '}

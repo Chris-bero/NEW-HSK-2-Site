@@ -16,6 +16,7 @@ import {
   VocabItem,
 } from '../types';
 import { buildFourPinyinOptions, EXTRA_PINYIN_LOOKUP } from './chapterExamGenerator';
+import { resolveSmartBlankDistractors } from './hsk2Distractors';
 import {
   buildCloseTranslationDistractors,
   CHINESE_SWAP_RULES,
@@ -394,14 +395,11 @@ function buildFinalPartTwo(
     const qNum = 11 + idx;
     const blanked = s.hanzi.replace(s.targetBlank, ' ____ ');
 
-    const seen = new Set<string>([s.targetBlank]);
-    const explicitDistractors: string[] = [];
-    for (const d of s.blankDistractors ?? []) {
-      if (d && !seen.has(d)) {
-        seen.add(d);
-        explicitDistractors.push(d);
-      }
-    }
+    const { distractors: smartDistractors, grammarTip } = resolveSmartBlankDistractors(
+      s.targetBlank,
+      s.hanzi,
+      s.blankDistractors ?? []
+    );
 
     const options: ChapterExamOption[] = shuffleWithRng(
       [
@@ -411,7 +409,7 @@ function buildFinalPartTwo(
           subLabel: lookupPinyin(s.targetBlank),
           isHanzi: true,
         },
-        ...explicitDistractors.slice(0, 3).map((w, i) => ({
+        ...smartDistractors.slice(0, 3).map((w, i) => ({
           id: `d-${i}`,
           label: w,
           subLabel: lookupPinyin(w),
@@ -441,7 +439,9 @@ function buildFinalPartTwo(
       correctDisplay: s.targetBlank,
       correctPinyinDisplay: s.pinyin,
       meaningDisplay: s.arabic,
-      explanation: `Only "${s.targetBlank}" completes this Chapter ${s.chapterId} sentence accurately: ${s.hanzi} (${s.arabic}).`,
+      explanation: grammarTip
+        ? `${grammarTip} (Chapter ${s.chapterId}: ${s.hanzi})`
+        : `Only "${s.targetBlank}" completes this Chapter ${s.chapterId} sentence accurately: ${s.hanzi} (${s.arabic}).`,
     };
   });
 }

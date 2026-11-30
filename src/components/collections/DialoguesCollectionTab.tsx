@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowUp,
   Check,
+  Columns2,
   Download,
   Eye,
   EyeOff,
@@ -9,6 +10,7 @@ import {
   Maximize2,
   MessageSquareText,
   Printer,
+  Rows3,
   Search,
   Volume2,
   X,
@@ -18,7 +20,10 @@ import { useApp } from '../../context/AppContext';
 import { CHAPTERS_DATA } from '../../data/chaptersData';
 import { ChapterData } from '../../types';
 import { isChapterUnlocked } from '../../utils/accessControl';
-import { downloadDialoguesWordDoc } from '../../utils/exportCollectionsDocs';
+import {
+  DialoguesLayoutMode,
+  downloadDialoguesWordDoc,
+} from '../../utils/exportCollectionsDocs';
 import { speakChinese, stopChineseSpeech } from '../../utils/speech';
 import { BookmarkNoteControls } from '../BookmarkNoteControls';
 import { RubyChinese } from '../RubyChinese';
@@ -34,6 +39,7 @@ export function DialoguesCollectionTab({
 
   const [selectedChapterId, setSelectedChapterId] = useState<'all' | number>('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [layoutMode, setLayoutMode] = useState<DialoguesLayoutMode>('standard');
   const [speakingKey, setSpeakingKey] = useState<string | null>(null);
   const [wordExported, setWordExported] = useState(false);
 
@@ -56,6 +62,11 @@ export function DialoguesCollectionTab({
       stopChineseSpeech();
     };
   }, []);
+
+  const totalCurriculumSentences = useMemo(
+    () => CHAPTERS_DATA.reduce((sum, ch) => sum + ch.sentences.length, 0),
+    []
+  );
 
   const totalUnlockedSentences = useMemo(
     () => unlockedChapters.reduce((sum, ch) => sum + ch.sentences.length, 0),
@@ -129,6 +140,8 @@ export function DialoguesCollectionTab({
       totalSentences: filteredSentenceCount,
       scopeLabelAr: activeScopeLabelAr,
       fileScopeTag,
+      layoutMode,
+      showPinyin,
     });
     setWordExported(true);
     window.setTimeout(() => setWordExported(false), 2600);
@@ -158,14 +171,14 @@ export function DialoguesCollectionTab({
       {/* Top control bar for Dialogues & Sentences */}
       <div
         id="dialogues-top-controls"
-        className="no-print scroll-mt-24 rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] p-5 sm:p-6 space-y-5"
+        className="no-print scroll-mt-24 rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] p-5 sm:p-6 space-y-5"
       >
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-[#1C1917]/10 dark:border-[#F5F2EB]/10">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <MessageSquareText className="w-5 h-5 text-[#15803D] dark:text-[#22C55E]" />
+              <MessageSquareText className="w-5 h-5 text-[#14532D] dark:text-[#38B76E]" />
               <h2 className="text-lg sm:text-xl font-bold text-[#1C1917] dark:text-[#F5F2EB]">
-                Dialogues &amp; Applied Sentences Bank (278 Sentences)
+                Dialogues &amp; Applied Sentences Bank ({totalCurriculumSentences} Sentences)
               </h2>
             </div>
             <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A8A29E]">
@@ -177,14 +190,18 @@ export function DialoguesCollectionTab({
           <div className="flex flex-wrap items-center gap-2.5">
             <div className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-lg border border-[#D97706]/35 dark:border-[#F59E0B]/35 bg-[#D97706]/8 dark:bg-[#F59E0B]/12 text-[#92400E] dark:text-[#F59E0B] text-xs font-bold whitespace-nowrap shrink-0">
               <Maximize2 className="w-3.5 h-3.5 shrink-0" />
-              <span>Print Format: A4 Portrait (Dialogues)</span>
+              <span>
+                {layoutMode === 'compact-2col'
+                  ? 'Print: A4 Portrait (2 / Line Compact)'
+                  : 'Print: A4 Portrait (1 / Line)'}
+              </span>
             </div>
 
             <button
               type="button"
               disabled={filteredSentenceCount === 0}
               onClick={handleExportWord}
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg bg-[#B91C1C] hover:bg-[#991B1B] dark:bg-[#EF4444] dark:hover:bg-[#DC2626] text-white text-xs sm:text-sm font-bold transition-colors disabled:opacity-45 whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg bg-[#14532D] hover:bg-[#0D3B20] dark:bg-[#166534] dark:hover:bg-[#14532D] text-white text-xs sm:text-sm font-bold transition-colors disabled:opacity-45 whitespace-nowrap shrink-0"
             >
               {wordExported ? (
                 <>
@@ -203,7 +220,7 @@ export function DialoguesCollectionTab({
               type="button"
               disabled={filteredSentenceCount === 0}
               onClick={handlePrintPdf}
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg border border-[#1C1917]/20 dark:border-[#F5F2EB]/20 bg-[#F9F6F0] dark:bg-[#121110] hover:border-[#B91C1C]/55 dark:hover:border-[#EF4444]/55 text-[#1C1917] dark:text-[#F5F2EB] text-xs sm:text-sm font-bold transition-colors disabled:opacity-45 whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg border border-[#1C1917]/20 dark:border-[#F5F2EB]/20 bg-[#EDF2EE] dark:bg-[#0B110D] hover:border-[#14532D]/55 dark:hover:border-[#38B76E]/55 text-[#1C1917] dark:text-[#F5F2EB] text-xs sm:text-sm font-bold transition-colors disabled:opacity-45 whitespace-nowrap shrink-0"
             >
               <Printer className="w-4 h-4 text-[#D97706] dark:text-[#F59E0B] shrink-0" />
               <span>Print / Save PDF (B&amp;W)</span>
@@ -219,6 +236,40 @@ export function DialoguesCollectionTab({
             </p>
 
             <div className="flex flex-wrap items-center gap-2.5">
+              {/* Layout density switcher: 1 sentence/line vs 2 sentences/line compact */}
+              <div
+                role="group"
+                aria-label="Sentence layout density"
+                className="inline-flex items-center rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#EDF2EE] dark:bg-[#0B110D] p-0.5"
+              >
+                <button
+                  type="button"
+                  onClick={() => setLayoutMode('standard')}
+                  aria-pressed={layoutMode === 'standard'}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[34px] rounded-md text-xs font-bold transition-colors whitespace-nowrap ${
+                    layoutMode === 'standard'
+                      ? 'bg-[#14532D] dark:bg-[#166534] text-white shadow-xs'
+                      : 'text-[#57534E] dark:text-[#A8A29E] hover:text-[#1C1917] dark:hover:text-[#F5F2EB]'
+                  }`}
+                >
+                  <Rows3 className="w-3.5 h-3.5 shrink-0" />
+                  <span>1 / Line</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLayoutMode('compact-2col')}
+                  aria-pressed={layoutMode === 'compact-2col'}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[34px] rounded-md text-xs font-bold transition-colors whitespace-nowrap ${
+                    layoutMode === 'compact-2col'
+                      ? 'bg-[#14532D] dark:bg-[#166534] text-white shadow-xs'
+                      : 'text-[#57534E] dark:text-[#A8A29E] hover:text-[#1C1917] dark:hover:text-[#F5F2EB]'
+                  }`}
+                >
+                  <Columns2 className="w-3.5 h-3.5 shrink-0" />
+                  <span>2 / Line</span>
+                </button>
+              </div>
+
               <button
                 type="button"
                 onClick={togglePinyin}
@@ -226,7 +277,7 @@ export function DialoguesCollectionTab({
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[38px] rounded-lg border text-xs font-bold transition-colors whitespace-nowrap ${
                   showPinyin
                     ? 'border-[#D97706]/40 dark:border-[#F59E0B]/40 bg-[#D97706]/10 dark:bg-[#F59E0B]/15 text-[#92400E] dark:text-[#F59E0B]'
-                    : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#F9F6F0] dark:bg-[#121110] text-[#57534E] dark:text-[#A8A29E]'
+                    : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#EDF2EE] dark:bg-[#0B110D] text-[#57534E] dark:text-[#A8A29E]'
                 }`}
               >
                 {showPinyin ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
@@ -240,14 +291,14 @@ export function DialoguesCollectionTab({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search Hanzi, Pinyin, or meaning..."
-                  className="w-full pl-9 pr-8 py-1.5 min-h-[38px] rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#F9F6F0] dark:bg-[#121110] text-xs text-[#1C1917] dark:text-[#F5F2EB] placeholder:text-[#57534E]/75 dark:placeholder:text-[#A8A29E]/75 focus:outline-none focus:border-[#B91C1C] dark:focus:border-[#EF4444]"
+                  className="w-full pl-9 pr-8 py-1.5 min-h-[38px] rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#EDF2EE] dark:bg-[#0B110D] text-xs text-[#1C1917] dark:text-[#F5F2EB] placeholder:text-[#57534E]/75 dark:placeholder:text-[#A8A29E]/75 focus:outline-none focus:border-[#14532D] dark:focus:border-[#38B76E]"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     aria-label="Clear search"
                     onClick={() => setSearchQuery('')}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 text-[#57534E] hover:text-[#B91C1C]"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 text-[#57534E] hover:text-[#14532D]"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -262,8 +313,8 @@ export function DialoguesCollectionTab({
               onClick={() => setSelectedChapterId('all')}
               className={`px-3.5 py-2 min-h-[38px] rounded-lg border text-xs font-bold transition-colors whitespace-nowrap tabular-nums ${
                 selectedChapterId === 'all'
-                  ? 'border-[#B91C1C] dark:border-[#EF4444] bg-[#B91C1C] dark:bg-[#EF4444] text-white'
-                  : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#F9F6F0] dark:bg-[#121110] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#B91C1C]/45'
+                  ? 'border-[#14532D] dark:border-[#38B76E] bg-[#14532D] dark:bg-[#166534] text-white'
+                  : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#EDF2EE] dark:bg-[#0B110D] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#14532D]/45'
               }`}
             >
               All Unlocked Chapters ({totalUnlockedSentences} sentences)
@@ -280,10 +331,10 @@ export function DialoguesCollectionTab({
                   onClick={() => handleSelectChapter(ch)}
                   className={`inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] rounded-lg border text-xs font-bold transition-colors whitespace-nowrap tabular-nums ${
                     !unlocked
-                      ? 'border-[#D97706]/25 dark:border-[#F59E0B]/25 bg-[#F2ECE1]/60 dark:bg-[#181614] text-[#57534E] dark:text-[#A8A29E] hover:border-[#D97706]/55'
+                      ? 'border-[#D97706]/25 dark:border-[#F59E0B]/25 bg-[#E3EBE5]/60 dark:bg-[#131C17] text-[#57534E] dark:text-[#A8A29E] hover:border-[#D97706]/55'
                       : isActive
-                        ? 'border-[#B91C1C] dark:border-[#EF4444] bg-[#B91C1C] dark:bg-[#EF4444] text-white'
-                        : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#B91C1C]/45'
+                        ? 'border-[#14532D] dark:border-[#38B76E] bg-[#14532D] dark:bg-[#166534] text-white'
+                        : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#14532D]/45'
                   }`}
                 >
                   {!unlocked && (
@@ -311,7 +362,7 @@ export function DialoguesCollectionTab({
       {/* On-screen grouped sentences */}
       <div className="no-print space-y-6">
         {filteredChapters.length === 0 ? (
-          <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] py-12 text-center space-y-2">
+          <div className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] py-12 text-center space-y-2">
             <p className="text-base font-bold text-[#1C1917] dark:text-[#F5F2EB]">
               No matching sentences found
             </p>
@@ -323,9 +374,9 @@ export function DialoguesCollectionTab({
           filteredChapters.map((ch) => (
             <section
               key={ch.id}
-              className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] overflow-hidden shadow-xs"
+              className="rounded-xl border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] overflow-hidden shadow-xs"
             >
-              <div className="px-4 sm:px-5 py-3.5 bg-[#F2ECE1]/75 dark:bg-[#25221F] border-b border-[#1C1917]/12 dark:border-[#F5F2EB]/12 flex flex-wrap items-center justify-between gap-3">
+              <div className="px-4 sm:px-5 py-3.5 bg-[#E3EBE5]/75 dark:bg-[#25221F] border-b border-[#1C1917]/12 dark:border-[#F5F2EB]/12 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-2.5">
                   <span className="inline-flex items-center px-2.5 py-1 rounded-md border border-[#15803D]/30 dark:border-[#22C55E]/35 bg-[#15803D]/8 dark:bg-[#22C55E]/15 text-[#15803D] dark:text-[#22C55E] text-xs font-bold font-hanzi">
                     第{ch.id}课
@@ -345,7 +396,7 @@ export function DialoguesCollectionTab({
                   <button
                     type="button"
                     onClick={scrollToTopControls}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#1E1C1A] hover:border-[#B91C1C]/50 text-[11px] font-bold text-[#57534E] dark:text-[#A8A29E] hover:text-[#B91C1C] dark:hover:text-[#EF4444] transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#141E18] hover:border-[#14532D]/50 text-[11px] font-bold text-[#57534E] dark:text-[#A8A29E] hover:text-[#14532D] dark:hover:text-[#38B76E] transition-colors whitespace-nowrap"
                   >
                     <span>Back to Top</span>
                     <ArrowUp className="w-3 h-3 shrink-0" />
@@ -353,7 +404,13 @@ export function DialoguesCollectionTab({
                 </div>
               </div>
 
-              <div className="divide-y divide-[#1C1917]/10 dark:divide-[#F5F2EB]/10">
+              <div
+                className={
+                  layoutMode === 'compact-2col'
+                    ? 'grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:gap-px bg-[#1C1917]/10 dark:bg-[#F5F2EB]/10'
+                    : 'divide-y divide-[#1C1917]/10 dark:divide-[#F5F2EB]/10'
+                }
+              >
                 {ch.sentences.map((s, idx) => {
                   const activeNormal = speakingKey === `${s.id}-1`;
                   const activeSlow = speakingKey === `${s.id}-0.7`;
@@ -361,18 +418,28 @@ export function DialoguesCollectionTab({
                     <div
                       key={s.id}
                       onClick={() => handlePlaySentence(s.id, s.hanzi, 1.0)}
-                      className={`px-4 sm:px-5 py-3.5 cursor-pointer transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
+                      className={`cursor-pointer transition-colors flex ${
+                        layoutMode === 'compact-2col'
+                          ? 'flex-col justify-between gap-2.5 px-3.5 py-3 bg-white dark:bg-[#141E18]'
+                          : 'flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 sm:px-5 py-3.5'
+                      } ${
                         activeNormal || activeSlow
-                          ? 'bg-[#B91C1C]/8 dark:bg-[#EF4444]/14'
-                          : 'hover:bg-[#F9F6F0]/75 dark:hover:bg-[#25221F]/65'
+                          ? '!bg-[#14532D]/8 dark:!bg-[#38B76E]/14'
+                          : 'hover:bg-[#EDF2EE]/75 dark:hover:bg-[#25221F]/65'
                       }`}
                     >
-                      <div className="flex items-start gap-3 min-w-0">
-                        <span className="w-7 h-7 mt-0.5 rounded-md bg-[#F2ECE1] dark:bg-[#292623] text-[#57534E] dark:text-[#A8A29E] text-xs font-bold tabular-nums flex items-center justify-center shrink-0">
+                      <div className="flex items-start gap-2.5 sm:gap-3 min-w-0">
+                        <span className="w-6 h-6 sm:w-7 sm:h-7 mt-0.5 rounded-md bg-[#E3EBE5] dark:bg-[#1C2921] text-[#57534E] dark:text-[#A8A29E] text-xs font-bold tabular-nums flex items-center justify-center shrink-0">
                           {idx + 1}
                         </span>
-                        <div className="space-y-1.5 min-w-0">
-                          <div className="text-base sm:text-lg font-bold text-[#1C1917] dark:text-[#F5F2EB]">
+                        <div className="space-y-1 min-w-0">
+                          <div
+                            className={`font-bold text-[#1C1917] dark:text-[#F5F2EB] ${
+                              layoutMode === 'compact-2col'
+                                ? 'text-sm sm:text-base'
+                                : 'text-base sm:text-lg'
+                            }`}
+                          >
                             <RubyChinese
                               hanzi={s.hanzi}
                               pinyin={s.pinyin}
@@ -386,7 +453,11 @@ export function DialoguesCollectionTab({
                       </div>
 
                       <div
-                        className="flex items-center gap-1.5 shrink-0 self-end sm:self-center"
+                        className={`flex items-center gap-1.5 shrink-0 ${
+                          layoutMode === 'compact-2col'
+                            ? 'self-end'
+                            : 'self-end sm:self-center'
+                        }`}
                         onClick={(e) => e.stopPropagation()}
                       >
                         <button
@@ -395,8 +466,8 @@ export function DialoguesCollectionTab({
                           title="Listen at normal speed"
                           className={`inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[34px] rounded-md border text-xs font-bold tabular-nums transition-colors ${
                             activeNormal
-                              ? 'border-[#B91C1C] dark:border-[#EF4444] bg-[#B91C1C] dark:bg-[#EF4444] text-white'
-                              : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#F9F6F0] dark:bg-[#141312] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#B91C1C]/50'
+                              ? 'border-[#14532D] dark:border-[#38B76E] bg-[#14532D] dark:bg-[#166534] text-white'
+                              : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#EDF2EE] dark:bg-[#101813] text-[#1C1917] dark:text-[#F5F2EB] hover:border-[#14532D]/50'
                           }`}
                         >
                           <Volume2 className="w-3.5 h-3.5 shrink-0" />
@@ -409,8 +480,8 @@ export function DialoguesCollectionTab({
                           title="Listen at slow speed"
                           className={`inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[34px] rounded-md border text-xs font-bold tabular-nums transition-colors ${
                             activeSlow
-                              ? 'border-[#D97706] dark:border-[#F59E0B] bg-[#D97706] dark:bg-[#F59E0B] text-white dark:text-[#121110]'
-                              : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#F9F6F0] dark:bg-[#141312] text-[#57534E] dark:text-[#A8A29E] hover:border-[#D97706]/50'
+                              ? 'border-[#D97706] dark:border-[#F59E0B] bg-[#D97706] dark:bg-[#F59E0B] text-white dark:text-[#0B110D]'
+                              : 'border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#EDF2EE] dark:bg-[#101813] text-[#57534E] dark:text-[#A8A29E] hover:border-[#D97706]/50'
                           }`}
                         >
                           <span>0.7x</span>
@@ -444,44 +515,111 @@ export function DialoguesCollectionTab({
             </h2>
             <p>
               {activeScopeLabelAr} · Total Sentences: {filteredSentenceCount}
+              {layoutMode === 'compact-2col' ? ' · Compact 2 Sentences / Line' : ''}
             </p>
           </div>
 
-          {filteredChapters.map((ch) => (
-            <div key={`pdlg-${ch.id}`} className="vocab-cat-print-section">
-              <div className="vocab-cat-print-section-head">
-                <span className="font-hanzi" dir="ltr">
-                  第{ch.id}课
-                </span>{' '}
-                — Chapter {ch.id}: {ch.subtitleAr} ({ch.sentences.length} sentences)
-              </div>
-              <table className="vocab-cat-print-table">
-                <thead>
-                  <tr>
-                    <th style={{ width: '6%' }}>#</th>
-                    <th style={{ width: '52%' }}>Chinese Sentence &amp; Pinyin</th>
-                    <th style={{ width: '42%' }}>Meaning / Translation</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {ch.sentences.map((s, idx) => (
-                    <tr key={`ps-${s.id}`}>
-                      <td className="cat-p-num tabular-nums">{idx + 1}</td>
-                      <td dir="ltr" style={{ textAlign: 'left' }}>
-                        <div className="font-hanzi" style={{ fontWeight: 700, fontSize: '10.5pt' }}>
-                          {s.hanzi}
-                        </div>
-                        <div className="font-pinyin" style={{ fontSize: '8.5pt', color: '#222' }}>
-                          {s.pinyin}
-                        </div>
-                      </td>
-                      <td className="cat-p-arabic">{s.arabic}</td>
+          {filteredChapters.map((ch) => {
+            if (layoutMode === 'compact-2col') {
+              const pairs: Array<[(typeof ch.sentences)[number], (typeof ch.sentences)[number] | null, number]> = [];
+              for (let i = 0; i < ch.sentences.length; i += 2) {
+                pairs.push([ch.sentences[i], ch.sentences[i + 1] ?? null, i + 1]);
+              }
+
+              return (
+                <div key={`pdlg-${ch.id}`} className="vocab-cat-print-section">
+                  <div className="vocab-cat-print-section-head">
+                    <span className="font-hanzi" dir="ltr">
+                      第{ch.id}课
+                    </span>{' '}
+                    — Chapter {ch.id}: {ch.subtitleAr} ({ch.sentences.length} sentences)
+                  </div>
+                  <table className="vocab-cat-print-table dlg-compact-print-table">
+                    <thead>
+                      <tr>
+                        <th style={{ width: '5%' }}>#</th>
+                        <th style={{ width: '45%' }}>
+                          Chinese Sentence{showPinyin ? ', Pinyin' : ''} &amp; Meaning
+                        </th>
+                        <th style={{ width: '5%' }}>#</th>
+                        <th style={{ width: '45%' }}>
+                          Chinese Sentence{showPinyin ? ', Pinyin' : ''} &amp; Meaning
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {pairs.map(([left, right, leftNum]) => (
+                        <tr key={`ps-pair-${left.id}`}>
+                          <td className="cat-p-num tabular-nums">{leftNum}</td>
+                          <td className="dlg-compact-cell" dir="ltr">
+                            <div className="font-hanzi dlg-compact-hanzi">{left.hanzi}</div>
+                            {showPinyin && (
+                              <div className="font-pinyin dlg-compact-pinyin">{left.pinyin}</div>
+                            )}
+                            <div className="dlg-compact-meaning">{left.arabic}</div>
+                          </td>
+                          <td className="cat-p-num tabular-nums">{right ? leftNum + 1 : ''}</td>
+                          <td className="dlg-compact-cell" dir="ltr">
+                            {right ? (
+                              <>
+                                <div className="font-hanzi dlg-compact-hanzi">{right.hanzi}</div>
+                                {showPinyin && (
+                                  <div className="font-pinyin dlg-compact-pinyin">
+                                    {right.pinyin}
+                                  </div>
+                                )}
+                                <div className="dlg-compact-meaning">{right.arabic}</div>
+                              </>
+                            ) : null}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              );
+            }
+
+            return (
+              <div key={`pdlg-${ch.id}`} className="vocab-cat-print-section">
+                <div className="vocab-cat-print-section-head">
+                  <span className="font-hanzi" dir="ltr">
+                    第{ch.id}课
+                  </span>{' '}
+                  — Chapter {ch.id}: {ch.subtitleAr} ({ch.sentences.length} sentences)
+                </div>
+                <table className="vocab-cat-print-table">
+                  <thead>
+                    <tr>
+                      <th style={{ width: '6%' }}>#</th>
+                      <th style={{ width: '52%' }}>
+                        Chinese Sentence{showPinyin ? ' & Pinyin' : ''}
+                      </th>
+                      <th style={{ width: '42%' }}>Meaning / Translation</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          ))}
+                  </thead>
+                  <tbody>
+                    {ch.sentences.map((s, idx) => (
+                      <tr key={`ps-${s.id}`}>
+                        <td className="cat-p-num tabular-nums">{idx + 1}</td>
+                        <td dir="ltr" style={{ textAlign: 'left' }}>
+                          <div className="font-hanzi" style={{ fontWeight: 700, fontSize: '10.5pt' }}>
+                            {s.hanzi}
+                          </div>
+                          {showPinyin && (
+                            <div className="font-pinyin" style={{ fontSize: '8.5pt', color: '#111' }}>
+                              {s.pinyin}
+                            </div>
+                          )}
+                        </td>
+                        <td className="cat-p-arabic">{s.arabic}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            );
+          })}
 
           <div className="vocab-cat-print-footer">
             {COURSE_CONFIG.displayTitle} · Prepared by {COURSE_CONFIG.instructorName} · Dialogues

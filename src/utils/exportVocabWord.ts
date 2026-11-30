@@ -53,7 +53,7 @@ function chunkEntries<T>(items: T[], size: number): T[][] {
 
 /**
  * Generates and downloads a Microsoft Word (.doc) file in A3 Landscape (420mm × 297mm)
- * designed to fit all HSK 3.0 Level 1 vocabulary on a single clean B&W master sheet:
+ * designed to fit all HSK 2 3.0 vocabulary on a single clean B&W master sheet:
  * - Mode A (hanzi-only): 10 dual columns [shaded # | 12pt Hanzi] (~33 rows)
  * - Mode B (full-review): 6 compact columns [# | Hanzi | Pinyin | Meaning] (~55 rows)
  */

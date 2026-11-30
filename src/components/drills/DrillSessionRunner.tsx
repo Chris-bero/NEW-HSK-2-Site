@@ -385,7 +385,7 @@ export function DrillSessionRunner({ source, onExit }: DrillSessionRunnerProps) 
         <button
           type="button"
           onClick={handleExitClick}
-          className="px-6 py-3 rounded-lg bg-[#B91C1C] dark:bg-[#EF4444] text-white text-sm font-bold"
+          className="px-6 py-3 rounded-lg bg-[#14532D] dark:bg-[#166534] text-white text-sm font-bold"
         >
           Go Back
         </button>
@@ -406,12 +406,12 @@ export function DrillSessionRunner({ source, onExit }: DrillSessionRunnerProps) 
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.2 }}
-        className="mx-auto max-w-4xl px-4 sm:px-6 py-10 space-y-8"
+        className="mx-auto max-w-3xl lg:max-w-4xl px-3 sm:px-5 lg:px-6 py-6 sm:py-8 lg:py-10 space-y-6"
       >
         {/* Overall score summary card */}
-        <div className="neo-frame rounded-xl p-8 text-center space-y-6 bg-white dark:bg-[#1E1C1A]">
-          <div className="mx-auto cinnabar-seal w-16 h-16 rounded-lg flex items-center justify-center bg-[#B91C1C]/5 dark:bg-[#EF4444]/10">
-            <Award className="w-8 h-8 text-[#B91C1C] dark:text-[#EF4444]" />
+        <div className="neo-frame rounded-xl p-5 sm:p-8 text-center space-y-5 sm:space-y-6 bg-white dark:bg-[#141E18]">
+          <div className="mx-auto cinnabar-seal w-16 h-16 rounded-lg flex items-center justify-center bg-[#14532D]/5 dark:bg-[#38B76E]/10">
+            <Award className="w-8 h-8 text-[#14532D] dark:text-[#38B76E]" />
           </div>
 
           <div className="space-y-1.5">
@@ -420,7 +420,7 @@ export function DrillSessionRunner({ source, onExit }: DrillSessionRunnerProps) 
             </p>
             <h1 className="text-3xl font-bold text-[#1C1917] dark:text-[#F5F2EB]">
               Session Complete —{' '}
-              <span className="tabular-nums text-[#B91C1C] dark:text-[#EF4444]">
+              <span className="tabular-nums text-[#14532D] dark:text-[#38B76E]">
                 {scorePercent}%
               </span>
             </h1>
@@ -440,7 +440,7 @@ export function DrillSessionRunner({ source, onExit }: DrillSessionRunnerProps) 
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 max-w-xl mx-auto pt-2">
-            <div className="rounded-lg border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 p-3.5 bg-[#F9F6F0] dark:bg-[#121110]">
+            <div className="rounded-lg border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 p-3.5 bg-[#EDF2EE] dark:bg-[#0B110D]">
               <p className="text-xs text-[#57534E] dark:text-[#A8A29E] mb-1">Total</p>
               <p className="text-xl font-bold tabular-nums">{total}</p>
             </div>
@@ -469,7 +469,7 @@ export function DrillSessionRunner({ source, onExit }: DrillSessionRunnerProps) 
               <button
                 type="button"
                 onClick={handleRestart}
-                className="inline-flex items-center gap-2 px-6 py-3 min-h-[46px] rounded-lg bg-[#B91C1C] hover:bg-[#991B1B] dark:bg-[#EF4444] dark:hover:bg-[#DC2626] text-white text-sm font-bold transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 min-h-[46px] rounded-lg bg-[#14532D] hover:bg-[#0D3B20] dark:bg-[#166534] dark:hover:bg-[#14532D] text-white text-sm font-bold transition-colors"
               >
                 <RotateCcw className="w-4 h-4" />
                 <span>
@@ -483,7 +483,7 @@ export function DrillSessionRunner({ source, onExit }: DrillSessionRunnerProps) 
             <button
               type="button"
               onClick={handleExitClick}
-              className="inline-flex items-center gap-2 px-6 py-3 min-h-[46px] rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#F9F6F0] dark:bg-[#121110] hover:border-[#B91C1C]/40 text-sm font-bold transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 min-h-[46px] rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-[#EDF2EE] dark:bg-[#0B110D] hover:border-[#14532D]/40 text-sm font-bold transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>
@@ -498,8 +498,8 @@ export function DrillSessionRunner({ source, onExit }: DrillSessionRunnerProps) 
         </div>
 
         {/* Detailed per-question review */}
-        <div className="rounded-xl border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-white dark:bg-[#1E1C1A] p-6 sm:p-8 space-y-5">
-          <h2 className="text-lg font-bold text-[#1C1917] dark:text-[#F5F2EB] border-b border-[#1C1917]/10 dark:border-[#F5F2EB]/10 pb-4">
+        <div className="rounded-xl border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-white dark:bg-[#141E18] p-4 sm:p-6 lg:p-8 space-y-4 sm:space-y-5">
+          <h2 className="text-base sm:text-lg font-bold text-[#1C1917] dark:text-[#F5F2EB] border-b border-[#1C1917]/10 dark:border-[#F5F2EB]/10 pb-3 sm:pb-4">
             Answer Review
           </h2>
 
@@ -667,26 +667,28 @@ export function DrillSessionRunner({ source, onExit }: DrillSessionRunnerProps) 
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.18 }}
-      className="mx-auto max-w-4xl px-4 sm:px-6 py-8 sm:py-10 space-y-6"
+      className="mx-auto max-w-3xl lg:max-w-4xl px-3 sm:px-5 lg:px-6 py-4 sm:py-6 lg:py-8 space-y-4 sm:space-y-5"
     >
       {/* Session header with live stopwatch */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#1C1917]/10 dark:border-[#F5F2EB]/10 pb-4">
-        <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 border-b border-[#1C1917]/10 dark:border-[#F5F2EB]/10 pb-3 sm:pb-4">
+        <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
           <button
             type="button"
             onClick={handleExitClick}
-            className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-md border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#1E1C1A] text-xs font-bold hover:border-[#B91C1C]/40 transition-colors"
+            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 min-h-[40px] rounded-md border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#141E18] text-xs font-bold hover:border-[#14532D]/40 transition-colors shrink-0 whitespace-nowrap"
           >
-            <ArrowLeft className="w-4 h-4" />
+            <ArrowLeft className="w-4 h-4 shrink-0" />
             <span>Exit</span>
           </button>
 
-          <div>
-            <p className="text-xs text-[#57534E] dark:text-[#A8A29E]">{sessionContextLabel}</p>
-            <h1 className="text-base sm:text-lg font-bold text-[#1C1917] dark:text-[#F5F2EB]">
+          <div className="min-w-0">
+            <p className="text-[11px] sm:text-xs text-[#57534E] dark:text-[#A8A29E] truncate">
+              {sessionContextLabel}
+            </p>
+            <h1 className="text-sm sm:text-lg font-bold text-[#1C1917] dark:text-[#F5F2EB] truncate">
               {sessionTitle}
               {isMultiDrillSession && currentQuestion && (
-                <span className="text-xs font-normal text-[#57534E] dark:text-[#A8A29E] ml-2">
+                <span className="text-xs font-normal text-[#57534E] dark:text-[#A8A29E] ml-1.5">
                   ({DRILL_METADATA[currentQuestion.drillType].titleAr})
                 </span>
               )}
@@ -694,17 +696,22 @@ export function DrillSessionRunner({ source, onExit }: DrillSessionRunnerProps) 
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <div
             aria-label="Elapsed session time"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#1E1C1A] text-xs sm:text-sm font-bold tabular-nums text-[#D97706] dark:text-[#F59E0B]"
+            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-md border border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-white dark:bg-[#141E18] text-xs sm:text-sm font-bold tabular-nums text-[#D97706] dark:text-[#F59E0B] whitespace-nowrap"
           >
-            <Clock className="w-4 h-4 shrink-0" />
+            <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
             <span>{formatStopwatch(elapsedSeconds)}</span>
           </div>
 
-          <div className="text-xs sm:text-sm font-bold tabular-nums text-[#1C1917] dark:text-[#F5F2EB]">
-            Question {currentIndex + 1} of {questions.length}
+          <div className="text-xs sm:text-sm font-bold tabular-nums text-[#1C1917] dark:text-[#F5F2EB] whitespace-nowrap">
+            <span className="sm:hidden">
+              {currentIndex + 1}/{questions.length}
+            </span>
+            <span className="hidden sm:inline">
+              Question {currentIndex + 1} of {questions.length}
+            </span>
           </div>
         </div>
       </div>
@@ -712,15 +719,15 @@ export function DrillSessionRunner({ source, onExit }: DrillSessionRunnerProps) 
       {/* Progress bar */}
       <div className="h-1.5 w-full rounded-full bg-[#1C1917]/10 dark:bg-[#F5F2EB]/10 overflow-hidden">
         <div
-          className="h-full bg-[#B91C1C] dark:bg-[#EF4444] transition-all duration-200"
+          className="h-full bg-[#14532D] dark:bg-[#38B76E] transition-all duration-200"
           style={{ width: `${progressRatio}%` }}
         />
       </div>
 
       {/* Free question navigation bar in Exam Mode */}
       {mode === 'exam' && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-white dark:bg-[#1E1C1A] px-4 py-3">
-          <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 rounded-xl border border-[#1C1917]/10 dark:border-[#F5F2EB]/10 bg-white dark:bg-[#141E18] px-3 sm:px-4 py-2.5 sm:py-3">
+          <div className="flex flex-nowrap sm:flex-wrap items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0">
             {questions.map((q, idx) => {
               const answered = Boolean(answers[q.id]?.isAnswered);
               const active = idx === currentIndex;
@@ -732,12 +739,12 @@ export function DrillSessionRunner({ source, onExit }: DrillSessionRunnerProps) 
                     stopChineseSpeech();
                     setCurrentIndex(idx);
                   }}
-                  className={`w-9 h-9 rounded-md text-xs font-bold tabular-nums border transition-colors ${
+                  className={`w-9 h-9 shrink-0 rounded-md text-xs font-bold tabular-nums border transition-colors ${
                     active
-                      ? 'border-[#B91C1C] dark:border-[#EF4444] bg-[#B91C1C] dark:bg-[#EF4444] text-white'
+                      ? 'border-[#14532D] dark:border-[#38B76E] bg-[#14532D] dark:bg-[#166534] text-white'
                       : answered
                         ? 'border-[#D97706]/50 dark:border-[#F59E0B]/50 bg-[#D97706]/12 dark:bg-[#F59E0B]/15 text-[#92400E] dark:text-[#F59E0B]'
-                        : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#F9F6F0] dark:bg-[#121110] text-[#57534E] dark:text-[#A8A29E] hover:border-[#1C1917]/30'
+                        : 'border-[#1C1917]/12 dark:border-[#F5F2EB]/12 bg-[#EDF2EE] dark:bg-[#0B110D] text-[#57534E] dark:text-[#A8A29E] hover:border-[#1C1917]/30'
                   }`}
                 >
                   {idx + 1}
@@ -746,14 +753,14 @@ export function DrillSessionRunner({ source, onExit }: DrillSessionRunnerProps) 
             })}
           </div>
 
-          <span className="text-xs text-[#57534E] dark:text-[#A8A29E] tabular-nums">
+          <span className="text-xs text-[#57534E] dark:text-[#A8A29E] tabular-nums whitespace-nowrap shrink-0">
             Answered {answeredCount} of {questions.length}
           </span>
         </div>
       )}
 
       {/* Active drill engine */}
-      <div className="pt-2">
+      <div className="pt-1">
         {currentQuestion.drillType === 'hanzi-to-arabic' && (
           <HanziToArabicDrill
             question={currentQuestion}
@@ -868,26 +875,26 @@ export function DrillSessionRunner({ source, onExit }: DrillSessionRunnerProps) 
         currentQuestion.drillType !== 'fill-in-blank' &&
         currentQuestion.drillType !== 'true-false' && (
           <div
-            className={`rounded-xl border p-4 flex items-start justify-between gap-3 ${
+            className={`rounded-xl border p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
               currentRecord?.isCorrect
                 ? 'border-[#15803D]/35 dark:border-[#22C55E]/40 bg-[#15803D]/10 dark:bg-[#22C55E]/12 text-[#15803D] dark:text-[#22C55E]'
                 : 'border-[#B91C1C]/35 dark:border-[#EF4444]/40 bg-[#B91C1C]/10 dark:bg-[#EF4444]/12 text-[#B91C1C] dark:text-[#EF4444]'
             }`}
           >
-            <div className="flex items-start gap-3">
+            <div className="flex items-start gap-2.5 sm:gap-3 min-w-0">
               {currentRecord?.isCorrect ? (
                 <CheckCircle2 className="w-5 h-5 mt-0.5 shrink-0" />
               ) : (
                 <XCircle className="w-5 h-5 mt-0.5 shrink-0" />
               )}
-              <div className="space-y-1 text-sm">
+              <div className="space-y-1 text-xs sm:text-sm min-w-0">
                 <p className="font-bold">
                   {currentRecord?.isCorrect
                     ? 'Correct! Well done.'
                     : 'Incorrect — review the correct answer below:'}
                 </p>
                 {!currentRecord?.isCorrect && (
-                  <p className="text-[#1C1917] dark:text-[#F5F2EB]">
+                  <p className="text-[#1C1917] dark:text-[#F5F2EB] break-words">
                     Correct answer: <strong>{currentQuestion.correctDisplay}</strong>
                     {showPinyin && currentQuestion.correctPinyinDisplay && (
                       <span className="font-pinyin ml-2 text-[#57534E] dark:text-[#A8A29E]">
@@ -902,16 +909,18 @@ export function DrillSessionRunner({ source, onExit }: DrillSessionRunnerProps) 
             {currentQuestion.audioText &&
               (currentQuestion.drillType === 'arabic-to-hanzi' ||
                 currentQuestion.drillType === 'sentence-arabic-to-hanzi') && (
-                <SpeakChineseButton text={currentQuestion.audioText} compact />
+                <div className="self-start sm:self-center shrink-0">
+                  <SpeakChineseButton text={currentQuestion.audioText} compact />
+                </div>
               )}
           </div>
         )}
 
       {/* Footer navigation controls */}
-      <div className="pt-4 border-t border-[#1C1917]/10 dark:border-[#F5F2EB]/10 flex flex-wrap items-center justify-between gap-3">
+      <div className="pt-3.5 sm:pt-4 border-t border-[#1C1917]/10 dark:border-[#F5F2EB]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
         {mode === 'exam' ? (
           <>
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2 w-full sm:w-auto">
               <button
                 type="button"
                 disabled={currentIndex === 0}
@@ -919,7 +928,7 @@ export function DrillSessionRunner({ source, onExit }: DrillSessionRunnerProps) 
                   stopChineseSpeech();
                   setCurrentIndex((i) => Math.max(0, i - 1));
                 }}
-                className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#1E1C1A] text-sm font-bold disabled:opacity-40"
+                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#141E18] text-sm font-bold disabled:opacity-40"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Previous</span>
@@ -932,7 +941,7 @@ export function DrillSessionRunner({ source, onExit }: DrillSessionRunnerProps) 
                     stopChineseSpeech();
                     setCurrentIndex((i) => Math.min(questions.length - 1, i + 1));
                   }}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#1E1C1A] hover:border-[#B91C1C]/45 text-sm font-bold"
+                  className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg border border-[#1C1917]/15 dark:border-[#F5F2EB]/15 bg-white dark:bg-[#141E18] hover:border-[#14532D]/45 text-sm font-bold"
                 >
                   <span>Next</span>
                   <ArrowRight className="w-4 h-4" />
@@ -943,7 +952,7 @@ export function DrillSessionRunner({ source, onExit }: DrillSessionRunnerProps) 
             <button
               type="button"
               onClick={finalizeSession}
-              className="inline-flex items-center gap-2 px-6 py-2.5 min-h-[46px] rounded-lg bg-[#B91C1C] hover:bg-[#991B1B] dark:bg-[#EF4444] dark:hover:bg-[#DC2626] text-white text-sm font-bold transition-colors"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 min-h-[46px] rounded-lg bg-[#14532D] hover:bg-[#0D3B20] dark:bg-[#166534] dark:hover:bg-[#14532D] text-white text-sm font-bold transition-colors"
             >
               <ClipboardCheck className="w-4 h-4" />
               <span>Submit Exam</span>
@@ -962,7 +971,7 @@ export function DrillSessionRunner({ source, onExit }: DrillSessionRunnerProps) 
                   setCurrentIndex((i) => i + 1);
                 }
               }}
-              className="inline-flex items-center gap-2 px-7 py-3 min-h-[46px] rounded-lg bg-[#B91C1C] hover:bg-[#991B1B] dark:bg-[#EF4444] dark:hover:bg-[#DC2626] text-white text-sm font-bold transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 min-h-[46px] sm:min-h-[48px] rounded-lg bg-[#14532D] hover:bg-[#0D3B20] dark:bg-[#166534] dark:hover:bg-[#14532D] text-white text-sm font-bold transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
             >
               <span>{isLastQuestion ? 'View Final Score' : 'Next Question'}</span>
               <ArrowRight className="w-4 h-4" />
