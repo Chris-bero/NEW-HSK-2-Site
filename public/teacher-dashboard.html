@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Teacher Dashboard &amp; Platform Management — HSK 3.0 Level 1</title>
+    <title>Teacher Dashboard &amp; Platform Management — HSK 3.0 Level 2</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -1998,7 +1998,7 @@
             </button>
             <div class="topbar-breadcrumb">
               <span class="topbar-prefix">
-                <span id="topbarLevelTitle">HSK 3.0 Level 1</span>
+                <span id="topbarLevelTitle">HSK 3.0 Level 2</span>
                 <span aria-hidden="true">/</span>
               </span>
               <strong id="topbarActiveTitle">Class Overview</strong>
@@ -2163,7 +2163,7 @@
                 <div>
                   <h1 class="panel-title">Class Performance per Lesson</h1>
                   <p class="panel-subtitle" id="ovLessonTableMeta">
-                    Aggregated from Results, Exams, and student chapter records across all 15 HSK 3.0 Level 1 lessons
+                    Aggregated from Results, Exams, and student chapter records across all 15 HSK 3.0 Level 2 lessons
                   </p>
                 </div>
                 <div class="segmented-filters" id="ovLessonFilterBar" role="group" aria-label="Filter lessons">
@@ -2791,13 +2791,13 @@
         // Centralized dashboard configuration — keep in sync with `COURSE_CONFIG` in src/config/appConfig.ts.
         // Keep `defaultGoogleScriptUrl` blank in the master template so every new HSK level starts clean.
         var DASHBOARD_CONFIG = {
-          levelTitle: 'HSK 3.0 Level 1',
-          portalTitle: 'HSK 3.0 Level 1 Practice',
-          storagePrefix: 'hsk1_en_',
-          studentCodePrefix: 'HSK-',
+          levelTitle: 'HSK 3.0 Level 2',
+          portalTitle: 'HSK 3.0 Level 2 Practice',
+          storagePrefix: 'hsk2_en_',
+          studentCodePrefix: 'HSK2-',
           totalChapters: 15,
           maxBoundDevices: 2,
-          defaultGoogleScriptUrl: ''
+          defaultGoogleScriptUrl: 'https://script.google.com/macros/s/AKfycbx1VJrDPaxkFKLoz7L7UdfxcB4njth2GBAAEF4MqvgWinvs7EnHiS2JWX3Ndw4C-99j/exec'
         };
         var STORAGE_PREFIX = String(DASHBOARD_CONFIG.storagePrefix || 'hsk_portal_').replace(/[^a-zA-Z0-9_-]/g, '_');
         if (STORAGE_PREFIX.charAt(STORAGE_PREFIX.length - 1) !== '_') STORAGE_PREFIX += '_';

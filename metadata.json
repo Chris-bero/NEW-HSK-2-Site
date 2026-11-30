@@ -1,6 +1,6 @@
 {
-  "name": "بوابة اللغة الصينية - المستوى الأول",
-  "description": "منصة تعليمية تفاعلية للتدريب على اللغة الصينية للمستوى الأول عبر ١٥ فصلاً و٩ أنماط تدريبية مع تحليل الأداء والمزامنة مع جداول المعلم.",
+  "name": "HSK 3.0 Level 2 Practice Portal",
+  "description": "Interactive HSK 3.0 Level 2 Mandarin Chinese practice platform featuring 15 curriculum chapters, chapter exams, interactive skill labs, and progress analytics.",
   "requestFramePermissions": ["microphone"],
   "majorCapabilities": []
 }

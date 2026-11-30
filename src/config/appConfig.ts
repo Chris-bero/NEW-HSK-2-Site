@@ -255,28 +255,29 @@ export function resolveCourseConfig(overrides: CourseConfigOverrides = {}): Cour
  * Google Apps Script URL via `.env` / Vercel env vars or here in your level repo.
  */
 const COURSE_CONFIG_OVERRIDES: CourseConfigOverrides = {
-  levelNumber: 1,
-  levelCode: 'HSK 1',
+  levelNumber: 2,
+  levelCode: 'HSK 2',
   standardLabel: 'HSK 3.0',
-  levelTitle: 'HSK 3.0 Level 1',
-  displayTitle: 'HSK 3.0 Level 1 Practice Portal',
-  shortTitle: 'HSK 3.0 · Level 1',
-  curriculumBadge: 'Foundational Curriculum',
+  levelTitle: 'HSK 3.0 Level 2',
+  displayTitle: 'HSK 3.0 Level 2 Practice Portal',
+  shortTitle: 'HSK 3.0 · Level 2',
+  curriculumBadge: 'Elementary Curriculum',
   subtitle:
-    'Your focused workspace for daily HSK 3.0 Level 1 training — master Chinese characters, tones, listening comprehension, and sentence construction with instant chapter analytics.',
+    'Your focused workspace for daily HSK 3.0 Level 2 training — master Chinese characters, tones, listening comprehension, and sentence construction with instant chapter analytics.',
   loginTagline:
-    'A journey of a thousand miles begins with a single step — structured daily practice for HSK 1 mastery.',
+    'A journey of a thousand miles begins with a single step — structured daily practice for HSK 2 mastery.',
   instructorName: 'Course Instructor',
   language: 'en',
   direction: 'ltr',
-  storagePrefix: 'hsk1_en_',
-  exportFilePrefix: 'HSK1',
-  examSeedPrefix: 'HSK1',
-  studentCodePrefix: 'HSK-',
+  storagePrefix: 'hsk2_en_',
+  exportFilePrefix: 'HSK2',
+  examSeedPrefix: 'HSK2',
+  studentCodePrefix: 'HSK2-',
   totalChapters: 15,
   freeTrialChapters: [1],
   maxBoundDevices: 2,
-  sheetsWebAppUrl: '',
+  sheetsWebAppUrl:
+    'https://script.google.com/macros/s/AKfycbx1VJrDPaxkFKLoz7L7UdfxcB4njth2GBAAEF4MqvgWinvs7EnHiS2JWX3Ndw4C-99j/exec',
   features: {
     showAccessCodeInUi: false,
     enableFinalExams: true,
